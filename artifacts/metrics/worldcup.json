@@ -1,0 +1,3566 @@
+{
+  "sport": "worldcup",
+  "label": "FIFA World Cup",
+  "blurb": "Ratings are built over the full international history; the model is evaluated only on FIFA World Cup finals matches.",
+  "tags": [
+    "Football",
+    "Elo",
+    "Calibration",
+    "Small sample"
+  ],
+  "cutoff": "2014-01-01",
+  "snapshot": "2026-12-13",
+  "elo": {
+    "k": 24.0,
+    "home_advantage": 60.0,
+    "start_rating": 1500.0
+  },
+  "features": [
+    "elo_primary_diff",
+    "form_diff",
+    "home_advantage",
+    "primary_matches_diff",
+    "rest_diff"
+  ],
+  "counts": {
+    "modelling_rows": 38733,
+    "train_rows": 29059,
+    "test_rows": 231,
+    "test_events": 4,
+    "unique_entities": 337
+  },
+  "date_range": {
+    "all_min": "1873-03-08",
+    "all_max": "2026-11-17",
+    "test_min": "2014-06-12",
+    "test_max": "2026-07-19"
+  },
+  "models": {
+    "elo": {
+      "n": 231,
+      "base_rate": 0.5671,
+      "accuracy": 0.7446,
+      "log_loss": 0.5428,
+      "brier": 0.1796,
+      "ece": 0.1066,
+      "confusion": {
+        "true_positive": 105,
+        "false_positive": 33,
+        "false_negative": 26,
+        "true_negative": 67
+      },
+      "calibration": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 2,
+          "mean_predicted": 0.0961,
+          "fraction_positive": 0.5
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 3,
+          "mean_predicted": 0.1741,
+          "fraction_positive": 0.0
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 25,
+          "mean_predicted": 0.2493,
+          "fraction_positive": 0.16
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 36,
+          "mean_predicted": 0.3522,
+          "fraction_positive": 0.1667
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 27,
+          "mean_predicted": 0.453,
+          "fraction_positive": 0.5556
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 40,
+          "mean_predicted": 0.5485,
+          "fraction_positive": 0.625
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 39,
+          "mean_predicted": 0.6529,
+          "fraction_positive": 0.6923
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 39,
+          "mean_predicted": 0.7453,
+          "fraction_positive": 0.8718
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 17,
+          "mean_predicted": 0.836,
+          "fraction_positive": 0.9412
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 3,
+          "mean_predicted": 0.9019,
+          "fraction_positive": 1.0
+        }
+      ],
+      "ci": {
+        "accuracy": {
+          "point": 0.744589,
+          "low": 0.693069,
+          "high": 0.804124,
+          "iterations": 1000
+        },
+        "log_loss": {
+          "point": 0.542826,
+          "low": 0.470366,
+          "high": 0.619072,
+          "iterations": 1000
+        },
+        "brier": {
+          "point": 0.179622,
+          "low": 0.148983,
+          "high": 0.210029,
+          "iterations": 1000
+        }
+      }
+    },
+    "logistic": {
+      "n": 231,
+      "base_rate": 0.5671,
+      "accuracy": 0.7619,
+      "log_loss": 0.5234,
+      "brier": 0.1725,
+      "ece": 0.0637,
+      "confusion": {
+        "true_positive": 112,
+        "false_positive": 36,
+        "false_negative": 19,
+        "true_negative": 64
+      },
+      "calibration": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 3,
+          "mean_predicted": 0.0394,
+          "fraction_positive": 0.3333
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 20,
+          "mean_predicted": 0.1558,
+          "fraction_positive": 0.15
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 14,
+          "mean_predicted": 0.2591,
+          "fraction_positive": 0.1429
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 27,
+          "mean_predicted": 0.3474,
+          "fraction_positive": 0.2222
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 19,
+          "mean_predicted": 0.4487,
+          "fraction_positive": 0.3684
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 19,
+          "mean_predicted": 0.5574,
+          "fraction_positive": 0.6316
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 23,
+          "mean_predicted": 0.6448,
+          "fraction_positive": 0.5652
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 40,
+          "mean_predicted": 0.7582,
+          "fraction_positive": 0.7
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 36,
+          "mean_predicted": 0.8522,
+          "fraction_positive": 0.8333
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 30,
+          "mean_predicted": 0.9353,
+          "fraction_positive": 0.9667
+        }
+      ],
+      "ci": {
+        "accuracy": {
+          "point": 0.761905,
+          "low": 0.686869,
+          "high": 0.828179,
+          "iterations": 1000
+        },
+        "log_loss": {
+          "point": 0.523375,
+          "low": 0.408836,
+          "high": 0.64545,
+          "iterations": 1000
+        },
+        "brier": {
+          "point": 0.172464,
+          "low": 0.128885,
+          "high": 0.213504,
+          "iterations": 1000
+        }
+      }
+    },
+    "hist_gbm": {
+      "n": 231,
+      "base_rate": 0.5671,
+      "accuracy": 0.7532,
+      "log_loss": 0.5322,
+      "brier": 0.1739,
+      "ece": 0.0461,
+      "confusion": {
+        "true_positive": 111,
+        "false_positive": 37,
+        "false_negative": 20,
+        "true_negative": 63
+      },
+      "calibration": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 3,
+          "mean_predicted": 0.0309,
+          "fraction_positive": 0.3333
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 18,
+          "mean_predicted": 0.1486,
+          "fraction_positive": 0.1667
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 13,
+          "mean_predicted": 0.2686,
+          "fraction_positive": 0.0769
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 33,
+          "mean_predicted": 0.3499,
+          "fraction_positive": 0.2424
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 16,
+          "mean_predicted": 0.4423,
+          "fraction_positive": 0.4375
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 17,
+          "mean_predicted": 0.552,
+          "fraction_positive": 0.5294
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 31,
+          "mean_predicted": 0.6406,
+          "fraction_positive": 0.6129
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 34,
+          "mean_predicted": 0.7455,
+          "fraction_positive": 0.7059
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 41,
+          "mean_predicted": 0.8559,
+          "fraction_positive": 0.8537
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 25,
+          "mean_predicted": 0.9355,
+          "fraction_positive": 0.96
+        }
+      ],
+      "ci": {
+        "accuracy": {
+          "point": 0.753247,
+          "low": 0.68,
+          "high": 0.824742,
+          "iterations": 1000
+        },
+        "log_loss": {
+          "point": 0.532228,
+          "low": 0.42087,
+          "high": 0.674581,
+          "iterations": 1000
+        },
+        "brier": {
+          "point": 0.173889,
+          "low": 0.132887,
+          "high": 0.218828,
+          "iterations": 1000
+        }
+      }
+    }
+  },
+  "best_model": "logistic",
+  "interactive": {
+    "model": "logistic",
+    "features": [
+      "elo_primary_diff",
+      "form_diff",
+      "home_advantage",
+      "primary_matches_diff",
+      "rest_diff"
+    ],
+    "coefficients": [
+      0.00744735,
+      0.40639909,
+      0.00243202,
+      0.00090874,
+      -0.05477395
+    ],
+    "intercept": 0.24070557,
+    "rest_default": 2.7726,
+    "entities": [
+      {
+        "id": "Spain",
+        "elo": 2059.1,
+        "matches": 797,
+        "form": 0.8,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Argentina",
+        "elo": 2033.2,
+        "matches": 1077,
+        "form": 0.8,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "France",
+        "elo": 1977.9,
+        "matches": 949,
+        "form": 0.7,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "England",
+        "elo": 1976.5,
+        "matches": 1104,
+        "form": 1.0,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Portugal",
+        "elo": 1936.1,
+        "matches": 706,
+        "form": 0.8,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Brazil",
+        "elo": 1933.2,
+        "matches": 1065,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Colombia",
+        "elo": 1912.7,
+        "matches": 648,
+        "form": 0.6,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Belgium",
+        "elo": 1897.2,
+        "matches": 865,
+        "form": 0.6,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Netherlands",
+        "elo": 1891.6,
+        "matches": 889,
+        "form": 0.7,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Germany",
+        "elo": 1890.6,
+        "matches": 1041,
+        "form": 0.7,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Italy",
+        "elo": 1879.9,
+        "matches": 899,
+        "form": 0.7,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Morocco",
+        "elo": 1872.5,
+        "matches": 626,
+        "form": 0.9,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Japan",
+        "elo": 1866.4,
+        "matches": 793,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Uruguay",
+        "elo": 1865.9,
+        "matches": 981,
+        "form": 0.8,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Switzerland",
+        "elo": 1859.7,
+        "matches": 896,
+        "form": 0.9,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Ecuador",
+        "elo": 1842.5,
+        "matches": 600,
+        "form": 0.6,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Croatia",
+        "elo": 1834.2,
+        "matches": 406,
+        "form": 0.2,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Denmark",
+        "elo": 1816.5,
+        "matches": 880,
+        "form": 0.6,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Norway",
+        "elo": 1815.7,
+        "matches": 884,
+        "form": 0.4,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Paraguay",
+        "elo": 1815.2,
+        "matches": 793,
+        "form": 0.8,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Mexico",
+        "elo": 1815.0,
+        "matches": 1011,
+        "form": 0.3,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "United States",
+        "elo": 1800.5,
+        "matches": 798,
+        "form": 1.0,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Austria",
+        "elo": 1796.5,
+        "matches": 870,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Senegal",
+        "elo": 1790.9,
+        "matches": 647,
+        "form": 0.9,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Iran",
+        "elo": 1789.6,
+        "matches": 624,
+        "form": 0.4,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Russia",
+        "elo": 1786.9,
+        "matches": 755,
+        "form": 0.9,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Canada",
+        "elo": 1781.6,
+        "matches": 479,
+        "form": 0.8,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Algeria",
+        "elo": 1777.6,
+        "matches": 623,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "South Korea",
+        "elo": 1772.9,
+        "matches": 1006,
+        "form": 0.5,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Australia",
+        "elo": 1762.6,
+        "matches": 589,
+        "form": 0.4,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Turkey",
+        "elo": 1756.8,
+        "matches": 656,
+        "form": 0.0,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Sweden",
+        "elo": 1752.4,
+        "matches": 1111,
+        "form": 0.8,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Greece",
+        "elo": 1744.8,
+        "matches": 642,
+        "form": 0.6,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Ukraine",
+        "elo": 1740.8,
+        "matches": 344,
+        "form": 0.3,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Basque Country",
+        "elo": 1738.6,
+        "matches": 65,
+        "form": 0.8,
+        "last_date": "2026-11-14"
+      },
+      {
+        "id": "Ivory Coast",
+        "elo": 1735.3,
+        "matches": 645,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Jersey",
+        "elo": 1733.1,
+        "matches": 235,
+        "form": 0.7,
+        "last_date": "2025-07-18"
+      },
+      {
+        "id": "Yugoslavia",
+        "elo": 1729.3,
+        "matches": 483,
+        "form": 0.4,
+        "last_date": "1992-03-25"
+      },
+      {
+        "id": "Hungary",
+        "elo": 1729.0,
+        "matches": 1012,
+        "form": 0.8,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Chile",
+        "elo": 1727.3,
+        "matches": 840,
+        "form": 0.3,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Egypt",
+        "elo": 1720.5,
+        "matches": 770,
+        "form": 0.6,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Nigeria",
+        "elo": 1719.1,
+        "matches": 667,
+        "form": 0.6,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Slovenia",
+        "elo": 1710.3,
+        "matches": 323,
+        "form": 0.7,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Uzbekistan",
+        "elo": 1707.6,
+        "matches": 365,
+        "form": 0.6,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Venezuela",
+        "elo": 1705.6,
+        "matches": 465,
+        "form": 0.2,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Czechoslovakia",
+        "elo": 1698.1,
+        "matches": 520,
+        "form": 0.8,
+        "last_date": "1993-11-17"
+      },
+      {
+        "id": "Scotland",
+        "elo": 1692.7,
+        "matches": 860,
+        "form": 0.4,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Panama",
+        "elo": 1689.0,
+        "matches": 547,
+        "form": 0.6,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Peru",
+        "elo": 1685.9,
+        "matches": 719,
+        "form": 0.3,
+        "last_date": "2026-11-13"
+      },
+      {
+        "id": "Poland",
+        "elo": 1685.7,
+        "matches": 896,
+        "form": 0.3,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Serbia",
+        "elo": 1680.4,
+        "matches": 354,
+        "form": 0.0,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Czech Republic",
+        "elo": 1679.4,
+        "matches": 369,
+        "form": 0.0,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "German DR",
+        "elo": 1678.8,
+        "matches": 298,
+        "form": 0.9,
+        "last_date": "1990-09-12"
+      },
+      {
+        "id": "Cameroon",
+        "elo": 1677.9,
+        "matches": 621,
+        "form": 0.9,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Guernsey",
+        "elo": 1677.1,
+        "matches": 240,
+        "form": 0.6,
+        "last_date": "2023-07-13"
+      },
+      {
+        "id": "Republic of Ireland",
+        "elo": 1676.5,
+        "matches": 639,
+        "form": 0.6,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Saudi Arabia",
+        "elo": 1674.8,
+        "matches": 750,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Mali",
+        "elo": 1674.0,
+        "matches": 574,
+        "form": 0.9,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Jordan",
+        "elo": 1661.7,
+        "matches": 496,
+        "form": 0.4,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "DR Congo",
+        "elo": 1655.6,
+        "matches": 534,
+        "form": 0.6,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Iraq",
+        "elo": 1653.3,
+        "matches": 667,
+        "form": 0.5,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Wales",
+        "elo": 1653.2,
+        "matches": 732,
+        "form": 0.2,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Bosnia and Herzegovina",
+        "elo": 1647.3,
+        "matches": 293,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "South Africa",
+        "elo": 1646.9,
+        "matches": 490,
+        "form": 0.9,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Slovakia",
+        "elo": 1645.7,
+        "matches": 376,
+        "form": 0.7,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Northern Ireland",
+        "elo": 1642.9,
+        "matches": 713,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "United Arab Emirates",
+        "elo": 1640.6,
+        "matches": 619,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Costa Rica",
+        "elo": 1638.3,
+        "matches": 729,
+        "form": 0.4,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Jamaica",
+        "elo": 1636.0,
+        "matches": 670,
+        "form": 0.5,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Northern Cyprus",
+        "elo": 1635.6,
+        "matches": 39,
+        "form": 0.9,
+        "last_date": "2026-06-06"
+      },
+      {
+        "id": "Burkina Faso",
+        "elo": 1634.0,
+        "matches": 469,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Isle of Man",
+        "elo": 1633.1,
+        "matches": 58,
+        "form": 0.8,
+        "last_date": "2025-07-18"
+      },
+      {
+        "id": "Kosovo",
+        "elo": 1630.1,
+        "matches": 112,
+        "form": 0.3,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Catalonia",
+        "elo": 1627.4,
+        "matches": 48,
+        "form": 0.6,
+        "last_date": "2019-03-25"
+      },
+      {
+        "id": "Tunisia",
+        "elo": 1627.1,
+        "matches": 685,
+        "form": 0.3,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Ynys M\u00f4n",
+        "elo": 1627.0,
+        "matches": 67,
+        "form": 0.8,
+        "last_date": "2025-07-17"
+      },
+      {
+        "id": "New Zealand",
+        "elo": 1623.9,
+        "matches": 425,
+        "form": 0.7,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Israel",
+        "elo": 1619.5,
+        "matches": 504,
+        "form": 0.4,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Padania",
+        "elo": 1615.9,
+        "matches": 48,
+        "form": 0.6,
+        "last_date": "2026-06-06"
+      },
+      {
+        "id": "Romania",
+        "elo": 1608.8,
+        "matches": 774,
+        "form": 0.2,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Haiti",
+        "elo": 1607.7,
+        "matches": 519,
+        "form": 0.4,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Iceland",
+        "elo": 1606.4,
+        "matches": 528,
+        "form": 0.9,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Cape Verde",
+        "elo": 1603.5,
+        "matches": 242,
+        "form": 0.2,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Occitania",
+        "elo": 1603.3,
+        "matches": 33,
+        "form": 0.8,
+        "last_date": "2014-12-30"
+      },
+      {
+        "id": "Isle of Wight",
+        "elo": 1601.7,
+        "matches": 48,
+        "form": 0.6,
+        "last_date": "2023-07-13"
+      },
+      {
+        "id": "Albania",
+        "elo": 1599.2,
+        "matches": 404,
+        "form": 0.8,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Honduras",
+        "elo": 1594.8,
+        "matches": 626,
+        "form": 0.5,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Georgia",
+        "elo": 1594.4,
+        "matches": 314,
+        "form": 0.2,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Andalusia",
+        "elo": 1583.0,
+        "matches": 13,
+        "form": 0.9,
+        "last_date": "2013-06-07"
+      },
+      {
+        "id": "Bolivia",
+        "elo": 1582.7,
+        "matches": 539,
+        "form": 0.0,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Abkhazia",
+        "elo": 1576.4,
+        "matches": 33,
+        "form": 0.7,
+        "last_date": "2019-06-08"
+      },
+      {
+        "id": "Ghana",
+        "elo": 1573.9,
+        "matches": 679,
+        "form": 0.4,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Iraqi Kurdistan",
+        "elo": 1573.6,
+        "matches": 27,
+        "form": 0.7,
+        "last_date": "2016-06-04"
+      },
+      {
+        "id": "Angola",
+        "elo": 1573.3,
+        "matches": 419,
+        "form": 0.9,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Kernow",
+        "elo": 1570.1,
+        "matches": 12,
+        "form": 0.9,
+        "last_date": "2023-07-16"
+      },
+      {
+        "id": "Guatemala",
+        "elo": 1568.6,
+        "matches": 560,
+        "form": 0.5,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Palestine",
+        "elo": 1566.9,
+        "matches": 262,
+        "form": 0.6,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Montenegro",
+        "elo": 1560.7,
+        "matches": 176,
+        "form": 0.9,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Rhodes",
+        "elo": 1558.5,
+        "matches": 18,
+        "form": 0.6,
+        "last_date": "2011-06-27"
+      },
+      {
+        "id": "R\u00e9union",
+        "elo": 1557.3,
+        "matches": 124,
+        "form": 0.5,
+        "last_date": "2023-09-02"
+      },
+      {
+        "id": "Qatar",
+        "elo": 1555.6,
+        "matches": 645,
+        "form": 0.4,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "County of Nice",
+        "elo": 1555.5,
+        "matches": 9,
+        "form": 0.7,
+        "last_date": "2015-06-21"
+      },
+      {
+        "id": "Oman",
+        "elo": 1554.7,
+        "matches": 551,
+        "form": 0.4,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "K\u00e1rp\u00e1talja",
+        "elo": 1552.9,
+        "matches": 11,
+        "form": 0.9,
+        "last_date": "2018-06-09"
+      },
+      {
+        "id": "Finland",
+        "elo": 1551.3,
+        "matches": 824,
+        "form": 0.5,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Ellan Vannin",
+        "elo": 1547.1,
+        "matches": 22,
+        "form": 0.7,
+        "last_date": "2018-06-03"
+      },
+      {
+        "id": "Belarus",
+        "elo": 1546.6,
+        "matches": 322,
+        "form": 0.7,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Corsica",
+        "elo": 1545.3,
+        "matches": 9,
+        "form": 0.7,
+        "last_date": "2017-05-26"
+      },
+      {
+        "id": "Tamil Eelam",
+        "elo": 1544.9,
+        "matches": 28,
+        "form": 1.0,
+        "last_date": "2025-07-04"
+      },
+      {
+        "id": "Benin",
+        "elo": 1544.4,
+        "matches": 330,
+        "form": 0.7,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Cura\u00e7ao",
+        "elo": 1543.1,
+        "matches": 394,
+        "form": 0.6,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Suriname",
+        "elo": 1542.5,
+        "matches": 405,
+        "form": 0.6,
+        "last_date": "2026-11-15"
+      },
+      {
+        "id": "Guinea",
+        "elo": 1541.6,
+        "matches": 543,
+        "form": 0.6,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "North Macedonia",
+        "elo": 1540.5,
+        "matches": 312,
+        "form": 0.0,
+        "last_date": "2026-11-16"
+      },
+      {
+        "id": "Kurdistan",
+        "elo": 1539.6,
+        "matches": 5,
+        "form": 0.9,
+        "last_date": "2013-06-28"
+      },
+      {
+        "id": "Yorkshire",
+        "elo": 1539.3,
+        "matches": 7,
+        "form": 0.8,
+        "last_date": "2019-06-01"
+      },
+      {
+        "id": "Thailand",
+        "elo": 1539.1,
+        "matches": 883,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Vietnam",
+        "elo": 1534.8,
+        "matches": 313,
+        "form": 0.4,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Uganda",
+        "elo": 1532.0,
+        "matches": 691,
+        "form": 0.7,
+        "last_date": "2026-11-17"
+      },
+      {
+        "id": "Panjab",
+        "elo": 1531.2,
+        "matches": 19,
+        "form": 0.5,
+        "last_date": "2019-12-29"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "date": "2014-06-12",
+      "a": "Brazil",
+      "b": "Croatia",
+      "label": 1,
+      "elo_diff": 258.3,
+      "p_elo": 0.8156,
+      "p_logistic": 0.952,
+      "p_best": 0.952
+    },
+    {
+      "date": "2014-06-13",
+      "a": "Spain",
+      "b": "Netherlands",
+      "label": 0,
+      "elo_diff": 133.3,
+      "p_elo": 0.683,
+      "p_logistic": 0.7758,
+      "p_best": 0.7758
+    },
+    {
+      "date": "2014-06-13",
+      "a": "Chile",
+      "b": "Australia",
+      "label": 1,
+      "elo_diff": 104.7,
+      "p_elo": 0.6463,
+      "p_logistic": 0.7572,
+      "p_best": 0.7572
+    },
+    {
+      "date": "2014-06-13",
+      "a": "Mexico",
+      "b": "Cameroon",
+      "label": 1,
+      "elo_diff": 88.0,
+      "p_elo": 0.624,
+      "p_logistic": 0.7718,
+      "p_best": 0.7718
+    },
+    {
+      "date": "2014-06-14",
+      "a": "Colombia",
+      "b": "Greece",
+      "label": 1,
+      "elo_diff": 50.1,
+      "p_elo": 0.5716,
+      "p_logistic": 0.663,
+      "p_best": 0.663
+    },
+    {
+      "date": "2014-06-14",
+      "a": "Ivory Coast",
+      "b": "Japan",
+      "label": 1,
+      "elo_diff": -3.1,
+      "p_elo": 0.4955,
+      "p_logistic": 0.4814,
+      "p_best": 0.4814
+    },
+    {
+      "date": "2014-06-14",
+      "a": "Uruguay",
+      "b": "Costa Rica",
+      "label": 0,
+      "elo_diff": 171.5,
+      "p_elo": 0.7285,
+      "p_logistic": 0.8849,
+      "p_best": 0.8849
+    },
+    {
+      "date": "2014-06-14",
+      "a": "England",
+      "b": "Italy",
+      "label": 0,
+      "elo_diff": 66.7,
+      "p_elo": 0.5949,
+      "p_logistic": 0.7325,
+      "p_best": 0.7325
+    },
+    {
+      "date": "2014-06-15",
+      "a": "France",
+      "b": "Honduras",
+      "label": 1,
+      "elo_diff": 170.8,
+      "p_elo": 0.7278,
+      "p_logistic": 0.8845,
+      "p_best": 0.8845
+    },
+    {
+      "date": "2014-06-15",
+      "a": "Argentina",
+      "b": "Bosnia and Herzegovina",
+      "label": 1,
+      "elo_diff": 212.8,
+      "p_elo": 0.7729,
+      "p_logistic": 0.931,
+      "p_best": 0.931
+    },
+    {
+      "date": "2014-06-15",
+      "a": "Switzerland",
+      "b": "Ecuador",
+      "label": 1,
+      "elo_diff": 4.3,
+      "p_elo": 0.5062,
+      "p_logistic": 0.6466,
+      "p_best": 0.6466
+    },
+    {
+      "date": "2014-06-16",
+      "a": "Ghana",
+      "b": "United States",
+      "label": 0,
+      "elo_diff": -95.2,
+      "p_elo": 0.3664,
+      "p_logistic": 0.3565,
+      "p_best": 0.3565
+    },
+    {
+      "date": "2014-06-16",
+      "a": "Germany",
+      "b": "Portugal",
+      "label": 1,
+      "elo_diff": 74.7,
+      "p_elo": 0.6058,
+      "p_logistic": 0.7384,
+      "p_best": 0.7384
+    },
+    {
+      "date": "2014-06-17",
+      "a": "Belgium",
+      "b": "Algeria",
+      "label": 1,
+      "elo_diff": 99.3,
+      "p_elo": 0.6391,
+      "p_logistic": 0.7641,
+      "p_best": 0.7641
+    },
+    {
+      "date": "2014-06-18",
+      "a": "Australia",
+      "b": "Netherlands",
+      "label": 0,
+      "elo_diff": -174.4,
+      "p_elo": 0.2682,
+      "p_logistic": 0.1856,
+      "p_best": 0.1856
+    },
+    {
+      "date": "2014-06-18",
+      "a": "Spain",
+      "b": "Chile",
+      "label": 0,
+      "elo_diff": 153.3,
+      "p_elo": 0.7073,
+      "p_logistic": 0.7912,
+      "p_best": 0.7912
+    },
+    {
+      "date": "2014-06-18",
+      "a": "Cameroon",
+      "b": "Croatia",
+      "label": 0,
+      "elo_diff": -115.5,
+      "p_elo": 0.3396,
+      "p_logistic": 0.3812,
+      "p_best": 0.3812
+    },
+    {
+      "date": "2014-06-19",
+      "a": "Uruguay",
+      "b": "England",
+      "label": 1,
+      "elo_diff": -21.1,
+      "p_elo": 0.4697,
+      "p_logistic": 0.4975,
+      "p_best": 0.4975
+    },
+    {
+      "date": "2014-06-19",
+      "a": "Colombia",
+      "b": "Ivory Coast",
+      "label": 1,
+      "elo_diff": 42.1,
+      "p_elo": 0.5604,
+      "p_logistic": 0.6446,
+      "p_best": 0.6446
+    },
+    {
+      "date": "2014-06-20",
+      "a": "Honduras",
+      "b": "Ecuador",
+      "label": 0,
+      "elo_diff": -99.2,
+      "p_elo": 0.361,
+      "p_logistic": 0.3623,
+      "p_best": 0.3623
+    },
+    {
+      "date": "2014-06-20",
+      "a": "Switzerland",
+      "b": "France",
+      "label": 0,
+      "elo_diff": -56.7,
+      "p_elo": 0.4191,
+      "p_logistic": 0.4269,
+      "p_best": 0.4269
+    },
+    {
+      "date": "2014-06-20",
+      "a": "Italy",
+      "b": "Costa Rica",
+      "label": 0,
+      "elo_diff": 119.4,
+      "p_elo": 0.6654,
+      "p_logistic": 0.7995,
+      "p_best": 0.7995
+    },
+    {
+      "date": "2014-06-21",
+      "a": "Argentina",
+      "b": "Iran",
+      "label": 1,
+      "elo_diff": 209.2,
+      "p_elo": 0.7693,
+      "p_logistic": 0.9088,
+      "p_best": 0.9088
+    },
+    {
+      "date": "2014-06-21",
+      "a": "Nigeria",
+      "b": "Bosnia and Herzegovina",
+      "label": 1,
+      "elo_diff": 17.6,
+      "p_elo": 0.5253,
+      "p_logistic": 0.6778,
+      "p_best": 0.6778
+    },
+    {
+      "date": "2014-06-22",
+      "a": "South Korea",
+      "b": "Algeria",
+      "label": 0,
+      "elo_diff": 42.7,
+      "p_elo": 0.5611,
+      "p_logistic": 0.667,
+      "p_best": 0.667
+    },
+    {
+      "date": "2014-06-22",
+      "a": "Belgium",
+      "b": "Russia",
+      "label": 1,
+      "elo_diff": -10.7,
+      "p_elo": 0.4846,
+      "p_logistic": 0.5668,
+      "p_best": 0.5668
+    },
+    {
+      "date": "2014-06-23",
+      "a": "Croatia",
+      "b": "Mexico",
+      "label": 0,
+      "elo_diff": 9.7,
+      "p_elo": 0.5139,
+      "p_logistic": 0.4764,
+      "p_best": 0.4764
+    },
+    {
+      "date": "2014-06-23",
+      "a": "Brazil",
+      "b": "Cameroon",
+      "label": 1,
+      "elo_diff": 382.9,
+      "p_elo": 0.9006,
+      "p_logistic": 0.9794,
+      "p_best": 0.9794
+    },
+    {
+      "date": "2014-06-23",
+      "a": "Netherlands",
+      "b": "Chile",
+      "label": 1,
+      "elo_diff": 42.2,
+      "p_elo": 0.5604,
+      "p_logistic": 0.6725,
+      "p_best": 0.6725
+    },
+    {
+      "date": "2014-06-23",
+      "a": "Australia",
+      "b": "Spain",
+      "label": 0,
+      "elo_diff": -264.4,
+      "p_elo": 0.1792,
+      "p_logistic": 0.1094,
+      "p_best": 0.1094
+    },
+    {
+      "date": "2014-06-24",
+      "a": "Italy",
+      "b": "Uruguay",
+      "label": 0,
+      "elo_diff": -45.8,
+      "p_elo": 0.4345,
+      "p_logistic": 0.4282,
+      "p_best": 0.4282
+    },
+    {
+      "date": "2014-06-24",
+      "a": "Greece",
+      "b": "Ivory Coast",
+      "label": 1,
+      "elo_diff": -17.7,
+      "p_elo": 0.4746,
+      "p_logistic": 0.5318,
+      "p_best": 0.5318
+    },
+    {
+      "date": "2014-06-24",
+      "a": "Japan",
+      "b": "Colombia",
+      "label": 0,
+      "elo_diff": -74.0,
+      "p_elo": 0.395,
+      "p_logistic": 0.442,
+      "p_best": 0.442
+    },
+    {
+      "date": "2014-06-25",
+      "a": "Bosnia and Herzegovina",
+      "b": "Iran",
+      "label": 1,
+      "elo_diff": -20.3,
+      "p_elo": 0.4708,
+      "p_logistic": 0.4402,
+      "p_best": 0.4402
+    },
+    {
+      "date": "2014-06-25",
+      "a": "Nigeria",
+      "b": "Argentina",
+      "label": 0,
+      "elo_diff": -200.2,
+      "p_elo": 0.24,
+      "p_logistic": 0.1461,
+      "p_best": 0.1461
+    },
+    {
+      "date": "2014-06-25",
+      "a": "Honduras",
+      "b": "Switzerland",
+      "label": 0,
+      "elo_diff": -125.8,
+      "p_elo": 0.3265,
+      "p_logistic": 0.2423,
+      "p_best": 0.2423
+    },
+    {
+      "date": "2014-06-26",
+      "a": "United States",
+      "b": "Germany",
+      "label": 0,
+      "elo_diff": -98.6,
+      "p_elo": 0.3618,
+      "p_logistic": 0.3244,
+      "p_best": 0.3244
+    },
+    {
+      "date": "2014-06-26",
+      "a": "Portugal",
+      "b": "Ghana",
+      "label": 1,
+      "elo_diff": 117.8,
+      "p_elo": 0.6633,
+      "p_logistic": 0.7768,
+      "p_best": 0.7768
+    },
+    {
+      "date": "2014-06-26",
+      "a": "South Korea",
+      "b": "Belgium",
+      "label": 0,
+      "elo_diff": -99.8,
+      "p_elo": 0.3603,
+      "p_logistic": 0.3384,
+      "p_best": 0.3384
+    },
+    {
+      "date": "2014-06-28",
+      "a": "Colombia",
+      "b": "Uruguay",
+      "label": 1,
+      "elo_diff": 5.6,
+      "p_elo": 0.5081,
+      "p_logistic": 0.5036,
+      "p_best": 0.5036
+    },
+    {
+      "date": "2014-06-29",
+      "a": "Netherlands",
+      "b": "Mexico",
+      "label": 1,
+      "elo_diff": 105.0,
+      "p_elo": 0.6467,
+      "p_logistic": 0.7636,
+      "p_best": 0.7636
+    },
+    {
+      "date": "2014-06-30",
+      "a": "Germany",
+      "b": "Algeria",
+      "label": 1,
+      "elo_diff": 259.5,
+      "p_elo": 0.8166,
+      "p_logistic": 0.9304,
+      "p_best": 0.9304
+    },
+    {
+      "date": "2014-06-30",
+      "a": "France",
+      "b": "Nigeria",
+      "label": 1,
+      "elo_diff": 118.5,
+      "p_elo": 0.6642,
+      "p_logistic": 0.8204,
+      "p_best": 0.8204
+    },
+    {
+      "date": "2014-07-01",
+      "a": "Argentina",
+      "b": "Switzerland",
+      "label": 1,
+      "elo_diff": 159.3,
+      "p_elo": 0.7145,
+      "p_logistic": 0.8402,
+      "p_best": 0.8402
+    },
+    {
+      "date": "2014-07-01",
+      "a": "Belgium",
+      "b": "United States",
+      "label": 1,
+      "elo_diff": -22.8,
+      "p_elo": 0.4673,
+      "p_logistic": 0.5712,
+      "p_best": 0.5712
+    },
+    {
+      "date": "2014-07-04",
+      "a": "France",
+      "b": "Germany",
+      "label": 0,
+      "elo_diff": -77.7,
+      "p_elo": 0.39,
+      "p_logistic": 0.3941,
+      "p_best": 0.3941
+    },
+    {
+      "date": "2014-07-04",
+      "a": "Brazil",
+      "b": "Colombia",
+      "label": 1,
+      "elo_diff": 177.8,
+      "p_elo": 0.7356,
+      "p_logistic": 0.881,
+      "p_best": 0.881
+    },
+    {
+      "date": "2014-07-05",
+      "a": "Argentina",
+      "b": "Belgium",
+      "label": 1,
+      "elo_diff": 144.6,
+      "p_elo": 0.6969,
+      "p_logistic": 0.8178,
+      "p_best": 0.8178
+    },
+    {
+      "date": "2014-07-08",
+      "a": "Brazil",
+      "b": "Germany",
+      "label": 0,
+      "elo_diff": 111.1,
+      "p_elo": 0.6546,
+      "p_logistic": 0.7681,
+      "p_best": 0.7681
+    },
+    {
+      "date": "2014-07-12",
+      "a": "Brazil",
+      "b": "Netherlands",
+      "label": 0,
+      "elo_diff": 126.3,
+      "p_elo": 0.6741,
+      "p_logistic": 0.8,
+      "p_best": 0.8
+    },
+    {
+      "date": "2014-07-13",
+      "a": "Germany",
+      "b": "Argentina",
+      "label": 1,
+      "elo_diff": 5.0,
+      "p_elo": 0.5072,
+      "p_logistic": 0.5599,
+      "p_best": 0.5599
+    },
+    {
+      "date": "2018-06-14",
+      "a": "Russia",
+      "b": "Saudi Arabia",
+      "label": 1,
+      "elo_diff": 123.3,
+      "p_elo": 0.6703,
+      "p_logistic": 0.7783,
+      "p_best": 0.7783
+    },
+    {
+      "date": "2018-06-15",
+      "a": "Egypt",
+      "b": "Uruguay",
+      "label": 0,
+      "elo_diff": -138.4,
+      "p_elo": 0.3107,
+      "p_logistic": 0.2318,
+      "p_best": 0.2318
+    },
+    {
+      "date": "2018-06-15",
+      "a": "Morocco",
+      "b": "Iran",
+      "label": 0,
+      "elo_diff": -79.0,
+      "p_elo": 0.3883,
+      "p_logistic": 0.4398,
+      "p_best": 0.4398
+    },
+    {
+      "date": "2018-06-16",
+      "a": "Peru",
+      "b": "Denmark",
+      "label": 0,
+      "elo_diff": 93.0,
+      "p_elo": 0.6307,
+      "p_logistic": 0.7133,
+      "p_best": 0.7133
+    },
+    {
+      "date": "2018-06-16",
+      "a": "France",
+      "b": "Australia",
+      "label": 1,
+      "elo_diff": 161.1,
+      "p_elo": 0.7166,
+      "p_logistic": 0.8506,
+      "p_best": 0.8506
+    },
+    {
+      "date": "2018-06-16",
+      "a": "Croatia",
+      "b": "Nigeria",
+      "label": 1,
+      "elo_diff": 132.9,
+      "p_elo": 0.6824,
+      "p_logistic": 0.7466,
+      "p_best": 0.7466
+    },
+    {
+      "date": "2018-06-17",
+      "a": "Costa Rica",
+      "b": "Serbia",
+      "label": 0,
+      "elo_diff": 19.0,
+      "p_elo": 0.5273,
+      "p_logistic": 0.6638,
+      "p_best": 0.6638
+    },
+    {
+      "date": "2018-06-17",
+      "a": "Germany",
+      "b": "Mexico",
+      "label": 0,
+      "elo_diff": 86.8,
+      "p_elo": 0.6223,
+      "p_logistic": 0.7114,
+      "p_best": 0.7114
+    },
+    {
+      "date": "2018-06-18",
+      "a": "Sweden",
+      "b": "South Korea",
+      "label": 1,
+      "elo_diff": 24.8,
+      "p_elo": 0.5357,
+      "p_logistic": 0.6349,
+      "p_best": 0.6349
+    },
+    {
+      "date": "2018-06-18",
+      "a": "Belgium",
+      "b": "Panama",
+      "label": 1,
+      "elo_diff": 196.2,
+      "p_elo": 0.7558,
+      "p_logistic": 0.9067,
+      "p_best": 0.9067
+    },
+    {
+      "date": "2018-06-18",
+      "a": "Tunisia",
+      "b": "England",
+      "label": 0,
+      "elo_diff": -195.7,
+      "p_elo": 0.2448,
+      "p_logistic": 0.1588,
+      "p_best": 0.1588
+    },
+    {
+      "date": "2018-06-19",
+      "a": "Poland",
+      "b": "Senegal",
+      "label": 0,
+      "elo_diff": 15.4,
+      "p_elo": 0.5222,
+      "p_logistic": 0.6461,
+      "p_best": 0.6461
+    },
+    {
+      "date": "2018-06-19",
+      "a": "Colombia",
+      "b": "Japan",
+      "label": 0,
+      "elo_diff": 132.5,
+      "p_elo": 0.682,
+      "p_logistic": 0.7647,
+      "p_best": 0.7647
+    },
+    {
+      "date": "2018-06-19",
+      "a": "Russia",
+      "b": "Egypt",
+      "label": 1,
+      "elo_diff": 75.6,
+      "p_elo": 0.6071,
+      "p_logistic": 0.73,
+      "p_best": 0.73
+    },
+    {
+      "date": "2018-06-20",
+      "a": "Portugal",
+      "b": "Morocco",
+      "label": 1,
+      "elo_diff": 156.5,
+      "p_elo": 0.7112,
+      "p_logistic": 0.8037,
+      "p_best": 0.8037
+    },
+    {
+      "date": "2018-06-20",
+      "a": "Iran",
+      "b": "Spain",
+      "label": 0,
+      "elo_diff": -152.7,
+      "p_elo": 0.2934,
+      "p_logistic": 0.27,
+      "p_best": 0.27
+    },
+    {
+      "date": "2018-06-20",
+      "a": "Uruguay",
+      "b": "Saudi Arabia",
+      "label": 1,
+      "elo_diff": 216.9,
+      "p_elo": 0.777,
+      "p_logistic": 0.9125,
+      "p_best": 0.9125
+    },
+    {
+      "date": "2018-06-21",
+      "a": "Argentina",
+      "b": "Croatia",
+      "label": 0,
+      "elo_diff": 95.6,
+      "p_elo": 0.6342,
+      "p_logistic": 0.8203,
+      "p_best": 0.8203
+    },
+    {
+      "date": "2018-06-21",
+      "a": "France",
+      "b": "Peru",
+      "label": 1,
+      "elo_diff": 84.2,
+      "p_elo": 0.6188,
+      "p_logistic": 0.7578,
+      "p_best": 0.7578
+    },
+    {
+      "date": "2018-06-22",
+      "a": "Nigeria",
+      "b": "Iceland",
+      "label": 1,
+      "elo_diff": -7.0,
+      "p_elo": 0.4899,
+      "p_logistic": 0.5676,
+      "p_best": 0.5676
+    },
+    {
+      "date": "2018-06-22",
+      "a": "Brazil",
+      "b": "Costa Rica",
+      "label": 1,
+      "elo_diff": 302.9,
+      "p_elo": 0.8512,
+      "p_logistic": 0.9566,
+      "p_best": 0.9566
+    },
+    {
+      "date": "2018-06-22",
+      "a": "Serbia",
+      "b": "Switzerland",
+      "label": 0,
+      "elo_diff": -89.8,
+      "p_elo": 0.3736,
+      "p_logistic": 0.2709,
+      "p_best": 0.2709
+    },
+    {
+      "date": "2018-06-23",
+      "a": "Germany",
+      "b": "Sweden",
+      "label": 1,
+      "elo_diff": 159.2,
+      "p_elo": 0.7143,
+      "p_logistic": 0.7882,
+      "p_best": 0.7882
+    },
+    {
+      "date": "2018-06-23",
+      "a": "Belgium",
+      "b": "Tunisia",
+      "label": 1,
+      "elo_diff": 181.1,
+      "p_elo": 0.7394,
+      "p_logistic": 0.8767,
+      "p_best": 0.8767
+    },
+    {
+      "date": "2018-06-23",
+      "a": "South Korea",
+      "b": "Mexico",
+      "label": 0,
+      "elo_diff": -149.4,
+      "p_elo": 0.2974,
+      "p_logistic": 0.2851,
+      "p_best": 0.2851
+    },
+    {
+      "date": "2018-06-24",
+      "a": "England",
+      "b": "Panama",
+      "label": 1,
+      "elo_diff": 234.3,
+      "p_elo": 0.7939,
+      "p_logistic": 0.9394,
+      "p_best": 0.9394
+    },
+    {
+      "date": "2018-06-24",
+      "a": "Poland",
+      "b": "Colombia",
+      "label": 0,
+      "elo_diff": -90.7,
+      "p_elo": 0.3724,
+      "p_logistic": 0.4392,
+      "p_best": 0.4392
+    },
+    {
+      "date": "2018-06-25",
+      "a": "Russia",
+      "b": "Uruguay",
+      "label": 0,
+      "elo_diff": -73.7,
+      "p_elo": 0.3955,
+      "p_logistic": 0.3639,
+      "p_best": 0.3639
+    },
+    {
+      "date": "2018-06-25",
+      "a": "Saudi Arabia",
+      "b": "Egypt",
+      "label": 1,
+      "elo_diff": -59.5,
+      "p_elo": 0.4153,
+      "p_logistic": 0.4226,
+      "p_best": 0.4226
+    },
+    {
+      "date": "2018-06-26",
+      "a": "Iceland",
+      "b": "Croatia",
+      "label": 0,
+      "elo_diff": -168.6,
+      "p_elo": 0.2748,
+      "p_logistic": 0.2439,
+      "p_best": 0.2439
+    },
+    {
+      "date": "2018-06-26",
+      "a": "Nigeria",
+      "b": "Argentina",
+      "label": 0,
+      "elo_diff": -216.3,
+      "p_elo": 0.2236,
+      "p_logistic": 0.1412,
+      "p_best": 0.1412
+    },
+    {
+      "date": "2018-06-26",
+      "a": "Australia",
+      "b": "Peru",
+      "label": 0,
+      "elo_diff": -80.4,
+      "p_elo": 0.3863,
+      "p_logistic": 0.3953,
+      "p_best": 0.3953
+    },
+    {
+      "date": "2018-06-27",
+      "a": "Serbia",
+      "b": "Brazil",
+      "label": 0,
+      "elo_diff": -309.1,
+      "p_elo": 0.1444,
+      "p_logistic": 0.0563,
+      "p_best": 0.0563
+    },
+    {
+      "date": "2018-06-27",
+      "a": "South Korea",
+      "b": "Germany",
+      "label": 1,
+      "elo_diff": -220.3,
+      "p_elo": 0.2196,
+      "p_logistic": 0.1739,
+      "p_best": 0.1739
+    },
+    {
+      "date": "2018-06-27",
+      "a": "Mexico",
+      "b": "Sweden",
+      "label": 0,
+      "elo_diff": 116.3,
+      "p_elo": 0.6613,
+      "p_logistic": 0.751,
+      "p_best": 0.751
+    },
+    {
+      "date": "2018-06-28",
+      "a": "Panama",
+      "b": "Tunisia",
+      "label": 0,
+      "elo_diff": -25.5,
+      "p_elo": 0.4633,
+      "p_logistic": 0.4924,
+      "p_best": 0.4924
+    },
+    {
+      "date": "2018-06-28",
+      "a": "Senegal",
+      "b": "Colombia",
+      "label": 0,
+      "elo_diff": -90.6,
+      "p_elo": 0.3724,
+      "p_logistic": 0.3909,
+      "p_best": 0.3909
+    },
+    {
+      "date": "2018-06-28",
+      "a": "England",
+      "b": "Belgium",
+      "label": 0,
+      "elo_diff": 25.0,
+      "p_elo": 0.536,
+      "p_logistic": 0.6564,
+      "p_best": 0.6564
+    },
+    {
+      "date": "2018-06-28",
+      "a": "Japan",
+      "b": "Poland",
+      "label": 0,
+      "elo_diff": 0.5,
+      "p_elo": 0.5007,
+      "p_logistic": 0.5342,
+      "p_best": 0.5342
+    },
+    {
+      "date": "2018-06-30",
+      "a": "Uruguay",
+      "b": "Portugal",
+      "label": 1,
+      "elo_diff": -20.2,
+      "p_elo": 0.471,
+      "p_logistic": 0.6155,
+      "p_best": 0.6155
+    },
+    {
+      "date": "2018-06-30",
+      "a": "France",
+      "b": "Argentina",
+      "label": 1,
+      "elo_diff": 4.6,
+      "p_elo": 0.5067,
+      "p_logistic": 0.5691,
+      "p_best": 0.5691
+    },
+    {
+      "date": "2018-07-02",
+      "a": "Brazil",
+      "b": "Mexico",
+      "label": 1,
+      "elo_diff": 194.6,
+      "p_elo": 0.7541,
+      "p_logistic": 0.8692,
+      "p_best": 0.8692
+    },
+    {
+      "date": "2018-07-02",
+      "a": "Belgium",
+      "b": "Japan",
+      "label": 1,
+      "elo_diff": 164.0,
+      "p_elo": 0.72,
+      "p_logistic": 0.8499,
+      "p_best": 0.8499
+    },
+    {
+      "date": "2018-07-03",
+      "a": "Sweden",
+      "b": "Switzerland",
+      "label": 1,
+      "elo_diff": -70.7,
+      "p_elo": 0.3997,
+      "p_logistic": 0.468,
+      "p_best": 0.468
+    },
+    {
+      "date": "2018-07-06",
+      "a": "Brazil",
+      "b": "Belgium",
+      "label": 0,
+      "elo_diff": 139.1,
+      "p_elo": 0.6901,
+      "p_logistic": 0.8054,
+      "p_best": 0.8054
+    },
+    {
+      "date": "2018-07-06",
+      "a": "Uruguay",
+      "b": "France",
+      "label": 0,
+      "elo_diff": -63.0,
+      "p_elo": 0.4103,
+      "p_logistic": 0.4743,
+      "p_best": 0.4743
+    },
+    {
+      "date": "2018-07-07",
+      "a": "Sweden",
+      "b": "England",
+      "label": 0,
+      "elo_diff": -123.0,
+      "p_elo": 0.3301,
+      "p_logistic": 0.3412,
+      "p_best": 0.3412
+    },
+    {
+      "date": "2018-07-10",
+      "a": "France",
+      "b": "Belgium",
+      "label": 1,
+      "elo_diff": 20.1,
+      "p_elo": 0.5289,
+      "p_logistic": 0.6035,
+      "p_best": 0.6035
+    },
+    {
+      "date": "2018-07-11",
+      "a": "Croatia",
+      "b": "England",
+      "label": 1,
+      "elo_diff": -58.2,
+      "p_elo": 0.417,
+      "p_logistic": 0.3144,
+      "p_best": 0.3144
+    },
+    {
+      "date": "2018-07-14",
+      "a": "Belgium",
+      "b": "England",
+      "label": 1,
+      "elo_diff": 19.9,
+      "p_elo": 0.5286,
+      "p_logistic": 0.5717,
+      "p_best": 0.5717
+    },
+    {
+      "date": "2018-07-15",
+      "a": "France",
+      "b": "Croatia",
+      "label": 1,
+      "elo_diff": 92.9,
+      "p_elo": 0.6306,
+      "p_logistic": 0.8101,
+      "p_best": 0.8101
+    },
+    {
+      "date": "2022-11-20",
+      "a": "Qatar",
+      "b": "Ecuador",
+      "label": 0,
+      "elo_diff": -22.0,
+      "p_elo": 0.4684,
+      "p_logistic": 0.5888,
+      "p_best": 0.5888
+    },
+    {
+      "date": "2022-11-21",
+      "a": "Senegal",
+      "b": "Netherlands",
+      "label": 0,
+      "elo_diff": -179.3,
+      "p_elo": 0.2627,
+      "p_logistic": 0.1858,
+      "p_best": 0.1858
+    },
+    {
+      "date": "2022-11-21",
+      "a": "England",
+      "b": "Iran",
+      "label": 1,
+      "elo_diff": 67.2,
+      "p_elo": 0.5955,
+      "p_logistic": 0.724,
+      "p_best": 0.724
+    },
+    {
+      "date": "2022-11-22",
+      "a": "France",
+      "b": "Australia",
+      "label": 1,
+      "elo_diff": 173.3,
+      "p_elo": 0.7306,
+      "p_logistic": 0.8382,
+      "p_best": 0.8382
+    },
+    {
+      "date": "2022-11-22",
+      "a": "Argentina",
+      "b": "Saudi Arabia",
+      "label": 0,
+      "elo_diff": 340.3,
+      "p_elo": 0.8764,
+      "p_logistic": 0.9639,
+      "p_best": 0.9639
+    },
+    {
+      "date": "2022-11-23",
+      "a": "Spain",
+      "b": "Costa Rica",
+      "label": 1,
+      "elo_diff": 217.3,
+      "p_elo": 0.7775,
+      "p_logistic": 0.8721,
+      "p_best": 0.8721
+    },
+    {
+      "date": "2022-11-23",
+      "a": "Belgium",
+      "b": "Canada",
+      "label": 1,
+      "elo_diff": 172.9,
+      "p_elo": 0.7301,
+      "p_logistic": 0.8688,
+      "p_best": 0.8688
+    },
+    {
+      "date": "2022-11-23",
+      "a": "Germany",
+      "b": "Japan",
+      "label": 0,
+      "elo_diff": 99.2,
+      "p_elo": 0.639,
+      "p_logistic": 0.7677,
+      "p_best": 0.7677
+    },
+    {
+      "date": "2022-11-24",
+      "a": "Brazil",
+      "b": "Serbia",
+      "label": 1,
+      "elo_diff": 246.7,
+      "p_elo": 0.8053,
+      "p_logistic": 0.9335,
+      "p_best": 0.9335
+    },
+    {
+      "date": "2022-11-24",
+      "a": "Portugal",
+      "b": "Ghana",
+      "label": 1,
+      "elo_diff": 252.8,
+      "p_elo": 0.8108,
+      "p_logistic": 0.8985,
+      "p_best": 0.8985
+    },
+    {
+      "date": "2022-11-24",
+      "a": "Switzerland",
+      "b": "Cameroon",
+      "label": 1,
+      "elo_diff": 147.7,
+      "p_elo": 0.7007,
+      "p_logistic": 0.8397,
+      "p_best": 0.8397
+    },
+    {
+      "date": "2022-11-25",
+      "a": "Wales",
+      "b": "Iran",
+      "label": 0,
+      "elo_diff": -81.4,
+      "p_elo": 0.3849,
+      "p_logistic": 0.4056,
+      "p_best": 0.4056
+    },
+    {
+      "date": "2022-11-25",
+      "a": "Qatar",
+      "b": "Senegal",
+      "label": 0,
+      "elo_diff": 15.2,
+      "p_elo": 0.5219,
+      "p_logistic": 0.6562,
+      "p_best": 0.6562
+    },
+    {
+      "date": "2022-11-26",
+      "a": "Tunisia",
+      "b": "Australia",
+      "label": 0,
+      "elo_diff": -20.6,
+      "p_elo": 0.4704,
+      "p_logistic": 0.5422,
+      "p_best": 0.5422
+    },
+    {
+      "date": "2022-11-26",
+      "a": "France",
+      "b": "Denmark",
+      "label": 1,
+      "elo_diff": 87.2,
+      "p_elo": 0.6229,
+      "p_logistic": 0.7191,
+      "p_best": 0.7191
+    },
+    {
+      "date": "2022-11-26",
+      "a": "Argentina",
+      "b": "Mexico",
+      "label": 1,
+      "elo_diff": 187.6,
+      "p_elo": 0.7465,
+      "p_logistic": 0.8618,
+      "p_best": 0.8618
+    },
+    {
+      "date": "2022-11-26",
+      "a": "Poland",
+      "b": "Saudi Arabia",
+      "label": 1,
+      "elo_diff": 78.4,
+      "p_elo": 0.6109,
+      "p_logistic": 0.7185,
+      "p_best": 0.7185
+    },
+    {
+      "date": "2022-11-27",
+      "a": "Japan",
+      "b": "Costa Rica",
+      "label": 0,
+      "elo_diff": 76.0,
+      "p_elo": 0.6076,
+      "p_logistic": 0.7046,
+      "p_best": 0.7046
+    },
+    {
+      "date": "2022-11-27",
+      "a": "Belgium",
+      "b": "Morocco",
+      "label": 0,
+      "elo_diff": 156.0,
+      "p_elo": 0.7106,
+      "p_logistic": 0.8254,
+      "p_best": 0.8254
+    },
+    {
+      "date": "2022-11-27",
+      "a": "Croatia",
+      "b": "Canada",
+      "label": 1,
+      "elo_diff": 109.6,
+      "p_elo": 0.6527,
+      "p_logistic": 0.7604,
+      "p_best": 0.7604
+    },
+    {
+      "date": "2022-11-28",
+      "a": "South Korea",
+      "b": "Ghana",
+      "label": 0,
+      "elo_diff": 161.8,
+      "p_elo": 0.7174,
+      "p_logistic": 0.8554,
+      "p_best": 0.8554
+    },
+    {
+      "date": "2022-11-28",
+      "a": "Brazil",
+      "b": "Switzerland",
+      "label": 1,
+      "elo_diff": 231.4,
+      "p_elo": 0.7912,
+      "p_logistic": 0.9004,
+      "p_best": 0.9004
+    },
+    {
+      "date": "2022-11-28",
+      "a": "Portugal",
+      "b": "Uruguay",
+      "label": 1,
+      "elo_diff": 37.1,
+      "p_elo": 0.5533,
+      "p_logistic": 0.5649,
+      "p_best": 0.5649
+    },
+    {
+      "date": "2022-11-29",
+      "a": "Qatar",
+      "b": "Netherlands",
+      "label": 0,
+      "elo_diff": -184.8,
+      "p_elo": 0.2566,
+      "p_logistic": 0.2074,
+      "p_best": 0.2074
+    },
+    {
+      "date": "2022-11-29",
+      "a": "Ecuador",
+      "b": "Senegal",
+      "label": 0,
+      "elo_diff": 51.5,
+      "p_elo": 0.5736,
+      "p_logistic": 0.6429,
+      "p_best": 0.6429
+    },
+    {
+      "date": "2022-11-29",
+      "a": "Wales",
+      "b": "England",
+      "label": 0,
+      "elo_diff": -173.8,
+      "p_elo": 0.2688,
+      "p_logistic": 0.1827,
+      "p_best": 0.1827
+    },
+    {
+      "date": "2022-11-29",
+      "a": "Iran",
+      "b": "United States",
+      "label": 0,
+      "elo_diff": 21.4,
+      "p_elo": 0.5307,
+      "p_logistic": 0.5742,
+      "p_best": 0.5742
+    },
+    {
+      "date": "2022-11-30",
+      "a": "Australia",
+      "b": "Denmark",
+      "label": 1,
+      "elo_diff": -78.7,
+      "p_elo": 0.3886,
+      "p_logistic": 0.3702,
+      "p_best": 0.3702
+    },
+    {
+      "date": "2022-11-30",
+      "a": "Saudi Arabia",
+      "b": "Mexico",
+      "label": 0,
+      "elo_diff": -113.9,
+      "p_elo": 0.3418,
+      "p_logistic": 0.3181,
+      "p_best": 0.3181
+    },
+    {
+      "date": "2022-11-30",
+      "a": "Tunisia",
+      "b": "France",
+      "label": 1,
+      "elo_diff": -227.2,
+      "p_elo": 0.2129,
+      "p_logistic": 0.151,
+      "p_best": 0.151
+    },
+    {
+      "date": "2022-11-30",
+      "a": "Poland",
+      "b": "Argentina",
+      "label": 0,
+      "elo_diff": -216.6,
+      "p_elo": 0.2232,
+      "p_logistic": 0.1728,
+      "p_best": 0.1728
+    },
+    {
+      "date": "2022-12-01",
+      "a": "Japan",
+      "b": "Spain",
+      "label": 1,
+      "elo_diff": -163.8,
+      "p_elo": 0.2803,
+      "p_logistic": 0.2579,
+      "p_best": 0.2579
+    },
+    {
+      "date": "2022-12-01",
+      "a": "Canada",
+      "b": "Morocco",
+      "label": 0,
+      "elo_diff": -55.2,
+      "p_elo": 0.4212,
+      "p_logistic": 0.3786,
+      "p_best": 0.3786
+    },
+    {
+      "date": "2022-12-01",
+      "a": "Costa Rica",
+      "b": "Germany",
+      "label": 0,
+      "elo_diff": -132.7,
+      "p_elo": 0.3178,
+      "p_logistic": 0.2866,
+      "p_best": 0.2866
+    },
+    {
+      "date": "2022-12-02",
+      "a": "South Korea",
+      "b": "Portugal",
+      "label": 1,
+      "elo_diff": -128.0,
+      "p_elo": 0.3237,
+      "p_logistic": 0.3731,
+      "p_best": 0.3731
+    },
+    {
+      "date": "2022-12-02",
+      "a": "Cameroon",
+      "b": "Brazil",
+      "label": 1,
+      "elo_diff": -394.0,
+      "p_elo": 0.0938,
+      "p_logistic": 0.0331,
+      "p_best": 0.0331
+    },
+    {
+      "date": "2022-12-02",
+      "a": "Serbia",
+      "b": "Switzerland",
+      "label": 0,
+      "elo_diff": -24.1,
+      "p_elo": 0.4653,
+      "p_logistic": 0.4055,
+      "p_best": 0.4055
+    },
+    {
+      "date": "2022-12-02",
+      "a": "Ghana",
+      "b": "Uruguay",
+      "label": 0,
+      "elo_diff": -196.8,
+      "p_elo": 0.2437,
+      "p_logistic": 0.189,
+      "p_best": 0.189
+    },
+    {
+      "date": "2022-12-03",
+      "a": "Netherlands",
+      "b": "United States",
+      "label": 1,
+      "elo_diff": 112.0,
+      "p_elo": 0.6558,
+      "p_logistic": 0.7913,
+      "p_best": 0.7913
+    },
+    {
+      "date": "2022-12-03",
+      "a": "Argentina",
+      "b": "Australia",
+      "label": 1,
+      "elo_diff": 221.4,
+      "p_elo": 0.7815,
+      "p_logistic": 0.9108,
+      "p_best": 0.9108
+    },
+    {
+      "date": "2022-12-04",
+      "a": "England",
+      "b": "Senegal",
+      "label": 1,
+      "elo_diff": 144.4,
+      "p_elo": 0.6966,
+      "p_logistic": 0.8441,
+      "p_best": 0.8441
+    },
+    {
+      "date": "2022-12-04",
+      "a": "France",
+      "b": "Poland",
+      "label": 1,
+      "elo_diff": 156.4,
+      "p_elo": 0.711,
+      "p_logistic": 0.8022,
+      "p_best": 0.8022
+    },
+    {
+      "date": "2022-12-05",
+      "a": "Brazil",
+      "b": "South Korea",
+      "label": 1,
+      "elo_diff": 235.9,
+      "p_elo": 0.7955,
+      "p_logistic": 0.8903,
+      "p_best": 0.8903
+    },
+    {
+      "date": "2022-12-06",
+      "a": "Portugal",
+      "b": "Switzerland",
+      "label": 1,
+      "elo_diff": 68.1,
+      "p_elo": 0.5967,
+      "p_logistic": 0.6397,
+      "p_best": 0.6397
+    },
+    {
+      "date": "2022-12-10",
+      "a": "Morocco",
+      "b": "Portugal",
+      "label": 1,
+      "elo_diff": -114.2,
+      "p_elo": 0.3414,
+      "p_logistic": 0.3331,
+      "p_best": 0.3331
+    },
+    {
+      "date": "2022-12-10",
+      "a": "England",
+      "b": "France",
+      "label": 0,
+      "elo_diff": -24.3,
+      "p_elo": 0.4651,
+      "p_logistic": 0.5702,
+      "p_best": 0.5702
+    },
+    {
+      "date": "2022-12-13",
+      "a": "Argentina",
+      "b": "Croatia",
+      "label": 1,
+      "elo_diff": 144.0,
+      "p_elo": 0.6961,
+      "p_logistic": 0.8763,
+      "p_best": 0.8763
+    },
+    {
+      "date": "2022-12-14",
+      "a": "France",
+      "b": "Morocco",
+      "label": 1,
+      "elo_diff": 134.8,
+      "p_elo": 0.6849,
+      "p_logistic": 0.8243,
+      "p_best": 0.8243
+    },
+    {
+      "date": "2022-12-17",
+      "a": "Croatia",
+      "b": "Morocco",
+      "label": 1,
+      "elo_diff": 46.9,
+      "p_elo": 0.5671,
+      "p_logistic": 0.577,
+      "p_best": 0.577
+    },
+    {
+      "date": "2026-06-11",
+      "a": "South Korea",
+      "b": "Czech Republic",
+      "label": 1,
+      "elo_diff": 65.3,
+      "p_elo": 0.5928,
+      "p_logistic": 0.7717,
+      "p_best": 0.7717
+    },
+    {
+      "date": "2026-06-11",
+      "a": "Mexico",
+      "b": "South Africa",
+      "label": 1,
+      "elo_diff": 297.7,
+      "p_elo": 0.8473,
+      "p_logistic": 0.9631,
+      "p_best": 0.9631
+    },
+    {
+      "date": "2026-06-12",
+      "a": "United States",
+      "b": "Paraguay",
+      "label": 1,
+      "elo_diff": 33.1,
+      "p_elo": 0.5475,
+      "p_logistic": 0.6369,
+      "p_best": 0.6369
+    },
+    {
+      "date": "2026-06-13",
+      "a": "Australia",
+      "b": "Turkey",
+      "label": 1,
+      "elo_diff": -45.0,
+      "p_elo": 0.4356,
+      "p_logistic": 0.4215,
+      "p_best": 0.4215
+    },
+    {
+      "date": "2026-06-13",
+      "a": "Haiti",
+      "b": "Scotland",
+      "label": 0,
+      "elo_diff": -97.6,
+      "p_elo": 0.3631,
+      "p_logistic": 0.3009,
+      "p_best": 0.3009
+    },
+    {
+      "date": "2026-06-14",
+      "a": "Sweden",
+      "b": "Tunisia",
+      "label": 1,
+      "elo_diff": 32.7,
+      "p_elo": 0.547,
+      "p_logistic": 0.7189,
+      "p_best": 0.7189
+    },
+    {
+      "date": "2026-06-14",
+      "a": "Germany",
+      "b": "Cura\u00e7ao",
+      "label": 1,
+      "elo_diff": 382.5,
+      "p_elo": 0.9004,
+      "p_logistic": 0.9813,
+      "p_best": 0.9813
+    },
+    {
+      "date": "2026-06-14",
+      "a": "Ivory Coast",
+      "b": "Ecuador",
+      "label": 1,
+      "elo_diff": -125.2,
+      "p_elo": 0.3272,
+      "p_logistic": 0.3388,
+      "p_best": 0.3388
+    },
+    {
+      "date": "2026-06-16",
+      "a": "Iraq",
+      "b": "Norway",
+      "label": 0,
+      "elo_diff": -96.7,
+      "p_elo": 0.3643,
+      "p_logistic": 0.3314,
+      "p_best": 0.3314
+    },
+    {
+      "date": "2026-06-16",
+      "a": "Argentina",
+      "b": "Algeria",
+      "label": 1,
+      "elo_diff": 218.7,
+      "p_elo": 0.7789,
+      "p_logistic": 0.9162,
+      "p_best": 0.9162
+    },
+    {
+      "date": "2026-06-16",
+      "a": "France",
+      "b": "Senegal",
+      "label": 1,
+      "elo_diff": 147.5,
+      "p_elo": 0.7004,
+      "p_logistic": 0.8487,
+      "p_best": 0.8487
+    },
+    {
+      "date": "2026-06-16",
+      "a": "Austria",
+      "b": "Jordan",
+      "label": 1,
+      "elo_diff": 126.1,
+      "p_elo": 0.674,
+      "p_logistic": 0.8551,
+      "p_best": 0.8551
+    },
+    {
+      "date": "2026-06-17",
+      "a": "England",
+      "b": "Croatia",
+      "label": 1,
+      "elo_diff": 46.9,
+      "p_elo": 0.5671,
+      "p_logistic": 0.7823,
+      "p_best": 0.7823
+    },
+    {
+      "date": "2026-06-17",
+      "a": "Ghana",
+      "b": "Panama",
+      "label": 1,
+      "elo_diff": -145.7,
+      "p_elo": 0.3018,
+      "p_logistic": 0.2802,
+      "p_best": 0.2802
+    },
+    {
+      "date": "2026-06-17",
+      "a": "Uzbekistan",
+      "b": "Colombia",
+      "label": 0,
+      "elo_diff": -193.5,
+      "p_elo": 0.2471,
+      "p_logistic": 0.1777,
+      "p_best": 0.1777
+    },
+    {
+      "date": "2026-06-18",
+      "a": "Canada",
+      "b": "Qatar",
+      "label": 1,
+      "elo_diff": 271.9,
+      "p_elo": 0.8271,
+      "p_logistic": 0.9148,
+      "p_best": 0.9148
+    },
+    {
+      "date": "2026-06-18",
+      "a": "Mexico",
+      "b": "South Korea",
+      "label": 1,
+      "elo_diff": 103.9,
+      "p_elo": 0.6452,
+      "p_logistic": 0.7833,
+      "p_best": 0.7833
+    },
+    {
+      "date": "2026-06-18",
+      "a": "Switzerland",
+      "b": "Bosnia and Herzegovina",
+      "label": 1,
+      "elo_diff": 194.8,
+      "p_elo": 0.7543,
+      "p_logistic": 0.9043,
+      "p_best": 0.9043
+    },
+    {
+      "date": "2026-06-19",
+      "a": "Brazil",
+      "b": "Haiti",
+      "label": 1,
+      "elo_diff": 337.0,
+      "p_elo": 0.8743,
+      "p_logistic": 0.968,
+      "p_best": 0.968
+    },
+    {
+      "date": "2026-06-19",
+      "a": "Turkey",
+      "b": "Paraguay",
+      "label": 0,
+      "elo_diff": 43.7,
+      "p_elo": 0.5626,
+      "p_logistic": 0.6296,
+      "p_best": 0.6296
+    },
+    {
+      "date": "2026-06-19",
+      "a": "Scotland",
+      "b": "Morocco",
+      "label": 0,
+      "elo_diff": -144.8,
+      "p_elo": 0.3029,
+      "p_logistic": 0.3309,
+      "p_best": 0.3309
+    },
+    {
+      "date": "2026-06-19",
+      "a": "United States",
+      "b": "Australia",
+      "label": 1,
+      "elo_diff": 29.0,
+      "p_elo": 0.5417,
+      "p_logistic": 0.6594,
+      "p_best": 0.6594
+    },
+    {
+      "date": "2026-06-20",
+      "a": "Germany",
+      "b": "Ivory Coast",
+      "label": 1,
+      "elo_diff": 135.1,
+      "p_elo": 0.6852,
+      "p_logistic": 0.8439,
+      "p_best": 0.8439
+    },
+    {
+      "date": "2026-06-20",
+      "a": "Tunisia",
+      "b": "Japan",
+      "label": 0,
+      "elo_diff": -195.5,
+      "p_elo": 0.245,
+      "p_logistic": 0.1743,
+      "p_best": 0.1743
+    },
+    {
+      "date": "2026-06-20",
+      "a": "Netherlands",
+      "b": "Sweden",
+      "label": 1,
+      "elo_diff": 150.4,
+      "p_elo": 0.7038,
+      "p_logistic": 0.7537,
+      "p_best": 0.7537
+    },
+    {
+      "date": "2026-06-21",
+      "a": "Spain",
+      "b": "Saudi Arabia",
+      "label": 1,
+      "elo_diff": 348.6,
+      "p_elo": 0.8815,
+      "p_logistic": 0.9525,
+      "p_best": 0.9525
+    },
+    {
+      "date": "2026-06-21",
+      "a": "New Zealand",
+      "b": "Egypt",
+      "label": 0,
+      "elo_diff": -118.0,
+      "p_elo": 0.3365,
+      "p_logistic": 0.255,
+      "p_best": 0.255
+    },
+    {
+      "date": "2026-06-22",
+      "a": "Norway",
+      "b": "Senegal",
+      "label": 1,
+      "elo_diff": -7.5,
+      "p_elo": 0.4891,
+      "p_logistic": 0.6077,
+      "p_best": 0.6077
+    },
+    {
+      "date": "2026-06-22",
+      "a": "France",
+      "b": "Iraq",
+      "label": 1,
+      "elo_diff": 283.7,
+      "p_elo": 0.8366,
+      "p_logistic": 0.9385,
+      "p_best": 0.9385
+    },
+    {
+      "date": "2026-06-22",
+      "a": "Argentina",
+      "b": "Austria",
+      "label": 1,
+      "elo_diff": 230.7,
+      "p_elo": 0.7905,
+      "p_logistic": 0.8988,
+      "p_best": 0.8988
+    },
+    {
+      "date": "2026-06-22",
+      "a": "Jordan",
+      "b": "Algeria",
+      "label": 0,
+      "elo_diff": -143.1,
+      "p_elo": 0.3049,
+      "p_logistic": 0.2421,
+      "p_best": 0.2421
+    },
+    {
+      "date": "2026-06-23",
+      "a": "Colombia",
+      "b": "DR Congo",
+      "label": 1,
+      "elo_diff": 257.8,
+      "p_elo": 0.8152,
+      "p_logistic": 0.9059,
+      "p_best": 0.9059
+    },
+    {
+      "date": "2026-06-23",
+      "a": "Panama",
+      "b": "Croatia",
+      "label": 0,
+      "elo_diff": -141.5,
+      "p_elo": 0.3069,
+      "p_logistic": 0.3446,
+      "p_best": 0.3446
+    },
+    {
+      "date": "2026-06-23",
+      "a": "Portugal",
+      "b": "Uzbekistan",
+      "label": 1,
+      "elo_diff": 195.3,
+      "p_elo": 0.7548,
+      "p_logistic": 0.9007,
+      "p_best": 0.9007
+    },
+    {
+      "date": "2026-06-24",
+      "a": "Morocco",
+      "b": "Haiti",
+      "label": 1,
+      "elo_diff": 270.1,
+      "p_elo": 0.8256,
+      "p_logistic": 0.9276,
+      "p_best": 0.9276
+    },
+    {
+      "date": "2026-06-24",
+      "a": "South Africa",
+      "b": "South Korea",
+      "label": 1,
+      "elo_diff": -188.7,
+      "p_elo": 0.2523,
+      "p_logistic": 0.1473,
+      "p_best": 0.1473
+    },
+    {
+      "date": "2026-06-24",
+      "a": "Bosnia and Herzegovina",
+      "b": "Qatar",
+      "label": 1,
+      "elo_diff": 48.9,
+      "p_elo": 0.5699,
+      "p_logistic": 0.5903,
+      "p_best": 0.5903
+    },
+    {
+      "date": "2026-06-24",
+      "a": "Mexico",
+      "b": "Czech Republic",
+      "label": 1,
+      "elo_diff": 201.1,
+      "p_elo": 0.7609,
+      "p_logistic": 0.9327,
+      "p_best": 0.9327
+    },
+    {
+      "date": "2026-06-24",
+      "a": "Canada",
+      "b": "Switzerland",
+      "label": 0,
+      "elo_diff": 24.7,
+      "p_elo": 0.5355,
+      "p_logistic": 0.5482,
+      "p_best": 0.5482
+    },
+    {
+      "date": "2026-06-24",
+      "a": "Scotland",
+      "b": "Brazil",
+      "label": 0,
+      "elo_diff": -232.3,
+      "p_elo": 0.208,
+      "p_logistic": 0.1423,
+      "p_best": 0.1423
+    },
+    {
+      "date": "2026-06-25",
+      "a": "Tunisia",
+      "b": "Netherlands",
+      "label": 0,
+      "elo_diff": -217.9,
+      "p_elo": 0.222,
+      "p_logistic": 0.1458,
+      "p_best": 0.1458
+    },
+    {
+      "date": "2026-06-25",
+      "a": "Ecuador",
+      "b": "Germany",
+      "label": 1,
+      "elo_diff": -58.8,
+      "p_elo": 0.4161,
+      "p_logistic": 0.3187,
+      "p_best": 0.3187
+    },
+    {
+      "date": "2026-06-25",
+      "a": "United States",
+      "b": "Turkey",
+      "label": 0,
+      "elo_diff": 35.6,
+      "p_elo": 0.5511,
+      "p_logistic": 0.6855,
+      "p_best": 0.6855
+    },
+    {
+      "date": "2026-06-25",
+      "a": "Cura\u00e7ao",
+      "b": "Ivory Coast",
+      "label": 0,
+      "elo_diff": -235.5,
+      "p_elo": 0.2049,
+      "p_logistic": 0.1251,
+      "p_best": 0.1251
+    },
+    {
+      "date": "2026-06-26",
+      "a": "Uruguay",
+      "b": "Spain",
+      "label": 0,
+      "elo_diff": -160.9,
+      "p_elo": 0.2837,
+      "p_logistic": 0.2878,
+      "p_best": 0.2878
+    },
+    {
+      "date": "2026-06-26",
+      "a": "Senegal",
+      "b": "Iraq",
+      "label": 1,
+      "elo_diff": 113.4,
+      "p_elo": 0.6577,
+      "p_logistic": 0.7439,
+      "p_best": 0.7439
+    },
+    {
+      "date": "2026-06-26",
+      "a": "Norway",
+      "b": "France",
+      "label": 0,
+      "elo_diff": -161.1,
+      "p_elo": 0.2834,
+      "p_logistic": 0.2657,
+      "p_best": 0.2657
+    },
+    {
+      "date": "2026-06-26",
+      "a": "New Zealand",
+      "b": "Belgium",
+      "label": 0,
+      "elo_diff": -242.3,
+      "p_elo": 0.1986,
+      "p_logistic": 0.1068,
+      "p_best": 0.1068
+    },
+    {
+      "date": "2026-06-27",
+      "a": "DR Congo",
+      "b": "Uzbekistan",
+      "label": 1,
+      "elo_diff": -51.0,
+      "p_elo": 0.4272,
+      "p_logistic": 0.5336,
+      "p_best": 0.5336
+    },
+    {
+      "date": "2026-06-27",
+      "a": "Croatia",
+      "b": "Ghana",
+      "label": 1,
+      "elo_diff": 252.4,
+      "p_elo": 0.8104,
+      "p_logistic": 0.8665,
+      "p_best": 0.8665
+    },
+    {
+      "date": "2026-06-27",
+      "a": "Panama",
+      "b": "England",
+      "label": 0,
+      "elo_diff": -207.8,
+      "p_elo": 0.2321,
+      "p_logistic": 0.1223,
+      "p_best": 0.1223
+    },
+    {
+      "date": "2026-06-27",
+      "a": "Jordan",
+      "b": "Argentina",
+      "label": 0,
+      "elo_diff": -384.8,
+      "p_elo": 0.0984,
+      "p_logistic": 0.029,
+      "p_best": 0.029
+    },
+    {
+      "date": "2026-06-28",
+      "a": "South Africa",
+      "b": "Canada",
+      "label": 0,
+      "elo_diff": -139.9,
+      "p_elo": 0.3088,
+      "p_logistic": 0.3034,
+      "p_best": 0.3034
+    },
+    {
+      "date": "2026-06-29",
+      "a": "Brazil",
+      "b": "Japan",
+      "label": 1,
+      "elo_diff": 78.6,
+      "p_elo": 0.6112,
+      "p_logistic": 0.7508,
+      "p_best": 0.7508
+    },
+    {
+      "date": "2026-06-30",
+      "a": "Mexico",
+      "b": "Ecuador",
+      "label": 1,
+      "elo_diff": 63.1,
+      "p_elo": 0.5898,
+      "p_logistic": 0.7927,
+      "p_best": 0.7927
+    },
+    {
+      "date": "2026-06-30",
+      "a": "France",
+      "b": "Sweden",
+      "label": 1,
+      "elo_diff": 246.9,
+      "p_elo": 0.8055,
+      "p_logistic": 0.891,
+      "p_best": 0.891
+    },
+    {
+      "date": "2026-06-30",
+      "a": "Ivory Coast",
+      "b": "Norway",
+      "label": 0,
+      "elo_diff": -39.0,
+      "p_elo": 0.4441,
+      "p_logistic": 0.4418,
+      "p_best": 0.4418
+    },
+    {
+      "date": "2026-07-01",
+      "a": "England",
+      "b": "DR Congo",
+      "label": 1,
+      "elo_diff": 236.6,
+      "p_elo": 0.7961,
+      "p_logistic": 0.9382,
+      "p_best": 0.9382
+    },
+    {
+      "date": "2026-07-01",
+      "a": "Belgium",
+      "b": "Senegal",
+      "label": 1,
+      "elo_diff": 65.8,
+      "p_elo": 0.5936,
+      "p_logistic": 0.7558,
+      "p_best": 0.7558
+    },
+    {
+      "date": "2026-07-01",
+      "a": "United States",
+      "b": "Bosnia and Herzegovina",
+      "label": 1,
+      "elo_diff": 199.4,
+      "p_elo": 0.7592,
+      "p_logistic": 0.9151,
+      "p_best": 0.9151
+    },
+    {
+      "date": "2026-07-02",
+      "a": "Switzerland",
+      "b": "Algeria",
+      "label": 1,
+      "elo_diff": 15.7,
+      "p_elo": 0.5225,
+      "p_logistic": 0.6505,
+      "p_best": 0.6505
+    },
+    {
+      "date": "2026-07-02",
+      "a": "Spain",
+      "b": "Austria",
+      "label": 1,
+      "elo_diff": 207.6,
+      "p_elo": 0.7676,
+      "p_logistic": 0.8518,
+      "p_best": 0.8518
+    },
+    {
+      "date": "2026-07-02",
+      "a": "Portugal",
+      "b": "Croatia",
+      "label": 1,
+      "elo_diff": 60.6,
+      "p_elo": 0.5863,
+      "p_logistic": 0.7398,
+      "p_best": 0.7398
+    },
+    {
+      "date": "2026-07-03",
+      "a": "Colombia",
+      "b": "Ghana",
+      "label": 1,
+      "elo_diff": 330.1,
+      "p_elo": 0.8699,
+      "p_logistic": 0.9465,
+      "p_best": 0.9465
+    },
+    {
+      "date": "2026-07-03",
+      "a": "Argentina",
+      "b": "Cape Verde",
+      "label": 1,
+      "elo_diff": 390.7,
+      "p_elo": 0.9046,
+      "p_logistic": 0.9826,
+      "p_best": 0.9826
+    },
+    {
+      "date": "2026-07-04",
+      "a": "Paraguay",
+      "b": "France",
+      "label": 0,
+      "elo_diff": -196.4,
+      "p_elo": 0.244,
+      "p_logistic": 0.1777,
+      "p_best": 0.1777
+    },
+    {
+      "date": "2026-07-04",
+      "a": "Canada",
+      "b": "Morocco",
+      "label": 0,
+      "elo_diff": -102.8,
+      "p_elo": 0.3562,
+      "p_logistic": 0.3303,
+      "p_best": 0.3303
+    },
+    {
+      "date": "2026-07-05",
+      "a": "Brazil",
+      "b": "Norway",
+      "label": 0,
+      "elo_diff": 149.2,
+      "p_elo": 0.7024,
+      "p_logistic": 0.8307,
+      "p_best": 0.8307
+    },
+    {
+      "date": "2026-07-05",
+      "a": "Mexico",
+      "b": "England",
+      "label": 0,
+      "elo_diff": 16.7,
+      "p_elo": 0.524,
+      "p_logistic": 0.6129,
+      "p_best": 0.6129
+    },
+    {
+      "date": "2026-07-06",
+      "a": "Portugal",
+      "b": "Spain",
+      "label": 0,
+      "elo_diff": -82.1,
+      "p_elo": 0.3841,
+      "p_logistic": 0.3797,
+      "p_best": 0.3797
+    },
+    {
+      "date": "2026-07-06",
+      "a": "United States",
+      "b": "Belgium",
+      "label": 0,
+      "elo_diff": -49.6,
+      "p_elo": 0.4291,
+      "p_logistic": 0.4691,
+      "p_best": 0.4691
+    },
+    {
+      "date": "2026-07-07",
+      "a": "Argentina",
+      "b": "Egypt",
+      "label": 1,
+      "elo_diff": 290.4,
+      "p_elo": 0.8418,
+      "p_logistic": 0.947,
+      "p_best": 0.947
+    },
+    {
+      "date": "2026-07-09",
+      "a": "France",
+      "b": "Morocco",
+      "label": 1,
+      "elo_diff": 99.4,
+      "p_elo": 0.6393,
+      "p_logistic": 0.7947,
+      "p_best": 0.7947
+    },
+    {
+      "date": "2026-07-10",
+      "a": "Spain",
+      "b": "Belgium",
+      "label": 1,
+      "elo_diff": 138.0,
+      "p_elo": 0.6888,
+      "p_logistic": 0.7766,
+      "p_best": 0.7766
+    },
+    {
+      "date": "2026-07-11",
+      "a": "Norway",
+      "b": "England",
+      "label": 0,
+      "elo_diff": -102.8,
+      "p_elo": 0.3563,
+      "p_logistic": 0.3179,
+      "p_best": 0.3179
+    },
+    {
+      "date": "2026-07-11",
+      "a": "Argentina",
+      "b": "Switzerland",
+      "label": 1,
+      "elo_diff": 205.7,
+      "p_elo": 0.7657,
+      "p_logistic": 0.8826,
+      "p_best": 0.8826
+    },
+    {
+      "date": "2026-07-14",
+      "a": "France",
+      "b": "Spain",
+      "label": 0,
+      "elo_diff": -35.5,
+      "p_elo": 0.449,
+      "p_logistic": 0.526,
+      "p_best": 0.526
+    },
+    {
+      "date": "2026-07-15",
+      "a": "England",
+      "b": "Argentina",
+      "label": 0,
+      "elo_diff": -115.1,
+      "p_elo": 0.3401,
+      "p_logistic": 0.3469,
+      "p_best": 0.3469
+    },
+    {
+      "date": "2026-07-18",
+      "a": "France",
+      "b": "England",
+      "label": 0,
+      "elo_diff": 52.5,
+      "p_elo": 0.5749,
+      "p_logistic": 0.6174,
+      "p_best": 0.6174
+    },
+    {
+      "date": "2026-07-19",
+      "a": "Spain",
+      "b": "Argentina",
+      "label": 1,
+      "elo_diff": -21.9,
+      "p_elo": 0.4685,
+      "p_logistic": 0.4534,
+      "p_best": 0.4534
+    }
+  ],
+  "yearly": [
+    {
+      "year": 2014,
+      "n": 51,
+      "accuracy_elo": 0.7059,
+      "accuracy_best": 0.7843,
+      "logloss_elo": 0.5729,
+      "logloss_best": 0.5531
+    },
+    {
+      "year": 2018,
+      "n": 51,
+      "accuracy_elo": 0.6863,
+      "accuracy_best": 0.7255,
+      "logloss_elo": 0.5715,
+      "logloss_best": 0.5733
+    },
+    {
+      "year": 2022,
+      "n": 49,
+      "accuracy_elo": 0.7143,
+      "accuracy_best": 0.6531,
+      "logloss_elo": 0.6356,
+      "logloss_best": 0.6775
+    },
+    {
+      "year": 2026,
+      "n": 80,
+      "accuracy_elo": 0.825,
+      "accuracy_best": 0.8375,
+      "logloss_elo": 0.4486,
+      "logloss_best": 0.3782
+    }
+  ]
+}

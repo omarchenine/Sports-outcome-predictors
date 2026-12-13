@@ -1,0 +1,3812 @@
+{
+  "sport": "boxing",
+  "label": "Boxing",
+  "blurb": "Professional bouts across 17 weight divisions. Each bout is oriented at random so the model cannot learn a positional bias.",
+  "tags": [
+    "Boxing",
+    "Elo",
+    "Logistic regression",
+    "Gradient boosting"
+  ],
+  "cutoff": "2005-01-01",
+  "snapshot": "2026-12-13",
+  "elo": {
+    "k": 24.0,
+    "home_advantage": 60.0,
+    "start_rating": 1500.0
+  },
+  "features": [
+    "elo_primary_diff",
+    "form_diff",
+    "home_advantage",
+    "primary_matches_diff",
+    "rest_diff"
+  ],
+  "counts": {
+    "modelling_rows": 144846,
+    "train_rows": 18393,
+    "test_rows": 126453,
+    "test_events": 17,
+    "unique_entities": 51410
+  },
+  "date_range": {
+    "all_min": "1935-04-21",
+    "all_max": "2015-05-02",
+    "test_min": "2005-01-01",
+    "test_max": "2015-05-02"
+  },
+  "models": {
+    "elo": {
+      "n": 126453,
+      "base_rate": 0.499,
+      "accuracy": 0.7801,
+      "log_loss": 0.5731,
+      "brier": 0.1928,
+      "ece": 0.183,
+      "confusion": {
+        "true_positive": 50516,
+        "false_positive": 15230,
+        "false_negative": 12581,
+        "true_negative": 48126
+      },
+      "calibration": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 87,
+          "mean_predicted": 0.0838,
+          "fraction_positive": 0.023
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 1606,
+          "mean_predicted": 0.1631,
+          "fraction_positive": 0.0243
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 6554,
+          "mean_predicted": 0.2598,
+          "fraction_positive": 0.0635
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 17017,
+          "mean_predicted": 0.3558,
+          "fraction_positive": 0.1166
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 35443,
+          "mean_predicted": 0.4559,
+          "fraction_positive": 0.2861
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 40697,
+          "mean_predicted": 0.5379,
+          "fraction_positive": 0.6855
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 16815,
+          "mean_predicted": 0.6439,
+          "fraction_positive": 0.882
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 6597,
+          "mean_predicted": 0.74,
+          "fraction_positive": 0.9389
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 1554,
+          "mean_predicted": 0.8351,
+          "fraction_positive": 0.9723
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 83,
+          "mean_predicted": 0.9145,
+          "fraction_positive": 1.0
+        }
+      ],
+      "ci": {
+        "accuracy": {
+          "point": 0.780068,
+          "low": 0.770456,
+          "high": 0.788659,
+          "iterations": 1000
+        },
+        "log_loss": {
+          "point": 0.573127,
+          "low": 0.566777,
+          "high": 0.580515,
+          "iterations": 1000
+        },
+        "brier": {
+          "point": 0.192798,
+          "low": 0.189921,
+          "high": 0.196189,
+          "iterations": 1000
+        }
+      }
+    },
+    "logistic": {
+      "n": 126453,
+      "base_rate": 0.499,
+      "accuracy": 0.79,
+      "log_loss": 0.4489,
+      "brier": 0.1448,
+      "ece": 0.0102,
+      "confusion": {
+        "true_positive": 48316,
+        "false_positive": 11770,
+        "false_negative": 14781,
+        "true_negative": 51586
+      },
+      "calibration": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 18088,
+          "mean_predicted": 0.0529,
+          "fraction_positive": 0.0548
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 15076,
+          "mean_predicted": 0.1487,
+          "fraction_positive": 0.1337
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 11247,
+          "mean_predicted": 0.2468,
+          "fraction_positive": 0.2365
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 8532,
+          "mean_predicted": 0.3486,
+          "fraction_positive": 0.3366
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 13424,
+          "mean_predicted": 0.4686,
+          "fraction_positive": 0.4651
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 8117,
+          "mean_predicted": 0.5497,
+          "fraction_positive": 0.5641
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 8500,
+          "mean_predicted": 0.652,
+          "fraction_positive": 0.6701
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 11327,
+          "mean_predicted": 0.7532,
+          "fraction_positive": 0.7689
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 14700,
+          "mean_predicted": 0.8506,
+          "fraction_positive": 0.8715
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 17442,
+          "mean_predicted": 0.9472,
+          "fraction_positive": 0.9472
+        }
+      ],
+      "ci": {
+        "accuracy": {
+          "point": 0.790033,
+          "low": 0.780089,
+          "high": 0.798521,
+          "iterations": 1000
+        },
+        "log_loss": {
+          "point": 0.44894,
+          "low": 0.437129,
+          "high": 0.462465,
+          "iterations": 1000
+        },
+        "brier": {
+          "point": 0.144779,
+          "low": 0.140056,
+          "high": 0.150255,
+          "iterations": 1000
+        }
+      }
+    },
+    "hist_gbm": {
+      "n": 126453,
+      "base_rate": 0.499,
+      "accuracy": 0.7924,
+      "log_loss": 0.4422,
+      "brier": 0.1425,
+      "ece": 0.0153,
+      "confusion": {
+        "true_positive": 48603,
+        "false_positive": 11762,
+        "false_negative": 14494,
+        "true_negative": 51594
+      },
+      "calibration": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 16813,
+          "mean_predicted": 0.0616,
+          "fraction_positive": 0.045
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 17443,
+          "mean_predicted": 0.1433,
+          "fraction_positive": 0.1326
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 9605,
+          "mean_predicted": 0.2514,
+          "fraction_positive": 0.2284
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 9251,
+          "mean_predicted": 0.3496,
+          "fraction_positive": 0.3397
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 12976,
+          "mean_predicted": 0.469,
+          "fraction_positive": 0.4692
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 8465,
+          "mean_predicted": 0.5486,
+          "fraction_positive": 0.5611
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 8818,
+          "mean_predicted": 0.6533,
+          "fraction_positive": 0.67
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 11368,
+          "mean_predicted": 0.7541,
+          "fraction_positive": 0.776
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 15911,
+          "mean_predicted": 0.8544,
+          "fraction_positive": 0.883
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 15803,
+          "mean_predicted": 0.9414,
+          "fraction_positive": 0.9539
+        }
+      ],
+      "ci": {
+        "accuracy": {
+          "point": 0.792366,
+          "low": 0.782524,
+          "high": 0.800896,
+          "iterations": 1000
+        },
+        "log_loss": {
+          "point": 0.44224,
+          "low": 0.430614,
+          "high": 0.455679,
+          "iterations": 1000
+        },
+        "brier": {
+          "point": 0.142525,
+          "low": 0.137888,
+          "high": 0.147853,
+          "iterations": 1000
+        }
+      }
+    }
+  },
+  "best_model": "hist_gbm",
+  "interactive": {
+    "model": "logistic",
+    "features": [
+      "elo_primary_diff",
+      "form_diff",
+      "home_advantage",
+      "primary_matches_diff",
+      "rest_diff"
+    ],
+    "coefficients": [
+      0.00946893,
+      1.90513977,
+      0.0,
+      -0.02929753,
+      -0.24200407
+    ],
+    "intercept": -0.01471642,
+    "rest_default": 4.8903,
+    "entities": [
+      {
+        "id": "Wladimir Klitschko",
+        "elo": 1895.7,
+        "matches": 67,
+        "form": 1.0,
+        "last_date": "2015-04-25"
+      },
+      {
+        "id": "Floyd Mayweather Jr",
+        "elo": 1886.8,
+        "matches": 48,
+        "form": 1.0,
+        "last_date": "2015-05-02"
+      },
+      {
+        "id": "Sirimongkol Singwancha",
+        "elo": 1880.8,
+        "matches": 75,
+        "form": 1.0,
+        "last_date": "2015-04-07"
+      },
+      {
+        "id": "Humberto Soto",
+        "elo": 1862.4,
+        "matches": 74,
+        "form": 1.0,
+        "last_date": "2014-09-13"
+      },
+      {
+        "id": "Oleydong Sithsamerchai",
+        "elo": 1853.5,
+        "matches": 57,
+        "form": 1.0,
+        "last_date": "2015-03-27"
+      },
+      {
+        "id": "Saul Alvarez",
+        "elo": 1840.2,
+        "matches": 45,
+        "form": 0.8,
+        "last_date": "2014-07-12"
+      },
+      {
+        "id": "Cesar Rene Cuenca",
+        "elo": 1839.5,
+        "matches": 47,
+        "form": 1.0,
+        "last_date": "2014-05-03"
+      },
+      {
+        "id": "Fernando Montiel",
+        "elo": 1838.2,
+        "matches": 58,
+        "form": 1.0,
+        "last_date": "2015-03-14"
+      },
+      {
+        "id": "Sod Kokietgym",
+        "elo": 1831.9,
+        "matches": 67,
+        "form": 0.8,
+        "last_date": "2015-01-31"
+      },
+      {
+        "id": "Juergen Braehmer",
+        "elo": 1828.3,
+        "matches": 48,
+        "form": 1.0,
+        "last_date": "2015-03-21"
+      },
+      {
+        "id": "Manny Pacquiao",
+        "elo": 1825.1,
+        "matches": 63,
+        "form": 0.6,
+        "last_date": "2015-05-02"
+      },
+      {
+        "id": "Julio Cesar Chavez Jr",
+        "elo": 1823.0,
+        "matches": 50,
+        "form": 0.6,
+        "last_date": "2015-04-18"
+      },
+      {
+        "id": "Noknoi Sitthiprasert",
+        "elo": 1818.3,
+        "matches": 57,
+        "form": 1.0,
+        "last_date": "2015-04-24"
+      },
+      {
+        "id": "Gennady Golovkin",
+        "elo": 1815.4,
+        "matches": 32,
+        "form": 1.0,
+        "last_date": "2015-02-21"
+      },
+      {
+        "id": "Omar Andres Narvaez",
+        "elo": 1814.5,
+        "matches": 45,
+        "form": 0.8,
+        "last_date": "2014-12-30"
+      },
+      {
+        "id": "Arthur Abraham",
+        "elo": 1814.3,
+        "matches": 46,
+        "form": 1.0,
+        "last_date": "2015-02-21"
+      },
+      {
+        "id": "Marco Antonio Rubio",
+        "elo": 1813.9,
+        "matches": 66,
+        "form": 0.8,
+        "last_date": "2014-10-18"
+      },
+      {
+        "id": "Juan Manuel Marquez",
+        "elo": 1813.8,
+        "matches": 63,
+        "form": 0.6,
+        "last_date": "2014-05-17"
+      },
+      {
+        "id": "Paul Spadafora",
+        "elo": 1813.6,
+        "matches": 50,
+        "form": 0.8,
+        "last_date": "2014-07-11"
+      },
+      {
+        "id": "Sergio Gabriel Martinez",
+        "elo": 1809.9,
+        "matches": 54,
+        "form": 0.8,
+        "last_date": "2014-06-07"
+      },
+      {
+        "id": "Krzysztof Wlodarczyk",
+        "elo": 1806.4,
+        "matches": 52,
+        "form": 0.8,
+        "last_date": "2014-09-27"
+      },
+      {
+        "id": "Marco Huck",
+        "elo": 1805.5,
+        "matches": 40,
+        "form": 0.8,
+        "last_date": "2014-08-30"
+      },
+      {
+        "id": "Kell Brook",
+        "elo": 1804.7,
+        "matches": 34,
+        "form": 1.0,
+        "last_date": "2015-03-28"
+      },
+      {
+        "id": "Fernando David Saucedo",
+        "elo": 1804.5,
+        "matches": 60,
+        "form": 0.8,
+        "last_date": "2015-02-06"
+      },
+      {
+        "id": "William Fernando Souza Bezerra",
+        "elo": 1804.1,
+        "matches": 40,
+        "form": 1.0,
+        "last_date": "2015-04-25"
+      },
+      {
+        "id": "Chonlatarn Piriyapinyo",
+        "elo": 1803.9,
+        "matches": 55,
+        "form": 0.8,
+        "last_date": "2015-03-06"
+      },
+      {
+        "id": "Pungluang Sor Singyu",
+        "elo": 1803.3,
+        "matches": 52,
+        "form": 0.8,
+        "last_date": "2015-03-06"
+      },
+      {
+        "id": "Hector David Saldivia",
+        "elo": 1803.1,
+        "matches": 47,
+        "form": 0.8,
+        "last_date": "2015-04-10"
+      },
+      {
+        "id": "Billy Wright",
+        "elo": 1802.6,
+        "matches": 51,
+        "form": 1.0,
+        "last_date": "2015-03-13"
+      },
+      {
+        "id": "Bernard Hopkins",
+        "elo": 1800.1,
+        "matches": 62,
+        "form": 0.6,
+        "last_date": "2014-11-08"
+      },
+      {
+        "id": "Terdsak Kokietgym",
+        "elo": 1799.0,
+        "matches": 61,
+        "form": 0.8,
+        "last_date": "2015-04-10"
+      },
+      {
+        "id": "Tabtimdaeng Na Rachawat",
+        "elo": 1798.7,
+        "matches": 55,
+        "form": 0.8,
+        "last_date": "2014-05-31"
+      },
+      {
+        "id": "Jhonny Gonzalez",
+        "elo": 1796.5,
+        "matches": 66,
+        "form": 0.8,
+        "last_date": "2015-03-28"
+      },
+      {
+        "id": "Robert Stieglitz",
+        "elo": 1796.5,
+        "matches": 51,
+        "form": 0.8,
+        "last_date": "2014-07-26"
+      },
+      {
+        "id": "Juan Carlos Gomez",
+        "elo": 1795.8,
+        "matches": 59,
+        "form": 0.8,
+        "last_date": "2014-11-28"
+      },
+      {
+        "id": "Pigmy Kokietgym",
+        "elo": 1792.1,
+        "matches": 63,
+        "form": 0.8,
+        "last_date": "2015-03-29"
+      },
+      {
+        "id": "Grigory Drozd",
+        "elo": 1791.8,
+        "matches": 40,
+        "form": 1.0,
+        "last_date": "2014-09-27"
+      },
+      {
+        "id": "Lucas Martin Matthysse",
+        "elo": 1790.3,
+        "matches": 40,
+        "form": 0.8,
+        "last_date": "2015-04-18"
+      },
+      {
+        "id": "Shannon Briggs",
+        "elo": 1789.6,
+        "matches": 64,
+        "form": 1.0,
+        "last_date": "2015-03-27"
+      },
+      {
+        "id": "Koki Kameda",
+        "elo": 1789.3,
+        "matches": 34,
+        "form": 1.0,
+        "last_date": "2014-11-01"
+      },
+      {
+        "id": "Edgar Sosa",
+        "elo": 1789.1,
+        "matches": 59,
+        "form": 0.8,
+        "last_date": "2014-11-08"
+      },
+      {
+        "id": "Denkaosan Kaovichit",
+        "elo": 1789.0,
+        "matches": 68,
+        "form": 0.6,
+        "last_date": "2014-09-05"
+      },
+      {
+        "id": "Michele Di Rocco",
+        "elo": 1788.9,
+        "matches": 40,
+        "form": 1.0,
+        "last_date": "2015-02-28"
+      },
+      {
+        "id": "Kevin Mitchell",
+        "elo": 1787.9,
+        "matches": 42,
+        "form": 1.0,
+        "last_date": "2015-01-31"
+      },
+      {
+        "id": "Leo Santa Cruz",
+        "elo": 1787.4,
+        "matches": 30,
+        "form": 1.0,
+        "last_date": "2015-05-02"
+      },
+      {
+        "id": "Timothy Bradley Jr",
+        "elo": 1787.2,
+        "matches": 32,
+        "form": 0.8,
+        "last_date": "2014-04-12"
+      },
+      {
+        "id": "Deontay Wilder",
+        "elo": 1786.2,
+        "matches": 33,
+        "form": 1.0,
+        "last_date": "2015-01-17"
+      },
+      {
+        "id": "Tomoki Kameda",
+        "elo": 1784.9,
+        "matches": 31,
+        "form": 1.0,
+        "last_date": "2014-11-01"
+      },
+      {
+        "id": "Gianluca Branco",
+        "elo": 1784.4,
+        "matches": 52,
+        "form": 1.0,
+        "last_date": "2014-11-22"
+      },
+      {
+        "id": "Robin Krasniqi",
+        "elo": 1783.2,
+        "matches": 47,
+        "form": 0.8,
+        "last_date": "2015-03-21"
+      },
+      {
+        "id": "Wanheng Menayothin",
+        "elo": 1782.8,
+        "matches": 37,
+        "form": 1.0,
+        "last_date": "2015-02-05"
+      },
+      {
+        "id": "Nonito Donaire",
+        "elo": 1782.5,
+        "matches": 37,
+        "form": 0.6,
+        "last_date": "2015-03-28"
+      },
+      {
+        "id": "Donnie Nietes",
+        "elo": 1782.5,
+        "matches": 36,
+        "form": 1.0,
+        "last_date": "2015-03-28"
+      },
+      {
+        "id": "Panomroonglek Kaiyanghadaogym",
+        "elo": 1782.0,
+        "matches": 47,
+        "form": 1.0,
+        "last_date": "2015-04-24"
+      },
+      {
+        "id": "Anthony Mundine",
+        "elo": 1780.5,
+        "matches": 53,
+        "form": 0.6,
+        "last_date": "2014-11-12"
+      },
+      {
+        "id": "Denis Shafikov",
+        "elo": 1780.5,
+        "matches": 36,
+        "form": 0.8,
+        "last_date": "2014-12-13"
+      },
+      {
+        "id": "Bryan Vasquez",
+        "elo": 1780.1,
+        "matches": 35,
+        "form": 1.0,
+        "last_date": "2014-12-20"
+      },
+      {
+        "id": "Roman Gonzalez",
+        "elo": 1779.7,
+        "matches": 46,
+        "form": 1.0,
+        "last_date": "2015-02-28"
+      },
+      {
+        "id": "Andy Lee",
+        "elo": 1778.9,
+        "matches": 36,
+        "form": 1.0,
+        "last_date": "2014-12-13"
+      },
+      {
+        "id": "Gilberto Ramirez Sanchez",
+        "elo": 1778.7,
+        "matches": 31,
+        "form": 1.0,
+        "last_date": "2015-01-24"
+      },
+      {
+        "id": "Damian Jonak",
+        "elo": 1778.2,
+        "matches": 38,
+        "form": 1.0,
+        "last_date": "2014-12-12"
+      },
+      {
+        "id": "AJ Banal",
+        "elo": 1777.3,
+        "matches": 35,
+        "form": 1.0,
+        "last_date": "2015-03-28"
+      },
+      {
+        "id": "Carlos Cuadras",
+        "elo": 1776.3,
+        "matches": 32,
+        "form": 1.0,
+        "last_date": "2015-04-04"
+      },
+      {
+        "id": "Denis Boytsov",
+        "elo": 1775.9,
+        "matches": 37,
+        "form": 0.8,
+        "last_date": "2015-03-21"
+      },
+      {
+        "id": "Alexander Povetkin",
+        "elo": 1775.0,
+        "matches": 29,
+        "form": 0.8,
+        "last_date": "2014-10-24"
+      },
+      {
+        "id": "Roy Jones Jr",
+        "elo": 1774.5,
+        "matches": 69,
+        "form": 1.0,
+        "last_date": "2015-03-28"
+      },
+      {
+        "id": "Cristian Mijares",
+        "elo": 1773.2,
+        "matches": 59,
+        "form": 0.8,
+        "last_date": "2014-11-15"
+      },
+      {
+        "id": "Jorge Linares",
+        "elo": 1772.9,
+        "matches": 41,
+        "form": 1.0,
+        "last_date": "2014-12-30"
+      },
+      {
+        "id": "Milan Melindo",
+        "elo": 1772.8,
+        "matches": 33,
+        "form": 0.8,
+        "last_date": "2014-11-15"
+      },
+      {
+        "id": "Carl Froch",
+        "elo": 1772.6,
+        "matches": 35,
+        "form": 1.0,
+        "last_date": "2014-05-31"
+      },
+      {
+        "id": "Peter Quillin",
+        "elo": 1771.8,
+        "matches": 31,
+        "form": 1.0,
+        "last_date": "2014-04-19"
+      },
+      {
+        "id": "Brandon Rios",
+        "elo": 1771.0,
+        "matches": 35,
+        "form": 0.6,
+        "last_date": "2015-01-24"
+      },
+      {
+        "id": "Rey Bautista",
+        "elo": 1770.8,
+        "matches": 39,
+        "form": 0.8,
+        "last_date": "2014-09-05"
+      },
+      {
+        "id": "Nadjib Mohammedi",
+        "elo": 1770.6,
+        "matches": 40,
+        "form": 1.0,
+        "last_date": "2015-03-14"
+      },
+      {
+        "id": "Miguel Roman",
+        "elo": 1769.5,
+        "matches": 61,
+        "form": 1.0,
+        "last_date": "2015-04-25"
+      },
+      {
+        "id": "Dennis Laurente",
+        "elo": 1768.4,
+        "matches": 54,
+        "form": 1.0,
+        "last_date": "2014-12-18"
+      },
+      {
+        "id": "Jason Pagara",
+        "elo": 1768.2,
+        "matches": 37,
+        "form": 1.0,
+        "last_date": "2015-02-07"
+      },
+      {
+        "id": "Miguel Cotto",
+        "elo": 1767.6,
+        "matches": 43,
+        "form": 0.6,
+        "last_date": "2014-06-07"
+      },
+      {
+        "id": "Luis Carlos Abregu",
+        "elo": 1767.5,
+        "matches": 38,
+        "form": 0.8,
+        "last_date": "2014-11-08"
+      },
+      {
+        "id": "Juan Carlos Reveco",
+        "elo": 1767.5,
+        "matches": 37,
+        "form": 0.8,
+        "last_date": "2015-04-22"
+      },
+      {
+        "id": "Alexander Petkovic",
+        "elo": 1766.8,
+        "matches": 54,
+        "form": 1.0,
+        "last_date": "2015-01-24"
+      },
+      {
+        "id": "Adonis Stevenson",
+        "elo": 1766.0,
+        "matches": 27,
+        "form": 1.0,
+        "last_date": "2015-04-04"
+      },
+      {
+        "id": "Kwanthai Sithmorseng",
+        "elo": 1765.8,
+        "matches": 52,
+        "form": 0.8,
+        "last_date": "2015-02-06"
+      },
+      {
+        "id": "Maxwell Awuku",
+        "elo": 1765.8,
+        "matches": 42,
+        "form": 1.0,
+        "last_date": "2014-11-02"
+      },
+      {
+        "id": "Hassan N'Dam N'Jikam",
+        "elo": 1765.6,
+        "matches": 32,
+        "form": 0.8,
+        "last_date": "2014-10-01"
+      },
+      {
+        "id": "Adrien Broner",
+        "elo": 1765.2,
+        "matches": 31,
+        "form": 0.8,
+        "last_date": "2015-03-07"
+      },
+      {
+        "id": "Sergey Kovalev",
+        "elo": 1765.1,
+        "matches": 27,
+        "form": 1.0,
+        "last_date": "2015-03-14"
+      },
+      {
+        "id": "Roberto Ortiz",
+        "elo": 1764.6,
+        "matches": 33,
+        "form": 0.8,
+        "last_date": "2015-04-24"
+      },
+      {
+        "id": "Ruslan Chagaev",
+        "elo": 1764.5,
+        "matches": 35,
+        "form": 1.0,
+        "last_date": "2014-07-06"
+      },
+      {
+        "id": "Juan Francisco Estrada",
+        "elo": 1764.4,
+        "matches": 34,
+        "form": 1.0,
+        "last_date": "2015-03-28"
+      },
+      {
+        "id": "Jessie Vargas",
+        "elo": 1764.3,
+        "matches": 26,
+        "form": 1.0,
+        "last_date": "2014-11-23"
+      },
+      {
+        "id": "Teerachai Kratingdaenggym",
+        "elo": 1763.1,
+        "matches": 30,
+        "form": 1.0,
+        "last_date": "2015-04-09"
+      },
+      {
+        "id": "Anselmo Moreno",
+        "elo": 1762.8,
+        "matches": 38,
+        "form": 0.6,
+        "last_date": "2014-09-26"
+      },
+      {
+        "id": "David Lemieux",
+        "elo": 1762.5,
+        "matches": 35,
+        "form": 1.0,
+        "last_date": "2014-12-06"
+      },
+      {
+        "id": "Viktor Postol",
+        "elo": 1761.7,
+        "matches": 27,
+        "form": 1.0,
+        "last_date": "2015-04-11"
+      },
+      {
+        "id": "Chad Bennett",
+        "elo": 1761.3,
+        "matches": 40,
+        "form": 1.0,
+        "last_date": "2015-04-11"
+      },
+      {
+        "id": "Mateusz Masternak",
+        "elo": 1761.2,
+        "matches": 37,
+        "form": 0.8,
+        "last_date": "2015-04-25"
+      },
+      {
+        "id": "Joan Guzman",
+        "elo": 1761.2,
+        "matches": 35,
+        "form": 0.8,
+        "last_date": "2014-10-31"
+      },
+      {
+        "id": "Andres Gutierrez",
+        "elo": 1760.8,
+        "matches": 31,
+        "form": 1.0,
+        "last_date": "2014-11-08"
+      },
+      {
+        "id": "Scott Quigg",
+        "elo": 1760.8,
+        "matches": 30,
+        "form": 1.0,
+        "last_date": "2014-11-22"
+      },
+      {
+        "id": "Michel Trabant",
+        "elo": 1760.0,
+        "matches": 56,
+        "form": 1.0,
+        "last_date": "2014-09-06"
+      },
+      {
+        "id": "Miguel Vazquez",
+        "elo": 1760.0,
+        "matches": 39,
+        "form": 0.8,
+        "last_date": "2015-03-13"
+      },
+      {
+        "id": "Daniel Sandoval",
+        "elo": 1759.8,
+        "matches": 40,
+        "form": 0.8,
+        "last_date": "2015-02-07"
+      },
+      {
+        "id": "Felix Sturm",
+        "elo": 1759.7,
+        "matches": 43,
+        "form": 0.6,
+        "last_date": "2014-05-31"
+      },
+      {
+        "id": "Jermell Charlo",
+        "elo": 1759.5,
+        "matches": 26,
+        "form": 1.0,
+        "last_date": "2015-03-28"
+      },
+      {
+        "id": "Vanes Martirosyan",
+        "elo": 1759.0,
+        "matches": 37,
+        "form": 0.6,
+        "last_date": "2015-03-28"
+      },
+      {
+        "id": "Leonard Bundu",
+        "elo": 1759.0,
+        "matches": 32,
+        "form": 0.8,
+        "last_date": "2014-12-13"
+      },
+      {
+        "id": "Abner Mares",
+        "elo": 1757.8,
+        "matches": 30,
+        "form": 0.8,
+        "last_date": "2015-03-07"
+      },
+      {
+        "id": "Billy Dib",
+        "elo": 1757.6,
+        "matches": 43,
+        "form": 0.6,
+        "last_date": "2015-05-01"
+      },
+      {
+        "id": "Hector Camacho Jr",
+        "elo": 1757.1,
+        "matches": 64,
+        "form": 0.8,
+        "last_date": "2014-08-16"
+      },
+      {
+        "id": "Jan Zaveck",
+        "elo": 1756.3,
+        "matches": 38,
+        "form": 0.8,
+        "last_date": "2015-04-11"
+      },
+      {
+        "id": "Jean Pierre Bauwens",
+        "elo": 1756.1,
+        "matches": 38,
+        "form": 1.0,
+        "last_date": "2015-02-28"
+      },
+      {
+        "id": "Darleys Perez",
+        "elo": 1756.1,
+        "matches": 33,
+        "form": 0.8,
+        "last_date": "2015-01-09"
+      },
+      {
+        "id": "Dawid Kostecki",
+        "elo": 1755.8,
+        "matches": 41,
+        "form": 0.8,
+        "last_date": "2014-11-08"
+      },
+      {
+        "id": "Terence Crawford",
+        "elo": 1755.5,
+        "matches": 26,
+        "form": 1.0,
+        "last_date": "2015-04-18"
+      },
+      {
+        "id": "Hekkie Budler",
+        "elo": 1755.3,
+        "matches": 29,
+        "form": 1.0,
+        "last_date": "2015-02-21"
+      },
+      {
+        "id": "Cedric Vitu",
+        "elo": 1755.1,
+        "matches": 43,
+        "form": 1.0,
+        "last_date": "2015-02-13"
+      },
+      {
+        "id": "Marcos Rene Maidana",
+        "elo": 1754.8,
+        "matches": 40,
+        "form": 0.6,
+        "last_date": "2014-09-13"
+      },
+      {
+        "id": "Robert Guerrero",
+        "elo": 1754.6,
+        "matches": 35,
+        "form": 0.6,
+        "last_date": "2015-03-07"
+      },
+      {
+        "id": "Ricky Burns",
+        "elo": 1754.2,
+        "matches": 41,
+        "form": 0.6,
+        "last_date": "2014-10-04"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "date": "2005-02-19",
+      "a": "Howard Eastman",
+      "b": "Bernard Hopkins",
+      "label": 0,
+      "elo_diff": -32.0,
+      "p_elo": 0.4541,
+      "p_logistic": 0.4669,
+      "p_best": 0.3269
+    },
+    {
+      "date": "2005-07-16",
+      "a": "Bernard Hopkins",
+      "b": "Jermain Taylor",
+      "label": 0,
+      "elo_diff": 103.4,
+      "p_elo": 0.6445,
+      "p_logistic": 0.5577,
+      "p_best": 0.5352
+    },
+    {
+      "date": "2005-12-03",
+      "a": "Bernard Hopkins",
+      "b": "Jermain Taylor",
+      "label": 0,
+      "elo_diff": 72.4,
+      "p_elo": 0.6028,
+      "p_logistic": 0.3912,
+      "p_best": 0.4265
+    },
+    {
+      "date": "2006-05-27",
+      "a": "Jhonny Gonzalez",
+      "b": "Fernando Montiel",
+      "label": 1,
+      "elo_diff": -16.6,
+      "p_elo": 0.4762,
+      "p_logistic": 0.4927,
+      "p_best": 0.4868
+    },
+    {
+      "date": "2006-06-10",
+      "a": "Antonio Tarver",
+      "b": "Bernard Hopkins",
+      "label": 0,
+      "elo_diff": -85.2,
+      "p_elo": 0.3798,
+      "p_logistic": 0.4461,
+      "p_best": 0.3859
+    },
+    {
+      "date": "2007-04-27",
+      "a": "Saul Roman",
+      "b": "Sergio Gabriel Martinez",
+      "label": 0,
+      "elo_diff": -46.5,
+      "p_elo": 0.4335,
+      "p_logistic": 0.4851,
+      "p_best": 0.4118
+    },
+    {
+      "date": "2007-07-07",
+      "a": "Florante Condes",
+      "b": "Muhammad Rachman",
+      "label": 1,
+      "elo_diff": -147.3,
+      "p_elo": 0.2999,
+      "p_logistic": 0.4012,
+      "p_best": 0.2858
+    },
+    {
+      "date": "2007-09-07",
+      "a": "Vivian Harris",
+      "b": "Junior Witter",
+      "label": 0,
+      "elo_diff": -67.9,
+      "p_elo": 0.4035,
+      "p_logistic": 0.3016,
+      "p_best": 0.2318
+    },
+    {
+      "date": "2007-11-17",
+      "a": "Humberto Soto",
+      "b": "Joan Guzman",
+      "label": 0,
+      "elo_diff": 26.5,
+      "p_elo": 0.5381,
+      "p_logistic": 0.5191,
+      "p_best": 0.5515
+    },
+    {
+      "date": "2008-03-15",
+      "a": "Manny Pacquiao",
+      "b": "Juan Manuel Marquez",
+      "label": 1,
+      "elo_diff": -20.2,
+      "p_elo": 0.4709,
+      "p_logistic": 0.554,
+      "p_best": 0.4503
+    },
+    {
+      "date": "2008-04-26",
+      "a": "Julio Cesar Chavez Jr",
+      "b": "Tobia Giuseppe Loriga",
+      "label": 1,
+      "elo_diff": 71.1,
+      "p_elo": 0.601,
+      "p_logistic": 0.5669,
+      "p_best": 0.6522
+    },
+    {
+      "date": "2008-05-10",
+      "a": "Junior Witter",
+      "b": "Timothy Bradley Jr",
+      "label": 0,
+      "elo_diff": 87.5,
+      "p_elo": 0.6233,
+      "p_logistic": 0.5946,
+      "p_best": 0.5916
+    },
+    {
+      "date": "2008-05-31",
+      "a": "Luis Maldonado",
+      "b": "Fernando Montiel",
+      "label": 0,
+      "elo_diff": -34.9,
+      "p_elo": 0.45,
+      "p_logistic": 0.3899,
+      "p_best": 0.3073
+    },
+    {
+      "date": "2008-06-28",
+      "a": "Francisco Lorenzo",
+      "b": "Humberto Soto",
+      "label": 1,
+      "elo_diff": -40.6,
+      "p_elo": 0.4418,
+      "p_logistic": 0.6116,
+      "p_best": 0.5659
+    },
+    {
+      "date": "2008-07-12",
+      "a": "Wladimir Klitschko",
+      "b": "Tony Thompson",
+      "label": 1,
+      "elo_diff": 47.9,
+      "p_elo": 0.5686,
+      "p_logistic": 0.4996,
+      "p_best": 0.5131
+    },
+    {
+      "date": "2008-11-01",
+      "a": "Cristian Mijares",
+      "b": "Vic Darchinyan",
+      "label": 0,
+      "elo_diff": 14.7,
+      "p_elo": 0.5211,
+      "p_logistic": 0.5887,
+      "p_best": 0.6465
+    },
+    {
+      "date": "2008-11-08",
+      "a": "Danny Williams",
+      "b": "Albert Sosnowski",
+      "label": 0,
+      "elo_diff": -43.3,
+      "p_elo": 0.4381,
+      "p_logistic": 0.3781,
+      "p_best": 0.3281
+    },
+    {
+      "date": "2008-12-13",
+      "a": "Hasim Rahman",
+      "b": "Wladimir Klitschko",
+      "label": 0,
+      "elo_diff": -73.0,
+      "p_elo": 0.3964,
+      "p_logistic": 0.2269,
+      "p_best": 0.2146
+    },
+    {
+      "date": "2008-12-20",
+      "a": "Francisco Lorenzo",
+      "b": "Humberto Soto",
+      "label": 0,
+      "elo_diff": -26.9,
+      "p_elo": 0.4614,
+      "p_logistic": 0.6645,
+      "p_best": 0.5711
+    },
+    {
+      "date": "2009-02-28",
+      "a": "Juan Diaz",
+      "b": "Juan Manuel Marquez",
+      "label": 0,
+      "elo_diff": -34.5,
+      "p_elo": 0.4505,
+      "p_logistic": 0.5293,
+      "p_best": 0.402
+    },
+    {
+      "date": "2009-03-14",
+      "a": "Muhammad Rachman",
+      "b": "Milan Melindo",
+      "label": 0,
+      "elo_diff": 129.9,
+      "p_elo": 0.6787,
+      "p_logistic": 0.3517,
+      "p_best": 0.3952
+    },
+    {
+      "date": "2009-03-27",
+      "a": "Samuel Peter",
+      "b": "Eddie Chambers",
+      "label": 0,
+      "elo_diff": -24.6,
+      "p_elo": 0.4647,
+      "p_logistic": 0.4249,
+      "p_best": 0.3416
+    },
+    {
+      "date": "2009-03-28",
+      "a": "Julio Cesar Chavez Jr",
+      "b": "Luciano Leonel Cuello",
+      "label": 1,
+      "elo_diff": 93.9,
+      "p_elo": 0.6319,
+      "p_logistic": 0.6074,
+      "p_best": 0.6806
+    },
+    {
+      "date": "2009-03-28",
+      "a": "Diego Oscar Silva",
+      "b": "Fernando Montiel",
+      "label": 0,
+      "elo_diff": -91.7,
+      "p_elo": 0.371,
+      "p_logistic": 0.3849,
+      "p_best": 0.3165
+    },
+    {
+      "date": "2009-05-29",
+      "a": "Muhammad Rachman",
+      "b": "Oleydong Sithsamerchai",
+      "label": 0,
+      "elo_diff": 37.3,
+      "p_elo": 0.5535,
+      "p_logistic": 0.1969,
+      "p_best": 0.2808
+    },
+    {
+      "date": "2009-06-20",
+      "a": "Wladimir Klitschko",
+      "b": "Ruslan Chagaev",
+      "label": 1,
+      "elo_diff": 86.4,
+      "p_elo": 0.6218,
+      "p_logistic": 0.46,
+      "p_best": 0.4706
+    },
+    {
+      "date": "2009-09-19",
+      "a": "Floyd Mayweather Jr",
+      "b": "Juan Manuel Marquez",
+      "label": 1,
+      "elo_diff": 8.5,
+      "p_elo": 0.5123,
+      "p_logistic": 0.6469,
+      "p_best": 0.6465
+    },
+    {
+      "date": "2009-10-17",
+      "a": "Arthur Abraham",
+      "b": "Jermain Taylor",
+      "label": 1,
+      "elo_diff": 53.6,
+      "p_elo": 0.5766,
+      "p_logistic": 0.8548,
+      "p_best": 0.8332
+    },
+    {
+      "date": "2009-11-14",
+      "a": "Miguel Cotto",
+      "b": "Manny Pacquiao",
+      "label": 0,
+      "elo_diff": -41.3,
+      "p_elo": 0.4408,
+      "p_logistic": 0.4425,
+      "p_best": 0.3615
+    },
+    {
+      "date": "2010-03-20",
+      "a": "Wladimir Klitschko",
+      "b": "Eddie Chambers",
+      "label": 1,
+      "elo_diff": 52.8,
+      "p_elo": 0.5753,
+      "p_logistic": 0.4716,
+      "p_best": 0.5113
+    },
+    {
+      "date": "2010-04-03",
+      "a": "Bernard Hopkins",
+      "b": "Roy Jones Jr",
+      "label": 1,
+      "elo_diff": 31.5,
+      "p_elo": 0.5452,
+      "p_logistic": 0.6923,
+      "p_best": 0.6619
+    },
+    {
+      "date": "2010-05-01",
+      "a": "Brian Minto",
+      "b": "Marco Huck",
+      "label": 0,
+      "elo_diff": -9.5,
+      "p_elo": 0.4863,
+      "p_logistic": 0.2723,
+      "p_best": 0.3109
+    },
+    {
+      "date": "2010-07-10",
+      "a": "Luciano Leonel Cuello",
+      "b": "Saul Alvarez",
+      "label": 0,
+      "elo_diff": -74.8,
+      "p_elo": 0.394,
+      "p_logistic": 0.2277,
+      "p_best": 0.1948
+    },
+    {
+      "date": "2010-07-17",
+      "a": "Timothy Bradley Jr",
+      "b": "Luis Carlos Abregu",
+      "label": 1,
+      "elo_diff": -4.7,
+      "p_elo": 0.4932,
+      "p_logistic": 0.4964,
+      "p_best": 0.4285
+    },
+    {
+      "date": "2010-07-31",
+      "a": "Juan Diaz",
+      "b": "Juan Manuel Marquez",
+      "label": 0,
+      "elo_diff": -76.8,
+      "p_elo": 0.3913,
+      "p_logistic": 0.3477,
+      "p_best": 0.3161
+    },
+    {
+      "date": "2010-08-14",
+      "a": "Chad Dawson",
+      "b": "Jean Pascal",
+      "label": 0,
+      "elo_diff": 50.0,
+      "p_elo": 0.5715,
+      "p_logistic": 0.6727,
+      "p_best": 0.7147
+    },
+    {
+      "date": "2010-09-11",
+      "a": "Wladimir Klitschko",
+      "b": "Samuel Peter",
+      "label": 1,
+      "elo_diff": 93.4,
+      "p_elo": 0.6313,
+      "p_logistic": 0.6627,
+      "p_best": 0.7432
+    },
+    {
+      "date": "2010-09-18",
+      "a": "Humberto Soto",
+      "b": "Fidel Monterrosa Munoz",
+      "label": 1,
+      "elo_diff": 121.0,
+      "p_elo": 0.6674,
+      "p_logistic": 0.6324,
+      "p_best": 0.6108
+    },
+    {
+      "date": "2010-10-02",
+      "a": "Luis Concepcion",
+      "b": "Denkaosan Kaovichit",
+      "label": 1,
+      "elo_diff": -106.7,
+      "p_elo": 0.3511,
+      "p_logistic": 0.6048,
+      "p_best": 0.516
+    },
+    {
+      "date": "2010-10-29",
+      "a": "David Lemieux",
+      "b": "Hector Camacho Jr",
+      "label": 1,
+      "elo_diff": -79.0,
+      "p_elo": 0.3882,
+      "p_logistic": 0.546,
+      "p_best": 0.4397
+    },
+    {
+      "date": "2010-11-05",
+      "a": "Pigmy Kokietgym",
+      "b": "Kwanthai Sithmorseng",
+      "label": 0,
+      "elo_diff": 26.4,
+      "p_elo": 0.5379,
+      "p_logistic": 0.4326,
+      "p_best": 0.5047
+    },
+    {
+      "date": "2010-11-27",
+      "a": "Arthur Abraham",
+      "b": "Carl Froch",
+      "label": 0,
+      "elo_diff": 37.8,
+      "p_elo": 0.5542,
+      "p_logistic": 0.5418,
+      "p_best": 0.6188
+    },
+    {
+      "date": "2010-11-27",
+      "a": "Juan Manuel Marquez",
+      "b": "Michael Katsidis",
+      "label": 1,
+      "elo_diff": 81.4,
+      "p_elo": 0.6151,
+      "p_logistic": 0.4266,
+      "p_best": 0.4335
+    },
+    {
+      "date": "2011-02-19",
+      "a": "Fernando Montiel",
+      "b": "Nonito Donaire",
+      "label": 0,
+      "elo_diff": 80.1,
+      "p_elo": 0.6133,
+      "p_logistic": 0.5442,
+      "p_best": 0.6192
+    },
+    {
+      "date": "2011-03-05",
+      "a": "Fidel Monterrosa Munoz",
+      "b": "Humberto Soto",
+      "label": 0,
+      "elo_diff": -130.5,
+      "p_elo": 0.3206,
+      "p_logistic": 0.3908,
+      "p_best": 0.2294
+    },
+    {
+      "date": "2011-04-08",
+      "a": "David Lemieux",
+      "b": "Marco Antonio Rubio",
+      "label": 0,
+      "elo_diff": -48.9,
+      "p_elo": 0.4301,
+      "p_logistic": 0.5766,
+      "p_best": 0.4407
+    },
+    {
+      "date": "2011-04-16",
+      "a": "Victor Ortiz",
+      "b": "Andre Berto",
+      "label": 1,
+      "elo_diff": -23.2,
+      "p_elo": 0.4667,
+      "p_logistic": 0.3099,
+      "p_best": 0.3119
+    },
+    {
+      "date": "2011-04-19",
+      "a": "Muhammad Rachman",
+      "b": "Kwanthai Sithmorseng",
+      "label": 1,
+      "elo_diff": -15.1,
+      "p_elo": 0.4782,
+      "p_logistic": 0.0745,
+      "p_best": 0.2178
+    },
+    {
+      "date": "2011-05-21",
+      "a": "Bernard Hopkins",
+      "b": "Jean Pascal",
+      "label": 1,
+      "elo_diff": 71.9,
+      "p_elo": 0.602,
+      "p_logistic": 0.341,
+      "p_best": 0.4011
+    },
+    {
+      "date": "2011-06-25",
+      "a": "Felix Sturm",
+      "b": "Matthew Macklin",
+      "label": 1,
+      "elo_diff": 26.7,
+      "p_elo": 0.5384,
+      "p_logistic": 0.5349,
+      "p_best": 0.6349
+    },
+    {
+      "date": "2011-07-16",
+      "a": "Juan Manuel Marquez",
+      "b": "Likar Ramos",
+      "label": 1,
+      "elo_diff": 130.6,
+      "p_elo": 0.6796,
+      "p_logistic": 0.5198,
+      "p_best": 0.4492
+    },
+    {
+      "date": "2011-07-29",
+      "a": "Jorge Lacierva",
+      "b": "Billy Dib",
+      "label": 0,
+      "elo_diff": -14.7,
+      "p_elo": 0.4789,
+      "p_logistic": 0.3718,
+      "p_best": 0.386
+    },
+    {
+      "date": "2011-09-03",
+      "a": "Andre Berto",
+      "b": "Jan Zaveck",
+      "label": 1,
+      "elo_diff": -11.5,
+      "p_elo": 0.4834,
+      "p_logistic": 0.4242,
+      "p_best": 0.4291
+    },
+    {
+      "date": "2011-09-03",
+      "a": "Humberto Soto",
+      "b": "Jose Alfaro",
+      "label": 1,
+      "elo_diff": 179.7,
+      "p_elo": 0.7378,
+      "p_logistic": 0.886,
+      "p_best": 0.805
+    },
+    {
+      "date": "2011-09-17",
+      "a": "Floyd Mayweather Jr",
+      "b": "Victor Ortiz",
+      "label": 1,
+      "elo_diff": 82.7,
+      "p_elo": 0.6168,
+      "p_logistic": 0.5472,
+      "p_best": 0.6206
+    },
+    {
+      "date": "2011-09-17",
+      "a": "Saul Alvarez",
+      "b": "Alfonso Gomez",
+      "label": 1,
+      "elo_diff": 124.0,
+      "p_elo": 0.6712,
+      "p_logistic": 0.7231,
+      "p_best": 0.775
+    },
+    {
+      "date": "2011-09-23",
+      "a": "Giuseppe Lauri",
+      "b": "Denis Shafikov",
+      "label": 0,
+      "elo_diff": 38.2,
+      "p_elo": 0.5547,
+      "p_logistic": 0.3168,
+      "p_best": 0.4086
+    },
+    {
+      "date": "2011-10-22",
+      "a": "Nonito Donaire",
+      "b": "Omar Andres Narvaez",
+      "label": 1,
+      "elo_diff": -45.9,
+      "p_elo": 0.4344,
+      "p_logistic": 0.4105,
+      "p_best": 0.2998
+    },
+    {
+      "date": "2011-11-12",
+      "a": "Manny Pacquiao",
+      "b": "Juan Manuel Marquez",
+      "label": 1,
+      "elo_diff": 13.1,
+      "p_elo": 0.5189,
+      "p_logistic": 0.6078,
+      "p_best": 0.5929
+    },
+    {
+      "date": "2011-12-03",
+      "a": "Anselmo Moreno",
+      "b": "Vic Darchinyan",
+      "label": 1,
+      "elo_diff": 3.0,
+      "p_elo": 0.5043,
+      "p_logistic": 0.6179,
+      "p_best": 0.576
+    },
+    {
+      "date": "2011-12-10",
+      "a": "Amir Khan",
+      "b": "Lamont Peterson",
+      "label": 0,
+      "elo_diff": 0.5,
+      "p_elo": 0.5007,
+      "p_logistic": 0.6102,
+      "p_best": 0.5111
+    },
+    {
+      "date": "2012-02-04",
+      "a": "Marco Antonio Rubio",
+      "b": "Julio Cesar Chavez Jr",
+      "label": 0,
+      "elo_diff": -21.7,
+      "p_elo": 0.4688,
+      "p_logistic": 0.3711,
+      "p_best": 0.4264
+    },
+    {
+      "date": "2012-02-25",
+      "a": "Marco Huck",
+      "b": "Alexander Povetkin",
+      "label": 0,
+      "elo_diff": 58.0,
+      "p_elo": 0.5827,
+      "p_logistic": 0.5214,
+      "p_best": 0.625
+    },
+    {
+      "date": "2012-03-17",
+      "a": "Matthew Macklin",
+      "b": "Sergio Gabriel Martinez",
+      "label": 0,
+      "elo_diff": -79.5,
+      "p_elo": 0.3876,
+      "p_logistic": 0.4203,
+      "p_best": 0.3998
+    },
+    {
+      "date": "2012-04-06",
+      "a": "Takahiro Ao",
+      "b": "Terdsak Kokietgym",
+      "label": 1,
+      "elo_diff": -101.5,
+      "p_elo": 0.358,
+      "p_logistic": 0.4251,
+      "p_best": 0.3674
+    },
+    {
+      "date": "2012-04-28",
+      "a": "Jhonny Gonzalez",
+      "b": "Elio Rojas",
+      "label": 1,
+      "elo_diff": 94.0,
+      "p_elo": 0.6321,
+      "p_logistic": 0.5898,
+      "p_best": 0.6136
+    },
+    {
+      "date": "2012-04-28",
+      "a": "Bernard Hopkins",
+      "b": "Chad Dawson",
+      "label": 0,
+      "elo_diff": 53.4,
+      "p_elo": 0.5762,
+      "p_logistic": 0.4326,
+      "p_best": 0.4409
+    },
+    {
+      "date": "2012-05-05",
+      "a": "Floyd Mayweather Jr",
+      "b": "Miguel Cotto",
+      "label": 1,
+      "elo_diff": 60.9,
+      "p_elo": 0.5867,
+      "p_logistic": 0.6807,
+      "p_best": 0.7625
+    },
+    {
+      "date": "2012-06-09",
+      "a": "Timothy Bradley Jr",
+      "b": "Manny Pacquiao",
+      "label": 1,
+      "elo_diff": -71.0,
+      "p_elo": 0.3992,
+      "p_logistic": 0.5405,
+      "p_best": 0.4608
+    },
+    {
+      "date": "2012-06-16",
+      "a": "Andy Lee",
+      "b": "Julio Cesar Chavez Jr",
+      "label": 0,
+      "elo_diff": -99.2,
+      "p_elo": 0.361,
+      "p_logistic": 0.3984,
+      "p_best": 0.3351
+    },
+    {
+      "date": "2012-06-23",
+      "a": "Humberto Soto",
+      "b": "Lucas Martin Matthysse",
+      "label": 0,
+      "elo_diff": 108.4,
+      "p_elo": 0.6511,
+      "p_logistic": 0.7131,
+      "p_best": 0.6772
+    },
+    {
+      "date": "2012-07-07",
+      "a": "Wladimir Klitschko",
+      "b": "Tony Thompson",
+      "label": 1,
+      "elo_diff": 77.9,
+      "p_elo": 0.6102,
+      "p_logistic": 0.5892,
+      "p_best": 0.5965
+    },
+    {
+      "date": "2012-07-21",
+      "a": "Jorge Lacierva",
+      "b": "Bryan Vasquez",
+      "label": 0,
+      "elo_diff": -4.6,
+      "p_elo": 0.4934,
+      "p_logistic": 0.306,
+      "p_best": 0.3551
+    },
+    {
+      "date": "2012-08-18",
+      "a": "Humberto Toledo",
+      "b": "Paul Spadafora",
+      "label": 0,
+      "elo_diff": -80.2,
+      "p_elo": 0.3865,
+      "p_logistic": 0.3481,
+      "p_best": 0.2709
+    },
+    {
+      "date": "2012-08-25",
+      "a": "Robert Stieglitz",
+      "b": "Arthur Abraham",
+      "label": 0,
+      "elo_diff": 35.9,
+      "p_elo": 0.5514,
+      "p_logistic": 0.7205,
+      "p_best": 0.7542
+    },
+    {
+      "date": "2012-09-01",
+      "a": "Daniel Geale",
+      "b": "Felix Sturm",
+      "label": 1,
+      "elo_diff": -38.0,
+      "p_elo": 0.4455,
+      "p_logistic": 0.4728,
+      "p_best": 0.3767
+    },
+    {
+      "date": "2012-09-08",
+      "a": "Ajose Olusegun",
+      "b": "Lucas Martin Matthysse",
+      "label": 0,
+      "elo_diff": -8.1,
+      "p_elo": 0.4883,
+      "p_logistic": 0.5044,
+      "p_best": 0.4566
+    },
+    {
+      "date": "2012-09-15",
+      "a": "Julio Cesar Chavez Jr",
+      "b": "Sergio Gabriel Martinez",
+      "label": 0,
+      "elo_diff": 37.8,
+      "p_elo": 0.5541,
+      "p_logistic": 0.6583,
+      "p_best": 0.6621
+    },
+    {
+      "date": "2012-09-15",
+      "a": "Josesito Lopez",
+      "b": "Saul Alvarez",
+      "label": 0,
+      "elo_diff": -107.3,
+      "p_elo": 0.3503,
+      "p_logistic": 0.2449,
+      "p_best": 0.2096
+    },
+    {
+      "date": "2012-09-22",
+      "a": "Kevin Mitchell",
+      "b": "Ricky Burns",
+      "label": 0,
+      "elo_diff": -0.7,
+      "p_elo": 0.499,
+      "p_logistic": 0.3999,
+      "p_best": 0.3759
+    },
+    {
+      "date": "2012-09-29",
+      "a": "Hasim Rahman",
+      "b": "Alexander Povetkin",
+      "label": 0,
+      "elo_diff": -1.8,
+      "p_elo": 0.4974,
+      "p_logistic": 0.2336,
+      "p_best": 0.3217
+    },
+    {
+      "date": "2012-10-13",
+      "a": "Brandon Rios",
+      "b": "Mike Alvarado",
+      "label": 1,
+      "elo_diff": -23.1,
+      "p_elo": 0.4669,
+      "p_logistic": 0.4638,
+      "p_best": 0.3704
+    },
+    {
+      "date": "2012-10-20",
+      "a": "Kell Brook",
+      "b": "Hector David Saldivia",
+      "label": 1,
+      "elo_diff": -49.9,
+      "p_elo": 0.4286,
+      "p_logistic": 0.5371,
+      "p_best": 0.4275
+    },
+    {
+      "date": "2012-10-20",
+      "a": "Peter Quillin",
+      "b": "Hassan N'Dam N'Jikam",
+      "label": 1,
+      "elo_diff": -12.3,
+      "p_elo": 0.4823,
+      "p_logistic": 0.4785,
+      "p_best": 0.4692
+    },
+    {
+      "date": "2012-10-20",
+      "a": "Pungluang Sor Singyu",
+      "b": "AJ Banal",
+      "label": 1,
+      "elo_diff": 35.2,
+      "p_elo": 0.5504,
+      "p_logistic": 0.4679,
+      "p_best": 0.5366
+    },
+    {
+      "date": "2012-11-03",
+      "a": "Marco Huck",
+      "b": "Firat Arslan",
+      "label": 1,
+      "elo_diff": 62.8,
+      "p_elo": 0.5894,
+      "p_logistic": 0.7341,
+      "p_best": 0.7822
+    },
+    {
+      "date": "2012-11-10",
+      "a": "Wladimir Klitschko",
+      "b": "Mariusz Wach",
+      "label": 1,
+      "elo_diff": 130.1,
+      "p_elo": 0.6789,
+      "p_logistic": 0.5907,
+      "p_best": 0.5402
+    },
+    {
+      "date": "2012-11-10",
+      "a": "Anselmo Moreno",
+      "b": "Abner Mares",
+      "label": 0,
+      "elo_diff": 56.0,
+      "p_elo": 0.5799,
+      "p_logistic": 0.5554,
+      "p_best": 0.6155
+    },
+    {
+      "date": "2012-11-17",
+      "a": "Brian Viloria",
+      "b": "Hernan Marquez",
+      "label": 1,
+      "elo_diff": -25.1,
+      "p_elo": 0.464,
+      "p_logistic": 0.4281,
+      "p_best": 0.3416
+    },
+    {
+      "date": "2012-11-24",
+      "a": "Robert Guerrero",
+      "b": "Andre Berto",
+      "label": 1,
+      "elo_diff": 10.1,
+      "p_elo": 0.5146,
+      "p_logistic": 0.6733,
+      "p_best": 0.7034
+    },
+    {
+      "date": "2012-12-01",
+      "a": "Solomon Egberime",
+      "b": "Paul Spadafora",
+      "label": 0,
+      "elo_diff": -150.9,
+      "p_elo": 0.2956,
+      "p_logistic": 0.2176,
+      "p_best": 0.2616
+    },
+    {
+      "date": "2012-12-01",
+      "a": "Austin Trout",
+      "b": "Miguel Cotto",
+      "label": 1,
+      "elo_diff": -37.8,
+      "p_elo": 0.4458,
+      "p_logistic": 0.7033,
+      "p_best": 0.5714
+    },
+    {
+      "date": "2012-12-04",
+      "a": "Hugo Ruiz",
+      "b": "Koki Kameda",
+      "label": 0,
+      "elo_diff": -17.6,
+      "p_elo": 0.4746,
+      "p_logistic": 0.4619,
+      "p_best": 0.4726
+    },
+    {
+      "date": "2012-12-08",
+      "a": "Juan Manuel Marquez",
+      "b": "Manny Pacquiao",
+      "label": 1,
+      "elo_diff": -15.3,
+      "p_elo": 0.478,
+      "p_logistic": 0.4298,
+      "p_best": 0.4036
+    },
+    {
+      "date": "2012-12-08",
+      "a": "Mercito Gesta",
+      "b": "Miguel Vazquez",
+      "label": 0,
+      "elo_diff": -17.8,
+      "p_elo": 0.4744,
+      "p_logistic": 0.4543,
+      "p_best": 0.3921
+    },
+    {
+      "date": "2012-12-22",
+      "a": "Michel Rosales",
+      "b": "Marco Antonio Rubio",
+      "label": 0,
+      "elo_diff": -97.0,
+      "p_elo": 0.364,
+      "p_logistic": 0.3055,
+      "p_best": 0.3174
+    },
+    {
+      "date": "2013-01-30",
+      "a": "Anthony Mundine",
+      "b": "Daniel Geale",
+      "label": 0,
+      "elo_diff": 46.7,
+      "p_elo": 0.5668,
+      "p_logistic": 0.3594,
+      "p_best": 0.4186
+    },
+    {
+      "date": "2013-02-02",
+      "a": "Juergen Braehmer",
+      "b": "Eduard Gutknecht",
+      "label": 1,
+      "elo_diff": 47.1,
+      "p_elo": 0.5673,
+      "p_logistic": 0.5021,
+      "p_best": 0.556
+    },
+    {
+      "date": "2013-03-02",
+      "a": "Pungluang Sor Singyu",
+      "b": "Paulus Ambunda",
+      "label": 0,
+      "elo_diff": 117.3,
+      "p_elo": 0.6627,
+      "p_logistic": 0.6181,
+      "p_best": 0.5473
+    },
+    {
+      "date": "2013-03-09",
+      "a": "Diego Jesus Ponce",
+      "b": "Cesar Rene Cuenca",
+      "label": 0,
+      "elo_diff": -154.1,
+      "p_elo": 0.2917,
+      "p_logistic": 0.329,
+      "p_best": 0.1842
+    },
+    {
+      "date": "2013-03-09",
+      "a": "Bernard Hopkins",
+      "b": "Tavoris Cloud",
+      "label": 1,
+      "elo_diff": 66.8,
+      "p_elo": 0.595,
+      "p_logistic": 0.3294,
+      "p_best": 0.4251
+    },
+    {
+      "date": "2013-03-23",
+      "a": "Robert Stieglitz",
+      "b": "Arthur Abraham",
+      "label": 1,
+      "elo_diff": 4.6,
+      "p_elo": 0.5067,
+      "p_logistic": 0.4895,
+      "p_best": 0.6028
+    },
+    {
+      "date": "2013-03-30",
+      "a": "Brandon Rios",
+      "b": "Mike Alvarado",
+      "label": 0,
+      "elo_diff": 2.5,
+      "p_elo": 0.5037,
+      "p_logistic": 0.6173,
+      "p_best": 0.5196
+    },
+    {
+      "date": "2013-04-06",
+      "a": "Rafal Jackiewicz",
+      "b": "Leonard Bundu",
+      "label": 0,
+      "elo_diff": -11.4,
+      "p_elo": 0.4836,
+      "p_logistic": 0.198,
+      "p_best": 0.2832
+    },
+    {
+      "date": "2013-04-07",
+      "a": "Panomroonglek Kaiyanghadaogym",
+      "b": "Koki Kameda",
+      "label": 0,
+      "elo_diff": -3.2,
+      "p_elo": 0.4953,
+      "p_logistic": 0.4216,
+      "p_best": 0.4462
+    },
+    {
+      "date": "2013-04-20",
+      "a": "Austin Trout",
+      "b": "Saul Alvarez",
+      "label": 0,
+      "elo_diff": -96.2,
+      "p_elo": 0.365,
+      "p_logistic": 0.406,
+      "p_best": 0.3438
+    },
+    {
+      "date": "2013-04-20",
+      "a": "Robin Krasniqi",
+      "b": "Nathan Cleverly",
+      "label": 0,
+      "elo_diff": 38.3,
+      "p_elo": 0.5549,
+      "p_logistic": 0.4721,
+      "p_best": 0.5169
+    },
+    {
+      "date": "2013-04-27",
+      "a": "Sergio Gabriel Martinez",
+      "b": "Martin Murray",
+      "label": 1,
+      "elo_diff": 82.3,
+      "p_elo": 0.6162,
+      "p_logistic": 0.4708,
+      "p_best": 0.5114
+    },
+    {
+      "date": "2013-04-27",
+      "a": "Antonin Decarie",
+      "b": "Luis Carlos Abregu",
+      "label": 0,
+      "elo_diff": -46.1,
+      "p_elo": 0.434,
+      "p_logistic": 0.3404,
+      "p_best": 0.2417
+    },
+    {
+      "date": "2013-05-04",
+      "a": "Robert Guerrero",
+      "b": "Floyd Mayweather Jr",
+      "label": 0,
+      "elo_diff": -70.0,
+      "p_elo": 0.4006,
+      "p_logistic": 0.4604,
+      "p_best": 0.4112
+    },
+    {
+      "date": "2013-05-04",
+      "a": "Francesco Pianeta",
+      "b": "Wladimir Klitschko",
+      "label": 0,
+      "elo_diff": -124.2,
+      "p_elo": 0.3285,
+      "p_logistic": 0.4535,
+      "p_best": 0.3418
+    },
+    {
+      "date": "2013-05-11",
+      "a": "Jose A Gonzalez",
+      "b": "Ricky Burns",
+      "label": 0,
+      "elo_diff": -64.6,
+      "p_elo": 0.4081,
+      "p_logistic": 0.5048,
+      "p_best": 0.4249
+    },
+    {
+      "date": "2013-05-18",
+      "a": "Lucas Martin Matthysse",
+      "b": "Lamont Peterson",
+      "label": 1,
+      "elo_diff": 12.0,
+      "p_elo": 0.5172,
+      "p_logistic": 0.5807,
+      "p_best": 0.616
+    },
+    {
+      "date": "2013-05-18",
+      "a": "Edgar Sosa",
+      "b": "Giovani Segura",
+      "label": 1,
+      "elo_diff": 49.2,
+      "p_elo": 0.5703,
+      "p_logistic": 0.543,
+      "p_best": 0.5797
+    },
+    {
+      "date": "2013-05-24",
+      "a": "Michael Grant",
+      "b": "Carlos Takam",
+      "label": 0,
+      "elo_diff": 50.3,
+      "p_elo": 0.5719,
+      "p_logistic": 0.2561,
+      "p_best": 0.2966
+    },
+    {
+      "date": "2013-05-25",
+      "a": "Felipe Orucuta",
+      "b": "Omar Andres Narvaez",
+      "label": 0,
+      "elo_diff": -66.7,
+      "p_elo": 0.4052,
+      "p_logistic": 0.5325,
+      "p_best": 0.5311
+    },
+    {
+      "date": "2013-06-29",
+      "a": "Gennady Golovkin",
+      "b": "Matthew Macklin",
+      "label": 1,
+      "elo_diff": 34.9,
+      "p_elo": 0.55,
+      "p_logistic": 0.8262,
+      "p_best": 0.7801
+    },
+    {
+      "date": "2013-07-06",
+      "a": "Predrag Radosevic",
+      "b": "Felix Sturm",
+      "label": 0,
+      "elo_diff": -34.1,
+      "p_elo": 0.4511,
+      "p_logistic": 0.619,
+      "p_best": 0.5455
+    },
+    {
+      "date": "2013-07-13",
+      "a": "Carson Jones",
+      "b": "Kell Brook",
+      "label": 0,
+      "elo_diff": -44.9,
+      "p_elo": 0.4357,
+      "p_logistic": 0.2751,
+      "p_best": 0.2448
+    },
+    {
+      "date": "2013-07-27",
+      "a": "Milan Melindo",
+      "b": "Juan Francisco Estrada",
+      "label": 0,
+      "elo_diff": 53.6,
+      "p_elo": 0.5765,
+      "p_logistic": 0.7056,
+      "p_best": 0.7267
+    },
+    {
+      "date": "2013-08-16",
+      "a": "Fernando David Saucedo",
+      "b": "Sergio Manuel Medina",
+      "label": 1,
+      "elo_diff": 68.7,
+      "p_elo": 0.5977,
+      "p_logistic": 0.7244,
+      "p_best": 0.7815
+    },
+    {
+      "date": "2013-08-24",
+      "a": "Kubrat Pulev",
+      "b": "Tony Thompson",
+      "label": 1,
+      "elo_diff": -69.6,
+      "p_elo": 0.4012,
+      "p_logistic": 0.4885,
+      "p_best": 0.5445
+    },
+    {
+      "date": "2013-08-24",
+      "a": "Abner Mares",
+      "b": "Jhonny Gonzalez",
+      "label": 0,
+      "elo_diff": -44.5,
+      "p_elo": 0.4363,
+      "p_logistic": 0.7338,
+      "p_best": 0.5633
+    },
+    {
+      "date": "2013-09-14",
+      "a": "Lucas Martin Matthysse",
+      "b": "Danny Garcia",
+      "label": 0,
+      "elo_diff": 68.4,
+      "p_elo": 0.5972,
+      "p_logistic": 0.7828,
+      "p_best": 0.818
+    },
+    {
+      "date": "2013-09-14",
+      "a": "Floyd Mayweather Jr",
+      "b": "Saul Alvarez",
+      "label": 1,
+      "elo_diff": 9.9,
+      "p_elo": 0.5142,
+      "p_logistic": 0.5111,
+      "p_best": 0.5596
+    },
+    {
+      "date": "2013-09-28",
+      "a": "Mahonri Montes",
+      "b": "Humberto Soto",
+      "label": 0,
+      "elo_diff": -133.6,
+      "p_elo": 0.3167,
+      "p_logistic": 0.3913,
+      "p_best": 0.3979
+    },
+    {
+      "date": "2013-09-28",
+      "a": "Brian Vera",
+      "b": "Julio Cesar Chavez Jr",
+      "label": 0,
+      "elo_diff": -167.6,
+      "p_elo": 0.276,
+      "p_logistic": 0.2892,
+      "p_best": 0.2115
+    },
+    {
+      "date": "2013-09-28",
+      "a": "Guillaume Frenois",
+      "b": "Devis Boschiero",
+      "label": 0,
+      "elo_diff": -1.2,
+      "p_elo": 0.4982,
+      "p_logistic": 0.6414,
+      "p_best": 0.5529
+    },
+    {
+      "date": "2013-10-05",
+      "a": "Grigory Drozd",
+      "b": "Mateusz Masternak",
+      "label": 1,
+      "elo_diff": 5.2,
+      "p_elo": 0.5074,
+      "p_logistic": 0.4269,
+      "p_best": 0.5132
+    },
+    {
+      "date": "2013-10-05",
+      "a": "Wladimir Klitschko",
+      "b": "Alexander Povetkin",
+      "label": 1,
+      "elo_diff": 106.7,
+      "p_elo": 0.6489,
+      "p_logistic": 0.4727,
+      "p_best": 0.4296
+    },
+    {
+      "date": "2013-10-12",
+      "a": "Timothy Bradley Jr",
+      "b": "Juan Manuel Marquez",
+      "label": 1,
+      "elo_diff": -30.7,
+      "p_elo": 0.456,
+      "p_logistic": 0.7459,
+      "p_best": 0.6096
+    },
+    {
+      "date": "2013-10-19",
+      "a": "Robert Stieglitz",
+      "b": "Isaac Ekpo",
+      "label": 1,
+      "elo_diff": 112.3,
+      "p_elo": 0.6563,
+      "p_logistic": 0.4604,
+      "p_best": 0.4118
+    },
+    {
+      "date": "2013-10-26",
+      "a": "Kell Brook",
+      "b": "Vyacheslav Senchenko",
+      "label": 1,
+      "elo_diff": 12.0,
+      "p_elo": 0.5173,
+      "p_logistic": 0.6235,
+      "p_best": 0.5899
+    },
+    {
+      "date": "2013-10-26",
+      "a": "Karo Murat",
+      "b": "Bernard Hopkins",
+      "label": 0,
+      "elo_diff": -86.7,
+      "p_elo": 0.3778,
+      "p_logistic": 0.4849,
+      "p_best": 0.3541
+    },
+    {
+      "date": "2013-11-02",
+      "a": "Giovani Segura",
+      "b": "Hernan Marquez",
+      "label": 1,
+      "elo_diff": -18.7,
+      "p_elo": 0.4731,
+      "p_logistic": 0.4425,
+      "p_best": 0.4006
+    },
+    {
+      "date": "2013-11-09",
+      "a": "Vic Darchinyan",
+      "b": "Nonito Donaire",
+      "label": 0,
+      "elo_diff": -24.0,
+      "p_elo": 0.4656,
+      "p_logistic": 0.2869,
+      "p_best": 0.3364
+    },
+    {
+      "date": "2013-11-23",
+      "a": "Denis Boytsov",
+      "b": "Alex Leapai",
+      "label": 0,
+      "elo_diff": 57.7,
+      "p_elo": 0.5822,
+      "p_logistic": 0.6925,
+      "p_best": 0.7608
+    },
+    {
+      "date": "2013-11-23",
+      "a": "Cesar Rene Cuenca",
+      "b": "Patricio Antonio Pedrero",
+      "label": 1,
+      "elo_diff": 127.7,
+      "p_elo": 0.6759,
+      "p_logistic": 0.7656,
+      "p_best": 0.8221
+    },
+    {
+      "date": "2013-11-24",
+      "a": "Manny Pacquiao",
+      "b": "Brandon Rios",
+      "label": 1,
+      "elo_diff": 47.3,
+      "p_elo": 0.5676,
+      "p_logistic": 0.3033,
+      "p_best": 0.3327
+    },
+    {
+      "date": "2013-11-30",
+      "a": "Paul Spadafora",
+      "b": "Johan Perez",
+      "label": 0,
+      "elo_diff": 165.1,
+      "p_elo": 0.7212,
+      "p_logistic": 0.7264,
+      "p_best": 0.7157
+    },
+    {
+      "date": "2013-12-06",
+      "a": "Krzysztof Wlodarczyk",
+      "b": "Giacobbe Fragomeni",
+      "label": 1,
+      "elo_diff": 101.7,
+      "p_elo": 0.6424,
+      "p_logistic": 0.6039,
+      "p_best": 0.6564
+    },
+    {
+      "date": "2013-12-14",
+      "a": "Adrien Broner",
+      "b": "Marcos Rene Maidana",
+      "label": 0,
+      "elo_diff": -14.9,
+      "p_elo": 0.4785,
+      "p_logistic": 0.631,
+      "p_best": 0.5485
+    },
+    {
+      "date": "2014-01-25",
+      "a": "Firat Arslan",
+      "b": "Marco Huck",
+      "label": 0,
+      "elo_diff": -81.1,
+      "p_elo": 0.3854,
+      "p_logistic": 0.299,
+      "p_best": 0.2629
+    },
+    {
+      "date": "2014-02-14",
+      "a": "Chauncy Welliver",
+      "b": "Billy Wright",
+      "label": 0,
+      "elo_diff": 12.9,
+      "p_elo": 0.5186,
+      "p_logistic": 0.1835,
+      "p_best": 0.2468
+    },
+    {
+      "date": "2014-02-22",
+      "a": "Denis Shafikov",
+      "b": "Miguel Vazquez",
+      "label": 0,
+      "elo_diff": 21.7,
+      "p_elo": 0.5312,
+      "p_logistic": 0.6185,
+      "p_best": 0.6296
+    },
+    {
+      "date": "2014-03-01",
+      "a": "Terence Crawford",
+      "b": "Ricky Burns",
+      "label": 1,
+      "elo_diff": -66.9,
+      "p_elo": 0.4048,
+      "p_logistic": 0.4968,
+      "p_best": 0.4249
+    },
+    {
+      "date": "2014-03-01",
+      "a": "Julio Cesar Chavez Jr",
+      "b": "Brian Vera",
+      "label": 1,
+      "elo_diff": 180.8,
+      "p_elo": 0.739,
+      "p_logistic": 0.7631,
+      "p_best": 0.7144
+    },
+    {
+      "date": "2014-03-01",
+      "a": "Robert Stieglitz",
+      "b": "Arthur Abraham",
+      "label": 0,
+      "elo_diff": 29.0,
+      "p_elo": 0.5416,
+      "p_logistic": 0.5104,
+      "p_best": 0.6033
+    },
+    {
+      "date": "2014-03-08",
+      "a": "Leo Santa Cruz",
+      "b": "Cristian Mijares",
+      "label": 1,
+      "elo_diff": -17.8,
+      "p_elo": 0.4745,
+      "p_logistic": 0.7459,
+      "p_best": 0.609
+    },
+    {
+      "date": "2014-03-08",
+      "a": "Saul Alvarez",
+      "b": "Alfredo Angulo",
+      "label": 1,
+      "elo_diff": 135.3,
+      "p_elo": 0.6854,
+      "p_logistic": 0.7733,
+      "p_best": 0.7472
+    },
+    {
+      "date": "2014-03-15",
+      "a": "Deontay Wilder",
+      "b": "Malik Scott",
+      "label": 1,
+      "elo_diff": 10.4,
+      "p_elo": 0.515,
+      "p_logistic": 0.6045,
+      "p_best": 0.5701
+    },
+    {
+      "date": "2014-03-22",
+      "a": "Humberto Soto",
+      "b": "Juan Carlos Abreu",
+      "label": 1,
+      "elo_diff": 196.8,
+      "p_elo": 0.7564,
+      "p_logistic": 0.4982,
+      "p_best": 0.5762
+    },
+    {
+      "date": "2014-03-26",
+      "a": "Kohei Kono",
+      "b": "Denkaosan Kaovichit",
+      "label": 1,
+      "elo_diff": -163.4,
+      "p_elo": 0.2807,
+      "p_logistic": 0.2864,
+      "p_best": 0.1799
+    },
+    {
+      "date": "2014-04-04",
+      "a": "Jean Carlos Prada",
+      "b": "Luis Carlos Abregu",
+      "label": 0,
+      "elo_diff": -55.9,
+      "p_elo": 0.4202,
+      "p_logistic": 0.4622,
+      "p_best": 0.3382
+    },
+    {
+      "date": "2014-04-05",
+      "a": "Juergen Braehmer",
+      "b": "Enzo Maccarinelli",
+      "label": 1,
+      "elo_diff": 75.2,
+      "p_elo": 0.6066,
+      "p_logistic": 0.749,
+      "p_best": 0.7731
+    },
+    {
+      "date": "2014-04-05",
+      "a": "Domenico Spada",
+      "b": "Marco Antonio Rubio",
+      "label": 0,
+      "elo_diff": -113.0,
+      "p_elo": 0.3429,
+      "p_logistic": 0.4084,
+      "p_best": 0.4015
+    },
+    {
+      "date": "2014-04-12",
+      "a": "Bryan Vasquez",
+      "b": "Jose Felix Jr",
+      "label": 1,
+      "elo_diff": 30.6,
+      "p_elo": 0.544,
+      "p_logistic": 0.4151,
+      "p_best": 0.5132
+    },
+    {
+      "date": "2014-04-12",
+      "a": "Timothy Bradley Jr",
+      "b": "Manny Pacquiao",
+      "label": 0,
+      "elo_diff": -18.2,
+      "p_elo": 0.4738,
+      "p_logistic": 0.7957,
+      "p_best": 0.6163
+    },
+    {
+      "date": "2014-04-26",
+      "a": "Wladimir Klitschko",
+      "b": "Alex Leapai",
+      "label": 1,
+      "elo_diff": 154.3,
+      "p_elo": 0.7085,
+      "p_logistic": 0.6226,
+      "p_best": 0.6248
+    },
+    {
+      "date": "2014-05-03",
+      "a": "Carlos Molina",
+      "b": "Adrien Broner",
+      "label": 0,
+      "elo_diff": 7.8,
+      "p_elo": 0.5112,
+      "p_logistic": 0.3636,
+      "p_best": 0.4171
+    },
+    {
+      "date": "2014-05-03",
+      "a": "Daniel Sandoval",
+      "b": "Omar Chavez",
+      "label": 0,
+      "elo_diff": 46.6,
+      "p_elo": 0.5666,
+      "p_logistic": 0.6735,
+      "p_best": 0.724
+    },
+    {
+      "date": "2014-05-03",
+      "a": "Arthur Abraham",
+      "b": "Nikola Sjekloca",
+      "label": 1,
+      "elo_diff": 83.0,
+      "p_elo": 0.6172,
+      "p_logistic": 0.6536,
+      "p_best": 0.6501
+    },
+    {
+      "date": "2014-05-03",
+      "a": "Floyd Mayweather Jr",
+      "b": "Marcos Rene Maidana",
+      "label": 1,
+      "elo_diff": 86.2,
+      "p_elo": 0.6216,
+      "p_logistic": 0.7021,
+      "p_best": 0.7554
+    },
+    {
+      "date": "2014-05-03",
+      "a": "Albert Mensah",
+      "b": "Cesar Rene Cuenca",
+      "label": 0,
+      "elo_diff": -138.1,
+      "p_elo": 0.3111,
+      "p_logistic": 0.1883,
+      "p_best": 0.1961
+    },
+    {
+      "date": "2014-05-17",
+      "a": "Mike Alvarado",
+      "b": "Juan Manuel Marquez",
+      "label": 0,
+      "elo_diff": -38.0,
+      "p_elo": 0.4456,
+      "p_logistic": 0.5976,
+      "p_best": 0.4632
+    },
+    {
+      "date": "2014-05-23",
+      "a": "Chad Bennett",
+      "b": "Tony Fernandez",
+      "label": 1,
+      "elo_diff": -27.5,
+      "p_elo": 0.4606,
+      "p_logistic": 0.4578,
+      "p_best": 0.4511
+    },
+    {
+      "date": "2014-05-30",
+      "a": "Alexander Povetkin",
+      "b": "Manuel Charr",
+      "label": 1,
+      "elo_diff": 15.2,
+      "p_elo": 0.5218,
+      "p_logistic": 0.3465,
+      "p_best": 0.385
+    },
+    {
+      "date": "2014-05-31",
+      "a": "Tabtimdaeng Na Rachawat",
+      "b": "Jamie McDonnell",
+      "label": 0,
+      "elo_diff": 114.0,
+      "p_elo": 0.6584,
+      "p_logistic": 0.6038,
+      "p_best": 0.5546
+    },
+    {
+      "date": "2014-05-31",
+      "a": "Simpiwe Vetyeka",
+      "b": "Nonito Donaire",
+      "label": 0,
+      "elo_diff": -79.3,
+      "p_elo": 0.3879,
+      "p_logistic": 0.3647,
+      "p_best": 0.2856
+    },
+    {
+      "date": "2014-05-31",
+      "a": "Felix Sturm",
+      "b": "Sam Soliman",
+      "label": 0,
+      "elo_diff": 35.1,
+      "p_elo": 0.5504,
+      "p_logistic": 0.5703,
+      "p_best": 0.5773
+    },
+    {
+      "date": "2014-06-06",
+      "a": "Carlos Takam",
+      "b": "Tony Thompson",
+      "label": 1,
+      "elo_diff": -38.6,
+      "p_elo": 0.4447,
+      "p_logistic": 0.5303,
+      "p_best": 0.5159
+    },
+    {
+      "date": "2014-06-07",
+      "a": "Billy Wright",
+      "b": "Saul Farah",
+      "label": 1,
+      "elo_diff": 75.2,
+      "p_elo": 0.6066,
+      "p_logistic": 0.6757,
+      "p_best": 0.6374
+    },
+    {
+      "date": "2014-06-07",
+      "a": "Miguel Cotto",
+      "b": "Sergio Gabriel Martinez",
+      "label": 1,
+      "elo_diff": -71.1,
+      "p_elo": 0.3991,
+      "p_logistic": 0.2678,
+      "p_best": 0.1997
+    },
+    {
+      "date": "2014-06-07",
+      "a": "Andy Lee",
+      "b": "John Jackson",
+      "label": 1,
+      "elo_diff": 38.5,
+      "p_elo": 0.5552,
+      "p_logistic": 0.5839,
+      "p_best": 0.6164
+    },
+    {
+      "date": "2014-06-07",
+      "a": "Roberto Feliciano Bolonti",
+      "b": "Juergen Braehmer",
+      "label": 0,
+      "elo_diff": -37.9,
+      "p_elo": 0.4457,
+      "p_logistic": 0.4207,
+      "p_best": 0.3097
+    },
+    {
+      "date": "2014-06-14",
+      "a": "Humberto Soto",
+      "b": "Wilfrido Buelvas",
+      "label": 1,
+      "elo_diff": 235.4,
+      "p_elo": 0.7949,
+      "p_logistic": 0.6594,
+      "p_best": 0.7559
+    },
+    {
+      "date": "2014-06-21",
+      "a": "Pigmy Kokietgym",
+      "b": "Hekkie Budler",
+      "label": 0,
+      "elo_diff": 71.0,
+      "p_elo": 0.6008,
+      "p_logistic": 0.4294,
+      "p_best": 0.5133
+    },
+    {
+      "date": "2014-06-21",
+      "a": "Max Bursak",
+      "b": "Martin Murray",
+      "label": 0,
+      "elo_diff": -10.0,
+      "p_elo": 0.4856,
+      "p_logistic": 0.4004,
+      "p_best": 0.4554
+    },
+    {
+      "date": "2014-07-06",
+      "a": "Goran Delic",
+      "b": "Juan Carlos Gomez",
+      "label": 0,
+      "elo_diff": -108.8,
+      "p_elo": 0.3483,
+      "p_logistic": 0.4374,
+      "p_best": 0.3541
+    },
+    {
+      "date": "2014-07-12",
+      "a": "Pungluang Sor Singyu",
+      "b": "Tomoki Kameda",
+      "label": 0,
+      "elo_diff": 37.1,
+      "p_elo": 0.5532,
+      "p_logistic": 0.3566,
+      "p_best": 0.4442
+    },
+    {
+      "date": "2014-07-12",
+      "a": "Saul Alvarez",
+      "b": "Erislandy Lara",
+      "label": 1,
+      "elo_diff": 145.4,
+      "p_elo": 0.6979,
+      "p_logistic": 0.6878,
+      "p_best": 0.6901
+    },
+    {
+      "date": "2014-07-19",
+      "a": "Sod Kokietgym",
+      "b": "Guillermo Rigondeaux",
+      "label": 0,
+      "elo_diff": 177.9,
+      "p_elo": 0.7358,
+      "p_logistic": 0.5212,
+      "p_best": 0.6156
+    },
+    {
+      "date": "2014-07-26",
+      "a": "Jesus Rios",
+      "b": "Fernando Montiel",
+      "label": 0,
+      "elo_diff": -142.1,
+      "p_elo": 0.3062,
+      "p_logistic": 0.3132,
+      "p_best": 0.1719
+    },
+    {
+      "date": "2014-07-26",
+      "a": "Gennady Golovkin",
+      "b": "Daniel Geale",
+      "label": 1,
+      "elo_diff": 35.6,
+      "p_elo": 0.551,
+      "p_logistic": 0.6825,
+      "p_best": 0.7043
+    },
+    {
+      "date": "2014-08-02",
+      "a": "Anton Novikov",
+      "b": "Jessie Vargas",
+      "label": 0,
+      "elo_diff": 3.2,
+      "p_elo": 0.5045,
+      "p_logistic": 0.4896,
+      "p_best": 0.5778
+    },
+    {
+      "date": "2014-08-16",
+      "a": "Omar Figueroa Jr",
+      "b": "Daniel Estrada",
+      "label": 1,
+      "elo_diff": -42.2,
+      "p_elo": 0.4395,
+      "p_logistic": 0.524,
+      "p_best": 0.4215
+    },
+    {
+      "date": "2014-08-16",
+      "a": "Shawn Porter",
+      "b": "Kell Brook",
+      "label": 0,
+      "elo_diff": -58.1,
+      "p_elo": 0.4172,
+      "p_logistic": 0.4333,
+      "p_best": 0.3174
+    },
+    {
+      "date": "2014-08-30",
+      "a": "Mirko Larghetti",
+      "b": "Marco Huck",
+      "label": 0,
+      "elo_diff": -122.4,
+      "p_elo": 0.3308,
+      "p_logistic": 0.4906,
+      "p_best": 0.3737
+    },
+    {
+      "date": "2014-09-06",
+      "a": "Giovani Segura",
+      "b": "Juan Francisco Estrada",
+      "label": 0,
+      "elo_diff": 19.9,
+      "p_elo": 0.5287,
+      "p_logistic": 0.5054,
+      "p_best": 0.5823
+    },
+    {
+      "date": "2014-09-06",
+      "a": "Roberto Ortiz",
+      "b": "Lucas Martin Matthysse",
+      "label": 0,
+      "elo_diff": 0.1,
+      "p_elo": 0.5001,
+      "p_logistic": 0.6337,
+      "p_best": 0.5046
+    },
+    {
+      "date": "2014-09-13",
+      "a": "Humberto Soto",
+      "b": "John Molina Jr",
+      "label": 1,
+      "elo_diff": 163.3,
+      "p_elo": 0.7191,
+      "p_logistic": 0.7624,
+      "p_best": 0.6962
+    },
+    {
+      "date": "2014-09-13",
+      "a": "Marcos Rene Maidana",
+      "b": "Floyd Mayweather Jr",
+      "label": 0,
+      "elo_diff": -104.4,
+      "p_elo": 0.3541,
+      "p_logistic": 0.2352,
+      "p_best": 0.2046
+    },
+    {
+      "date": "2014-09-19",
+      "a": "Omar Andres Narvaez",
+      "b": "Felipe Orucuta",
+      "label": 1,
+      "elo_diff": 90.8,
+      "p_elo": 0.6277,
+      "p_logistic": 0.7379,
+      "p_best": 0.7339
+    },
+    {
+      "date": "2014-09-20",
+      "a": "Terdsak Kokietgym",
+      "b": "Orlando Salido",
+      "label": 0,
+      "elo_diff": 83.2,
+      "p_elo": 0.6176,
+      "p_logistic": 0.7487,
+      "p_best": 0.7752
+    },
+    {
+      "date": "2014-09-27",
+      "a": "Paul Smith",
+      "b": "Arthur Abraham",
+      "label": 0,
+      "elo_diff": -77.3,
+      "p_elo": 0.3906,
+      "p_logistic": 0.3666,
+      "p_best": 0.2856
+    },
+    {
+      "date": "2014-09-27",
+      "a": "Grigory Drozd",
+      "b": "Krzysztof Wlodarczyk",
+      "label": 1,
+      "elo_diff": -41.5,
+      "p_elo": 0.4405,
+      "p_logistic": 0.5105,
+      "p_best": 0.4284
+    },
+    {
+      "date": "2014-09-27",
+      "a": "Pawel Kolodziej",
+      "b": "Denis Lebedev",
+      "label": 0,
+      "elo_diff": 59.4,
+      "p_elo": 0.5847,
+      "p_logistic": 0.7045,
+      "p_best": 0.775
+    },
+    {
+      "date": "2014-10-04",
+      "a": "Rances Barthelemy",
+      "b": "Fernando David Saucedo",
+      "label": 1,
+      "elo_diff": -104.1,
+      "p_elo": 0.3545,
+      "p_logistic": 0.5293,
+      "p_best": 0.3655
+    },
+    {
+      "date": "2014-10-04",
+      "a": "Vanes Martirosyan",
+      "b": "Willie Nelson",
+      "label": 1,
+      "elo_diff": 52.0,
+      "p_elo": 0.5743,
+      "p_logistic": 0.3722,
+      "p_best": 0.4421
+    },
+    {
+      "date": "2014-10-08",
+      "a": "Sam Soliman",
+      "b": "Jermain Taylor",
+      "label": 0,
+      "elo_diff": 19.6,
+      "p_elo": 0.5282,
+      "p_logistic": 0.5486,
+      "p_best": 0.5906
+    },
+    {
+      "date": "2014-10-18",
+      "a": "Nonito Donaire",
+      "b": "Nicholas Walters",
+      "label": 0,
+      "elo_diff": 57.6,
+      "p_elo": 0.5821,
+      "p_logistic": 0.4569,
+      "p_best": 0.5693
+    },
+    {
+      "date": "2014-10-18",
+      "a": "Gennady Golovkin",
+      "b": "Marco Antonio Rubio",
+      "label": 1,
+      "elo_diff": -35.4,
+      "p_elo": 0.4492,
+      "p_logistic": 0.7066,
+      "p_best": 0.4329
+    },
+    {
+      "date": "2014-10-22",
+      "a": "Suriyan Sor Rungvisai",
+      "b": "Shinsuke Yamanaka",
+      "label": 0,
+      "elo_diff": 8.6,
+      "p_elo": 0.5123,
+      "p_logistic": 0.4025,
+      "p_best": 0.4718
+    },
+    {
+      "date": "2014-10-24",
+      "a": "Alexander Povetkin",
+      "b": "Carlos Takam",
+      "label": 1,
+      "elo_diff": 18.3,
+      "p_elo": 0.5263,
+      "p_logistic": 0.4634,
+      "p_best": 0.5138
+    },
+    {
+      "date": "2014-10-24",
+      "a": "Michael Grant",
+      "b": "Manuel Charr",
+      "label": 0,
+      "elo_diff": 15.1,
+      "p_elo": 0.5218,
+      "p_logistic": 0.211,
+      "p_best": 0.3233
+    },
+    {
+      "date": "2014-11-08",
+      "a": "Sadam Ali",
+      "b": "Luis Carlos Abregu",
+      "label": 1,
+      "elo_diff": -85.5,
+      "p_elo": 0.3794,
+      "p_logistic": 0.4709,
+      "p_best": 0.3584
+    },
+    {
+      "date": "2014-11-08",
+      "a": "Bernard Hopkins",
+      "b": "Sergey Kovalev",
+      "label": 0,
+      "elo_diff": 75.6,
+      "p_elo": 0.6071,
+      "p_logistic": 0.2871,
+      "p_best": 0.3518
+    },
+    {
+      "date": "2014-11-08",
+      "a": "Fernando Montiel",
+      "b": "Sergio Puente",
+      "label": 1,
+      "elo_diff": 130.4,
+      "p_elo": 0.6793,
+      "p_logistic": 0.5449,
+      "p_best": 0.5177
+    },
+    {
+      "date": "2014-11-12",
+      "a": "Sergey Rabchenko",
+      "b": "Anthony Mundine",
+      "label": 0,
+      "elo_diff": -50.1,
+      "p_elo": 0.4283,
+      "p_logistic": 0.7193,
+      "p_best": 0.6012
+    },
+    {
+      "date": "2014-11-15",
+      "a": "Wladimir Klitschko",
+      "b": "Kubrat Pulev",
+      "label": 1,
+      "elo_diff": 151.5,
+      "p_elo": 0.7051,
+      "p_logistic": 0.5312,
+      "p_best": 0.6386
+    },
+    {
+      "date": "2014-11-22",
+      "a": "Roman Gonzalez",
+      "b": "Rocky Fuentes",
+      "label": 1,
+      "elo_diff": 41.1,
+      "p_elo": 0.5589,
+      "p_logistic": 0.7358,
+      "p_best": 0.787
+    },
+    {
+      "date": "2014-11-22",
+      "a": "Rafal Jackiewicz",
+      "b": "Gianluca Branco",
+      "label": 0,
+      "elo_diff": -28.6,
+      "p_elo": 0.459,
+      "p_logistic": 0.3668,
+      "p_best": 0.3857
+    },
+    {
+      "date": "2014-11-23",
+      "a": "Antonio DeMarco",
+      "b": "Jessie Vargas",
+      "label": 0,
+      "elo_diff": 0.5,
+      "p_elo": 0.5008,
+      "p_logistic": 0.3532,
+      "p_best": 0.4586
+    },
+    {
+      "date": "2014-11-23",
+      "a": "Manny Pacquiao",
+      "b": "Chris Algieri",
+      "label": 1,
+      "elo_diff": 134.3,
+      "p_elo": 0.6842,
+      "p_logistic": 0.3132,
+      "p_best": 0.2331
+    },
+    {
+      "date": "2014-11-28",
+      "a": "Juan Carlos Gomez",
+      "b": "Dmitry Kudryashov",
+      "label": 0,
+      "elo_diff": 149.0,
+      "p_elo": 0.7022,
+      "p_logistic": 0.4588,
+      "p_best": 0.4971
+    },
+    {
+      "date": "2014-12-06",
+      "a": "Pawel Glazewski",
+      "b": "Juergen Braehmer",
+      "label": 0,
+      "elo_diff": -121.0,
+      "p_elo": 0.3325,
+      "p_logistic": 0.3079,
+      "p_best": 0.3142
+    },
+    {
+      "date": "2014-12-06",
+      "a": "George Arias",
+      "b": "Denis Boytsov",
+      "label": 0,
+      "elo_diff": -10.1,
+      "p_elo": 0.4855,
+      "p_logistic": 0.3633,
+      "p_best": 0.3952
+    },
+    {
+      "date": "2014-12-11",
+      "a": "Alexander Ustinov",
+      "b": "Chauncy Welliver",
+      "label": 1,
+      "elo_diff": -12.4,
+      "p_elo": 0.4821,
+      "p_logistic": 0.7319,
+      "p_best": 0.5738
+    },
+    {
+      "date": "2014-12-13",
+      "a": "Leonard Bundu",
+      "b": "Keith Thurman",
+      "label": 0,
+      "elo_diff": 56.0,
+      "p_elo": 0.58,
+      "p_logistic": 0.6017,
+      "p_best": 0.6627
+    },
+    {
+      "date": "2014-12-13",
+      "a": "Matt Korobov",
+      "b": "Andy Lee",
+      "label": 0,
+      "elo_diff": -40.4,
+      "p_elo": 0.4421,
+      "p_logistic": 0.4883,
+      "p_best": 0.3991
+    },
+    {
+      "date": "2014-12-19",
+      "a": "Juan Carlos Reveco",
+      "b": "Yodmongkol Vor Saengthep",
+      "label": 1,
+      "elo_diff": 16.8,
+      "p_elo": 0.5242,
+      "p_logistic": 0.5666,
+      "p_best": 0.6137
+    },
+    {
+      "date": "2014-12-20",
+      "a": "Sergio Thompson",
+      "b": "Bryan Vasquez",
+      "label": 0,
+      "elo_diff": -37.3,
+      "p_elo": 0.4465,
+      "p_logistic": 0.4508,
+      "p_best": 0.3754
+    },
+    {
+      "date": "2014-12-20",
+      "a": "Dariusz Sek",
+      "b": "Robin Krasniqi",
+      "label": 0,
+      "elo_diff": -102.3,
+      "p_elo": 0.3569,
+      "p_logistic": 0.4508,
+      "p_best": 0.4141
+    },
+    {
+      "date": "2015-01-17",
+      "a": "Bermane Stiverne",
+      "b": "Deontay Wilder",
+      "label": 0,
+      "elo_diff": -64.4,
+      "p_elo": 0.4084,
+      "p_logistic": 0.3688,
+      "p_best": 0.2729
+    },
+    {
+      "date": "2015-01-24",
+      "a": "Maxim Vlasov",
+      "b": "Gilberto Ramirez Sanchez",
+      "label": 0,
+      "elo_diff": -17.7,
+      "p_elo": 0.4746,
+      "p_logistic": 0.3916,
+      "p_best": 0.4036
+    },
+    {
+      "date": "2015-01-24",
+      "a": "Brandon Rios",
+      "b": "Mike Alvarado",
+      "label": 1,
+      "elo_diff": 4.8,
+      "p_elo": 0.5069,
+      "p_logistic": 0.6428,
+      "p_best": 0.6137
+    },
+    {
+      "date": "2015-01-31",
+      "a": "Kevin Mitchell",
+      "b": "Daniel Estrada",
+      "label": 1,
+      "elo_diff": 35.4,
+      "p_elo": 0.5507,
+      "p_logistic": 0.607,
+      "p_best": 0.6961
+    },
+    {
+      "date": "2015-02-18",
+      "a": "Hector David Saldivia",
+      "b": "Sebastian Andres Lujan",
+      "label": 1,
+      "elo_diff": 50.6,
+      "p_elo": 0.5724,
+      "p_logistic": 0.6984,
+      "p_best": 0.6739
+    },
+    {
+      "date": "2015-02-21",
+      "a": "Arthur Abraham",
+      "b": "Paul Smith",
+      "label": 1,
+      "elo_diff": 96.0,
+      "p_elo": 0.6348,
+      "p_logistic": 0.7502,
+      "p_best": 0.7965
+    },
+    {
+      "date": "2015-02-21",
+      "a": "Gennady Golovkin",
+      "b": "Martin Murray",
+      "label": 1,
+      "elo_diff": 42.5,
+      "p_elo": 0.5609,
+      "p_logistic": 0.6739,
+      "p_best": 0.7267
+    },
+    {
+      "date": "2015-03-07",
+      "a": "Keith Thurman",
+      "b": "Robert Guerrero",
+      "label": 1,
+      "elo_diff": -37.2,
+      "p_elo": 0.4467,
+      "p_logistic": 0.6406,
+      "p_best": 0.5707
+    },
+    {
+      "date": "2015-03-14",
+      "a": "Rogelio Jun Doliguez",
+      "b": "Fernando Montiel",
+      "label": 0,
+      "elo_diff": -184.8,
+      "p_elo": 0.2565,
+      "p_logistic": 0.1761,
+      "p_best": 0.0972
+    },
+    {
+      "date": "2015-03-14",
+      "a": "Jean Pascal",
+      "b": "Sergey Kovalev",
+      "label": 0,
+      "elo_diff": -17.9,
+      "p_elo": 0.4743,
+      "p_logistic": 0.2686,
+      "p_best": 0.2705
+    },
+    {
+      "date": "2015-03-21",
+      "a": "Robin Krasniqi",
+      "b": "Juergen Braehmer",
+      "label": 0,
+      "elo_diff": -22.7,
+      "p_elo": 0.4673,
+      "p_logistic": 0.3665,
+      "p_best": 0.3274
+    },
+    {
+      "date": "2015-03-27",
+      "a": "Shannon Briggs",
+      "b": "Zoltan Petranyi",
+      "label": 1,
+      "elo_diff": 80.7,
+      "p_elo": 0.6141,
+      "p_logistic": 0.7813,
+      "p_best": 0.7851
+    },
+    {
+      "date": "2015-03-28",
+      "a": "Ionut Dan Ion",
+      "b": "Kell Brook",
+      "label": 0,
+      "elo_diff": -36.8,
+      "p_elo": 0.4472,
+      "p_logistic": 0.4366,
+      "p_best": 0.3865
+    },
+    {
+      "date": "2015-03-28",
+      "a": "Jermell Charlo",
+      "b": "Vanes Martirosyan",
+      "label": 1,
+      "elo_diff": -25.2,
+      "p_elo": 0.4638,
+      "p_logistic": 0.6394,
+      "p_best": 0.5717
+    },
+    {
+      "date": "2015-03-28",
+      "a": "Gary Russell Jr",
+      "b": "Jhonny Gonzalez",
+      "label": 1,
+      "elo_diff": -102.9,
+      "p_elo": 0.3561,
+      "p_logistic": 0.4779,
+      "p_best": 0.4215
+    },
+    {
+      "date": "2015-04-04",
+      "a": "Luis Concepcion",
+      "b": "Carlos Cuadras",
+      "label": 0,
+      "elo_diff": -4.0,
+      "p_elo": 0.4942,
+      "p_logistic": 0.4305,
+      "p_best": 0.4554
+    },
+    {
+      "date": "2015-04-10",
+      "a": "Hector David Saldivia",
+      "b": "Sebastian Andres Lujan",
+      "label": 1,
+      "elo_diff": 71.2,
+      "p_elo": 0.601,
+      "p_logistic": 0.7713,
+      "p_best": 0.7801
+    },
+    {
+      "date": "2015-04-11",
+      "a": "Orlando Salido",
+      "b": "Roman Martinez",
+      "label": 0,
+      "elo_diff": 0.5,
+      "p_elo": 0.5007,
+      "p_logistic": 0.2981,
+      "p_best": 0.3363
+    },
+    {
+      "date": "2015-04-11",
+      "a": "Danny Garcia",
+      "b": "Lamont Peterson",
+      "label": 1,
+      "elo_diff": -22.5,
+      "p_elo": 0.4677,
+      "p_logistic": 0.4434,
+      "p_best": 0.3931
+    },
+    {
+      "date": "2015-04-11",
+      "a": "Jan Zaveck",
+      "b": "Sasha Yengoyan",
+      "label": 1,
+      "elo_diff": -10.5,
+      "p_elo": 0.4848,
+      "p_logistic": 0.2603,
+      "p_best": 0.318
+    },
+    {
+      "date": "2015-04-18",
+      "a": "Lucas Martin Matthysse",
+      "b": "Ruslan Provodnikov",
+      "label": 1,
+      "elo_diff": 92.2,
+      "p_elo": 0.6296,
+      "p_logistic": 0.6849,
+      "p_best": 0.7155
+    },
+    {
+      "date": "2015-04-18",
+      "a": "Andrzej Fonfara",
+      "b": "Julio Cesar Chavez Jr",
+      "label": 1,
+      "elo_diff": -125.1,
+      "p_elo": 0.3273,
+      "p_logistic": 0.4021,
+      "p_best": 0.3121
+    },
+    {
+      "date": "2015-04-22",
+      "a": "Juan Carlos Reveco",
+      "b": "Kazuto Ioka",
+      "label": 0,
+      "elo_diff": 96.8,
+      "p_elo": 0.6358,
+      "p_logistic": 0.6686,
+      "p_best": 0.7407
+    },
+    {
+      "date": "2015-04-25",
+      "a": "Wladimir Klitschko",
+      "b": "Bryant Jennings",
+      "label": 1,
+      "elo_diff": 194.2,
+      "p_elo": 0.7536,
+      "p_logistic": 0.6398,
+      "p_best": 0.6648
+    },
+    {
+      "date": "2015-05-01",
+      "a": "Billy Dib",
+      "b": "Takashi Miura",
+      "label": 0,
+      "elo_diff": 37.2,
+      "p_elo": 0.5533,
+      "p_logistic": 0.4078,
+      "p_best": 0.5273
+    },
+    {
+      "date": "2015-05-01",
+      "a": "Konstantin Ponomarev",
+      "b": "Mikael Zewski",
+      "label": 1,
+      "elo_diff": 14.7,
+      "p_elo": 0.5212,
+      "p_logistic": 0.5453,
+      "p_best": 0.5976
+    },
+    {
+      "date": "2015-05-02",
+      "a": "Manny Pacquiao",
+      "b": "Floyd Mayweather Jr",
+      "label": 0,
+      "elo_diff": -40.5,
+      "p_elo": 0.442,
+      "p_logistic": 0.1808,
+      "p_best": 0.2017
+    }
+  ],
+  "yearly": [
+    {
+      "year": 2005,
+      "n": 5509,
+      "accuracy_elo": 0.7838,
+      "accuracy_best": 0.7934,
+      "logloss_elo": 0.5866,
+      "logloss_best": 0.4468
+    },
+    {
+      "year": 2006,
+      "n": 6789,
+      "accuracy_elo": 0.7814,
+      "accuracy_best": 0.7929,
+      "logloss_elo": 0.5827,
+      "logloss_best": 0.436
+    },
+    {
+      "year": 2007,
+      "n": 7910,
+      "accuracy_elo": 0.7743,
+      "accuracy_best": 0.7923,
+      "logloss_elo": 0.5823,
+      "logloss_best": 0.4478
+    },
+    {
+      "year": 2008,
+      "n": 9171,
+      "accuracy_elo": 0.7889,
+      "accuracy_best": 0.7973,
+      "logloss_elo": 0.5763,
+      "logloss_best": 0.4407
+    },
+    {
+      "year": 2009,
+      "n": 10654,
+      "accuracy_elo": 0.7789,
+      "accuracy_best": 0.7922,
+      "logloss_elo": 0.5763,
+      "logloss_best": 0.4448
+    },
+    {
+      "year": 2010,
+      "n": 12108,
+      "accuracy_elo": 0.7727,
+      "accuracy_best": 0.785,
+      "logloss_elo": 0.5768,
+      "logloss_best": 0.446
+    },
+    {
+      "year": 2011,
+      "n": 14440,
+      "accuracy_elo": 0.7824,
+      "accuracy_best": 0.7996,
+      "logloss_elo": 0.5686,
+      "logloss_best": 0.4368
+    },
+    {
+      "year": 2012,
+      "n": 15866,
+      "accuracy_elo": 0.7845,
+      "accuracy_best": 0.7938,
+      "logloss_elo": 0.5674,
+      "logloss_best": 0.4398
+    },
+    {
+      "year": 2013,
+      "n": 18239,
+      "accuracy_elo": 0.7822,
+      "accuracy_best": 0.7944,
+      "logloss_elo": 0.5673,
+      "logloss_best": 0.4373
+    },
+    {
+      "year": 2014,
+      "n": 19482,
+      "accuracy_elo": 0.7728,
+      "accuracy_best": 0.7837,
+      "logloss_elo": 0.5728,
+      "logloss_best": 0.4492
+    },
+    {
+      "year": 2015,
+      "n": 6285,
+      "accuracy_elo": 0.7858,
+      "accuracy_best": 0.7989,
+      "logloss_elo": 0.5654,
+      "logloss_best": 0.4402
+    }
+  ]
+}

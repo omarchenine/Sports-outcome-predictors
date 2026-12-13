@@ -1,0 +1,176 @@
+{
+  "sports": {
+    "boxing": {
+      "label": "Boxing",
+      "cutoff": "2005-01-01",
+      "best_model": "hist_gbm",
+      "counts": {
+        "modelling_rows": 144846,
+        "train_rows": 18393,
+        "test_rows": 126453,
+        "test_events": 17,
+        "unique_entities": 51410
+      },
+      "models": {
+        "elo": {
+          "accuracy": 0.7801,
+          "log_loss": 0.5731,
+          "brier": 0.1928,
+          "ece": 0.183,
+          "accuracy_ci": {
+            "point": 0.780068,
+            "low": 0.770456,
+            "high": 0.788659,
+            "iterations": 1000
+          }
+        },
+        "logistic": {
+          "accuracy": 0.79,
+          "log_loss": 0.4489,
+          "brier": 0.1448,
+          "ece": 0.0102,
+          "accuracy_ci": {
+            "point": 0.790033,
+            "low": 0.780089,
+            "high": 0.798521,
+            "iterations": 1000
+          }
+        },
+        "hist_gbm": {
+          "accuracy": 0.7924,
+          "log_loss": 0.4422,
+          "brier": 0.1425,
+          "ece": 0.0153,
+          "accuracy_ci": {
+            "point": 0.792366,
+            "low": 0.782524,
+            "high": 0.800896,
+            "iterations": 1000
+          }
+        }
+      },
+      "tags": [
+        "Boxing",
+        "Elo",
+        "Logistic regression",
+        "Gradient boosting"
+      ],
+      "blurb": "Professional bouts across 17 weight divisions. Each bout is oriented at random so the model cannot learn a positional bias."
+    },
+    "f1": {
+      "label": "Formula 1",
+      "cutoff": "2018-01-01",
+      "best_model": "hist_gbm",
+      "counts": {
+        "modelling_rows": 270400,
+        "train_rows": 232255,
+        "test_rows": 38145,
+        "test_events": 196,
+        "unique_entities": 620
+      },
+      "models": {
+        "elo": {
+          "accuracy": 0.7125,
+          "log_loss": 0.5957,
+          "brier": 0.1965,
+          "ece": 0.0688,
+          "accuracy_ci": {
+            "point": 0.712492,
+            "low": 0.701381,
+            "high": 0.723356,
+            "iterations": 1000
+          }
+        },
+        "logistic": {
+          "accuracy": 0.7552,
+          "log_loss": 0.5355,
+          "brier": 0.1772,
+          "ece": 0.0791,
+          "accuracy_ci": {
+            "point": 0.75525,
+            "low": 0.743758,
+            "high": 0.767081,
+            "iterations": 1000
+          }
+        },
+        "hist_gbm": {
+          "accuracy": 0.7627,
+          "log_loss": 0.5232,
+          "brier": 0.172,
+          "ece": 0.0601,
+          "accuracy_ci": {
+            "point": 0.762721,
+            "low": 0.751066,
+            "high": 0.774383,
+            "iterations": 1000
+          }
+        }
+      },
+      "tags": [
+        "Formula 1",
+        "Elo",
+        "Pairwise ranking",
+        "Gradient boosting"
+      ],
+      "blurb": "Races are reduced to head-to-head pairs among classified finishers, with separate Elo books for drivers and constructors."
+    },
+    "worldcup": {
+      "label": "FIFA World Cup",
+      "cutoff": "2014-01-01",
+      "best_model": "logistic",
+      "counts": {
+        "modelling_rows": 38733,
+        "train_rows": 29059,
+        "test_rows": 231,
+        "test_events": 4,
+        "unique_entities": 337
+      },
+      "models": {
+        "elo": {
+          "accuracy": 0.7446,
+          "log_loss": 0.5428,
+          "brier": 0.1796,
+          "ece": 0.1066,
+          "accuracy_ci": {
+            "point": 0.744589,
+            "low": 0.693069,
+            "high": 0.804124,
+            "iterations": 1000
+          }
+        },
+        "logistic": {
+          "accuracy": 0.7619,
+          "log_loss": 0.5234,
+          "brier": 0.1725,
+          "ece": 0.0637,
+          "accuracy_ci": {
+            "point": 0.761905,
+            "low": 0.686869,
+            "high": 0.828179,
+            "iterations": 1000
+          }
+        },
+        "hist_gbm": {
+          "accuracy": 0.7532,
+          "log_loss": 0.5322,
+          "brier": 0.1739,
+          "ece": 0.0461,
+          "accuracy_ci": {
+            "point": 0.753247,
+            "low": 0.68,
+            "high": 0.824742,
+            "iterations": 1000
+          }
+        }
+      },
+      "tags": [
+        "Football",
+        "Elo",
+        "Calibration",
+        "Small sample"
+      ],
+      "blurb": "Ratings are built over the full international history; the model is evaluated only on FIFA World Cup finals matches."
+    }
+  },
+  "snapshot": "2026-12-13"
+}

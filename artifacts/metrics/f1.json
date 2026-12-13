@@ -1,0 +1,4723 @@
+{
+  "sport": "f1",
+  "label": "Formula 1",
+  "blurb": "Races are reduced to head-to-head pairs among classified finishers, with separate Elo books for drivers and constructors.",
+  "tags": [
+    "Formula 1",
+    "Elo",
+    "Pairwise ranking",
+    "Gradient boosting"
+  ],
+  "cutoff": "2018-01-01",
+  "snapshot": "2026-12-13",
+  "elo": {
+    "k": 24.0,
+    "home_advantage": 60.0,
+    "start_rating": 1500.0
+  },
+  "features": [
+    "constructor_matches_diff",
+    "elo_constructor_diff",
+    "elo_primary_diff",
+    "form_diff",
+    "home_advantage",
+    "primary_matches_diff",
+    "rest_diff",
+    "x_grid_diff"
+  ],
+  "counts": {
+    "modelling_rows": 270400,
+    "train_rows": 232255,
+    "test_rows": 38145,
+    "test_events": 196,
+    "unique_entities": 620
+  },
+  "date_range": {
+    "all_min": "1958-01-19",
+    "all_max": "2026-12-06",
+    "test_min": "2018-03-25",
+    "test_max": "2026-12-06"
+  },
+  "models": {
+    "elo": {
+      "n": 38145,
+      "base_rate": 0.4976,
+      "accuracy": 0.7125,
+      "log_loss": 0.5957,
+      "brier": 0.1965,
+      "ece": 0.0688,
+      "confusion": {
+        "true_positive": 13573,
+        "false_positive": 5560,
+        "false_negative": 5407,
+        "true_negative": 13605
+      },
+      "calibration": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 5516,
+          "mean_predicted": 0.0478,
+          "fraction_positive": 0.1443
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 3843,
+          "mean_predicted": 0.1483,
+          "fraction_positive": 0.2404
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 3486,
+          "mean_predicted": 0.2498,
+          "fraction_positive": 0.3239
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 3124,
+          "mean_predicted": 0.3492,
+          "fraction_positive": 0.3889
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 3043,
+          "mean_predicted": 0.4494,
+          "fraction_positive": 0.4413
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 3154,
+          "mean_predicted": 0.5506,
+          "fraction_positive": 0.5304
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 3190,
+          "mean_predicted": 0.6499,
+          "fraction_positive": 0.6028
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 3445,
+          "mean_predicted": 0.7501,
+          "fraction_positive": 0.6708
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 3875,
+          "mean_predicted": 0.8524,
+          "fraction_positive": 0.7528
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 5469,
+          "mean_predicted": 0.9523,
+          "fraction_positive": 0.8683
+        }
+      ],
+      "ci": {
+        "accuracy": {
+          "point": 0.712492,
+          "low": 0.701381,
+          "high": 0.723356,
+          "iterations": 1000
+        },
+        "log_loss": {
+          "point": 0.595746,
+          "low": 0.572645,
+          "high": 0.620167,
+          "iterations": 1000
+        },
+        "brier": {
+          "point": 0.196477,
+          "low": 0.188996,
+          "high": 0.204084,
+          "iterations": 1000
+        }
+      }
+    },
+    "logistic": {
+      "n": 38145,
+      "base_rate": 0.4976,
+      "accuracy": 0.7552,
+      "log_loss": 0.5355,
+      "brier": 0.1772,
+      "ece": 0.0791,
+      "confusion": {
+        "true_positive": 14408,
+        "false_positive": 4764,
+        "false_negative": 4572,
+        "true_negative": 14401
+      },
+      "calibration": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 242,
+          "mean_predicted": 0.0889,
+          "fraction_positive": 0.0868
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 3230,
+          "mean_predicted": 0.1575,
+          "fraction_positive": 0.1105
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 4416,
+          "mean_predicted": 0.25,
+          "fraction_positive": 0.1429
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 4991,
+          "mean_predicted": 0.3515,
+          "fraction_positive": 0.233
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 6094,
+          "mean_predicted": 0.4516,
+          "fraction_positive": 0.3938
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 6088,
+          "mean_predicted": 0.5491,
+          "fraction_positive": 0.5903
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 5152,
+          "mean_predicted": 0.6479,
+          "fraction_positive": 0.7545
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 4430,
+          "mean_predicted": 0.7492,
+          "fraction_positive": 0.8492
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 3277,
+          "mean_predicted": 0.8425,
+          "fraction_positive": 0.9042
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 225,
+          "mean_predicted": 0.9121,
+          "fraction_positive": 0.8978
+        }
+      ],
+      "ci": {
+        "accuracy": {
+          "point": 0.75525,
+          "low": 0.743758,
+          "high": 0.767081,
+          "iterations": 1000
+        },
+        "log_loss": {
+          "point": 0.535461,
+          "low": 0.524025,
+          "high": 0.547216,
+          "iterations": 1000
+        },
+        "brier": {
+          "point": 0.17723,
+          "low": 0.172204,
+          "high": 0.182373,
+          "iterations": 1000
+        }
+      }
+    },
+    "hist_gbm": {
+      "n": 38145,
+      "base_rate": 0.4976,
+      "accuracy": 0.7627,
+      "log_loss": 0.5232,
+      "brier": 0.172,
+      "ece": 0.0601,
+      "confusion": {
+        "true_positive": 14543,
+        "false_positive": 4614,
+        "false_negative": 4437,
+        "true_negative": 14551
+      },
+      "calibration": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 377,
+          "mean_predicted": 0.08,
+          "fraction_positive": 0.0955
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 4594,
+          "mean_predicted": 0.1555,
+          "fraction_positive": 0.1217
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 4613,
+          "mean_predicted": 0.2487,
+          "fraction_positive": 0.1626
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 4680,
+          "mean_predicted": 0.3501,
+          "fraction_positive": 0.256
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 4724,
+          "mean_predicted": 0.449,
+          "fraction_positive": 0.4009
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 4509,
+          "mean_predicted": 0.5499,
+          "fraction_positive": 0.5826
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 4865,
+          "mean_predicted": 0.6507,
+          "fraction_positive": 0.7305
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 4907,
+          "mean_predicted": 0.7505,
+          "fraction_positive": 0.8229
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 4497,
+          "mean_predicted": 0.8455,
+          "fraction_positive": 0.8846
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 379,
+          "mean_predicted": 0.9116,
+          "fraction_positive": 0.9129
+        }
+      ],
+      "ci": {
+        "accuracy": {
+          "point": 0.762721,
+          "low": 0.751066,
+          "high": 0.774383,
+          "iterations": 1000
+        },
+        "log_loss": {
+          "point": 0.523222,
+          "low": 0.509886,
+          "high": 0.537328,
+          "iterations": 1000
+        },
+        "brier": {
+          "point": 0.171999,
+          "low": 0.166343,
+          "high": 0.177917,
+          "iterations": 1000
+        }
+      }
+    }
+  },
+  "best_model": "hist_gbm",
+  "interactive": {
+    "model": "logistic",
+    "features": [
+      "constructor_matches_diff",
+      "elo_constructor_diff",
+      "elo_primary_diff",
+      "form_diff",
+      "home_advantage",
+      "primary_matches_diff",
+      "rest_diff",
+      "x_grid_diff"
+    ],
+    "coefficients": [
+      7.55e-06,
+      0.00069662,
+      0.00107363,
+      -0.32290235,
+      0.0,
+      3.674e-05,
+      -0.03577835,
+      0.05274331
+    ],
+    "intercept": 0.00338041,
+    "rest_default": 2.7081,
+    "entities": [
+      {
+        "id": "rosberg",
+        "elo": 2341.2,
+        "matches": 4325,
+        "form": 1.0,
+        "last_date": "2016-11-27",
+        "constructor_id": "mercedes",
+        "avg_grid": 1.6
+      },
+      {
+        "id": "max_verstappen",
+        "elo": 2309.3,
+        "matches": 4948,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "red_bull",
+        "avg_grid": 5.2
+      },
+      {
+        "id": "antonelli",
+        "elo": 2243.8,
+        "matches": 938,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "mercedes",
+        "avg_grid": 4.2
+      },
+      {
+        "id": "norris",
+        "elo": 2123.6,
+        "matches": 3369,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "mclaren",
+        "avg_grid": 4.4
+      },
+      {
+        "id": "piastri",
+        "elo": 2118.7,
+        "matches": 1811,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "mclaren",
+        "avg_grid": 7.7
+      },
+      {
+        "id": "russell",
+        "elo": 2062.5,
+        "matches": 3369,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "mercedes",
+        "avg_grid": 5.4
+      },
+      {
+        "id": "prost",
+        "elo": 2035.1,
+        "matches": 4945,
+        "form": 1.0,
+        "last_date": "1993-11-07",
+        "constructor_id": "williams",
+        "avg_grid": 1.3
+      },
+      {
+        "id": "clark",
+        "elo": 2012.1,
+        "matches": 1457,
+        "form": 1.0,
+        "last_date": "1968-01-01",
+        "constructor_id": "lotus-ford",
+        "avg_grid": 2.1
+      },
+      {
+        "id": "webber",
+        "elo": 2006.6,
+        "matches": 4482,
+        "form": 1.0,
+        "last_date": "2013-11-24",
+        "constructor_id": "red_bull",
+        "avg_grid": 4.4
+      },
+      {
+        "id": "hamilton",
+        "elo": 2001.2,
+        "matches": 8076,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "ferrari",
+        "avg_grid": 6.7
+      },
+      {
+        "id": "leclerc",
+        "elo": 1954.8,
+        "matches": 3768,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "ferrari",
+        "avg_grid": 5.9
+      },
+      {
+        "id": "rathmann",
+        "elo": 1927.5,
+        "matches": 96,
+        "form": 1.0,
+        "last_date": "1960-05-30",
+        "constructor_id": "watson",
+        "avg_grid": 8.3
+      },
+      {
+        "id": "nannini",
+        "elo": 1914.5,
+        "matches": 1931,
+        "form": 1.0,
+        "last_date": "1990-09-30",
+        "constructor_id": "benetton",
+        "avg_grid": 8.4
+      },
+      {
+        "id": "hawthorn",
+        "elo": 1893.5,
+        "matches": 181,
+        "form": 1.0,
+        "last_date": "1958-10-19",
+        "constructor_id": "ferrari",
+        "avg_grid": 2.7
+      },
+      {
+        "id": "siffert",
+        "elo": 1888.9,
+        "matches": 1853,
+        "form": 1.0,
+        "last_date": "1971-10-03",
+        "constructor_id": "brm",
+        "avg_grid": 5.0
+      },
+      {
+        "id": "hadjar",
+        "elo": 1862.3,
+        "matches": 875,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "red_bull",
+        "avg_grid": 6.7
+      },
+      {
+        "id": "hakkinen",
+        "elo": 1862.2,
+        "matches": 3626,
+        "form": 1.0,
+        "last_date": "2001-10-14",
+        "constructor_id": "mclaren",
+        "avg_grid": 5.2
+      },
+      {
+        "id": "piquet",
+        "elo": 1854.1,
+        "matches": 5007,
+        "form": 1.0,
+        "last_date": "1991-11-03",
+        "constructor_id": "benetton",
+        "avg_grid": 8.4
+      },
+      {
+        "id": "berger",
+        "elo": 1852.3,
+        "matches": 5060,
+        "form": 1.0,
+        "last_date": "1997-10-26",
+        "constructor_id": "benetton",
+        "avg_grid": 9.1
+      },
+      {
+        "id": "brooks",
+        "elo": 1850.8,
+        "matches": 652,
+        "form": 1.0,
+        "last_date": "1961-10-08",
+        "constructor_id": "brm",
+        "avg_grid": 8.8
+      },
+      {
+        "id": "hall",
+        "elo": 1844.8,
+        "matches": 270,
+        "form": 1.0,
+        "last_date": "1963-10-27",
+        "constructor_id": "lotus-brm",
+        "avg_grid": 15.9
+      },
+      {
+        "id": "blundell",
+        "elo": 1826.1,
+        "matches": 1491,
+        "form": 1.0,
+        "last_date": "1995-11-12",
+        "constructor_id": "mclaren",
+        "avg_grid": 11.1
+      },
+      {
+        "id": "ginther",
+        "elo": 1802.8,
+        "matches": 1101,
+        "form": 1.0,
+        "last_date": "1966-10-23",
+        "constructor_id": "honda",
+        "avg_grid": 6.4
+      },
+      {
+        "id": "danner",
+        "elo": 1795.9,
+        "matches": 919,
+        "form": 1.0,
+        "last_date": "1989-06-18",
+        "constructor_id": "rial",
+        "avg_grid": 20.0
+      },
+      {
+        "id": "thomson",
+        "elo": 1791.5,
+        "matches": 96,
+        "form": 1.0,
+        "last_date": "1960-05-30",
+        "constructor_id": "lesovsky",
+        "avg_grid": 13.3
+      },
+      {
+        "id": "goldsmith",
+        "elo": 1791.2,
+        "matches": 96,
+        "form": 1.0,
+        "last_date": "1960-05-30",
+        "constructor_id": "epperly",
+        "avg_grid": 19.3
+      },
+      {
+        "id": "johnson",
+        "elo": 1780.6,
+        "matches": 96,
+        "form": 1.0,
+        "last_date": "1960-05-30",
+        "constructor_id": "trevis",
+        "avg_grid": 13.7
+      },
+      {
+        "id": "modena",
+        "elo": 1780.4,
+        "matches": 1837,
+        "form": 1.0,
+        "last_date": "1992-11-08",
+        "constructor_id": "jordan",
+        "avg_grid": 20.1
+      },
+      {
+        "id": "brundle",
+        "elo": 1777.3,
+        "matches": 3815,
+        "form": 1.0,
+        "last_date": "1996-10-13",
+        "constructor_id": "jordan",
+        "avg_grid": 9.9
+      },
+      {
+        "id": "massa",
+        "elo": 1766.3,
+        "matches": 5575,
+        "form": 1.0,
+        "last_date": "2017-11-26",
+        "constructor_id": "williams",
+        "avg_grid": 11.2
+      },
+      {
+        "id": "hobbs",
+        "elo": 1766.1,
+        "matches": 154,
+        "form": 1.0,
+        "last_date": "1974-09-08",
+        "constructor_id": "mclaren",
+        "avg_grid": 17.7
+      },
+      {
+        "id": "andretti",
+        "elo": 1765.8,
+        "matches": 317,
+        "form": 1.0,
+        "last_date": "1993-09-12",
+        "constructor_id": "mclaren",
+        "avg_grid": 10.7
+      },
+      {
+        "id": "lennep",
+        "elo": 1758.5,
+        "matches": 194,
+        "form": 1.0,
+        "last_date": "1975-08-03",
+        "constructor_id": "ensign",
+        "avg_grid": 23.1
+      },
+      {
+        "id": "serra",
+        "elo": 1756.9,
+        "matches": 460,
+        "form": 1.0,
+        "last_date": "1983-05-15",
+        "constructor_id": "arrows",
+        "avg_grid": 22.1
+      },
+      {
+        "id": "arundell",
+        "elo": 1755.5,
+        "matches": 276,
+        "form": 1.0,
+        "last_date": "1966-10-23",
+        "constructor_id": "lotus-brm",
+        "avg_grid": 14.6
+      },
+      {
+        "id": "scheckter",
+        "elo": 1746.6,
+        "matches": 2654,
+        "form": 1.0,
+        "last_date": "1980-10-05",
+        "constructor_id": "ferrari",
+        "avg_grid": 18.3
+      },
+      {
+        "id": "ricardo_rodriguez",
+        "elo": 1740.7,
+        "matches": 148,
+        "form": 1.0,
+        "last_date": "1962-09-16",
+        "constructor_id": "ferrari",
+        "avg_grid": 10.3
+      },
+      {
+        "id": "kvyat",
+        "elo": 1739.3,
+        "matches": 2195,
+        "form": 1.0,
+        "last_date": "2020-12-13",
+        "constructor_id": "alphatauri",
+        "avg_grid": 10.7
+      },
+      {
+        "id": "fittipaldi",
+        "elo": 1737.7,
+        "matches": 994,
+        "form": 1.0,
+        "last_date": "1994-11-13",
+        "constructor_id": "footwork",
+        "avg_grid": 18.1
+      },
+      {
+        "id": "cheever",
+        "elo": 1736.6,
+        "matches": 3242,
+        "form": 1.0,
+        "last_date": "1989-11-05",
+        "constructor_id": "arrows",
+        "avg_grid": 21.7
+      },
+      {
+        "id": "maggs",
+        "elo": 1735.6,
+        "matches": 610,
+        "form": 1.0,
+        "last_date": "1965-01-01",
+        "constructor_id": "lotus-brm",
+        "avg_grid": 15.3
+      },
+      {
+        "id": "gasly",
+        "elo": 1733.7,
+        "matches": 3863,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "alpine",
+        "avg_grid": 10.2
+      },
+      {
+        "id": "ward",
+        "elo": 1730.9,
+        "matches": 137,
+        "form": 1.0,
+        "last_date": "1963-10-06",
+        "constructor_id": "lotus-brm",
+        "avg_grid": 11.2
+      },
+      {
+        "id": "george_amick",
+        "elo": 1730.3,
+        "matches": 32,
+        "form": 1.0,
+        "last_date": "1958-05-30",
+        "constructor_id": "epperly",
+        "avg_grid": 25.0
+      },
+      {
+        "id": "lawson",
+        "elo": 1730.1,
+        "matches": 1147,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "rb",
+        "avg_grid": 9.9
+      },
+      {
+        "id": "surer",
+        "elo": 1728.9,
+        "matches": 2010,
+        "form": 1.0,
+        "last_date": "1986-05-25",
+        "constructor_id": "arrows",
+        "avg_grid": 13.4
+      },
+      {
+        "id": "oliver",
+        "elo": 1726.2,
+        "matches": 1017,
+        "form": 1.0,
+        "last_date": "1977-06-19",
+        "constructor_id": "shadow",
+        "avg_grid": 18.0
+      },
+      {
+        "id": "michael_schumacher",
+        "elo": 1721.9,
+        "matches": 6668,
+        "form": 1.0,
+        "last_date": "2012-11-25",
+        "constructor_id": "mercedes",
+        "avg_grid": 12.1
+      },
+      {
+        "id": "borgudd",
+        "elo": 1719.6,
+        "matches": 240,
+        "form": 1.0,
+        "last_date": "1982-04-04",
+        "constructor_id": "tyrrell",
+        "avg_grid": 22.7
+      },
+      {
+        "id": "bailey",
+        "elo": 1717.5,
+        "matches": 177,
+        "form": 1.0,
+        "last_date": "1991-04-28",
+        "constructor_id": "team_lotus",
+        "avg_grid": 24.0
+      },
+      {
+        "id": "hill",
+        "elo": 1711.9,
+        "matches": 3630,
+        "form": 1.0,
+        "last_date": "1975-01-26",
+        "constructor_id": "lola",
+        "avg_grid": 20.8
+      },
+      {
+        "id": "irvine",
+        "elo": 1711.5,
+        "matches": 3141,
+        "form": 1.0,
+        "last_date": "2002-10-13",
+        "constructor_id": "jaguar",
+        "avg_grid": 13.1
+      },
+      {
+        "id": "vettel",
+        "elo": 1710.1,
+        "matches": 6057,
+        "form": 1.0,
+        "last_date": "2022-11-20",
+        "constructor_id": "aston_martin",
+        "avg_grid": 12.4
+      },
+      {
+        "id": "patrese",
+        "elo": 1705.7,
+        "matches": 6264,
+        "form": 1.0,
+        "last_date": "1993-11-07",
+        "constructor_id": "benetton",
+        "avg_grid": 7.7
+      },
+      {
+        "id": "johansson",
+        "elo": 1702.0,
+        "matches": 1956,
+        "form": 1.0,
+        "last_date": "1991-06-02",
+        "constructor_id": "footwork",
+        "avg_grid": 19.3
+      },
+      {
+        "id": "beretta",
+        "elo": 1700.2,
+        "matches": 252,
+        "form": 1.0,
+        "last_date": "1994-08-14",
+        "constructor_id": "larrousse",
+        "avg_grid": 22.2
+      },
+      {
+        "id": "rees",
+        "elo": 1699.3,
+        "matches": 43,
+        "form": 1.0,
+        "last_date": "1967-08-06",
+        "constructor_id": "brabham-ford",
+        "avg_grid": 17.5
+      },
+      {
+        "id": "dumfries",
+        "elo": 1696.3,
+        "matches": 372,
+        "form": 1.0,
+        "last_date": "1986-10-26",
+        "constructor_id": "team_lotus",
+        "avg_grid": 13.4
+      },
+      {
+        "id": "alguersuari",
+        "elo": 1695.6,
+        "matches": 1024,
+        "form": 1.0,
+        "last_date": "2011-11-27",
+        "constructor_id": "toro_rosso",
+        "avg_grid": 13.7
+      },
+      {
+        "id": "lauda",
+        "elo": 1693.0,
+        "matches": 4144,
+        "form": 1.0,
+        "last_date": "1985-11-03",
+        "constructor_id": "mclaren",
+        "avg_grid": 11.0
+      },
+      {
+        "id": "hulkenberg",
+        "elo": 1691.1,
+        "matches": 5566,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "audi",
+        "avg_grid": 11.8
+      },
+      {
+        "id": "bellof",
+        "elo": 1686.5,
+        "matches": 521,
+        "form": 1.0,
+        "last_date": "1985-08-25",
+        "constructor_id": "tyrrell",
+        "avg_grid": 22.8
+      },
+      {
+        "id": "broeker",
+        "elo": 1685.6,
+        "matches": 23,
+        "form": 1.0,
+        "last_date": "1963-10-06",
+        "constructor_id": "stebro",
+        "avg_grid": 21.0
+      },
+      {
+        "id": "branson",
+        "elo": 1683.9,
+        "matches": 64,
+        "form": 1.0,
+        "last_date": "1960-05-30",
+        "constructor_id": "phillips",
+        "avg_grid": 9.0
+      },
+      {
+        "id": "daly",
+        "elo": 1683.0,
+        "matches": 1167,
+        "form": 1.0,
+        "last_date": "1982-09-25",
+        "constructor_id": "williams",
+        "avg_grid": 12.0
+      },
+      {
+        "id": "veith",
+        "elo": 1682.8,
+        "matches": 96,
+        "form": 1.0,
+        "last_date": "1960-05-30",
+        "constructor_id": "meskowski",
+        "avg_grid": 12.0
+      },
+      {
+        "id": "bucknum",
+        "elo": 1680.1,
+        "matches": 199,
+        "form": 1.0,
+        "last_date": "1966-10-23",
+        "constructor_id": "honda",
+        "avg_grid": 12.5
+      },
+      {
+        "id": "vaccarella",
+        "elo": 1679.0,
+        "matches": 106,
+        "form": 1.0,
+        "last_date": "1965-09-12",
+        "constructor_id": "ferrari",
+        "avg_grid": 16.0
+      },
+      {
+        "id": "vergne",
+        "elo": 1678.5,
+        "matches": 1245,
+        "form": 1.0,
+        "last_date": "2014-11-23",
+        "constructor_id": "toro_rosso",
+        "avg_grid": 12.5
+      },
+      {
+        "id": "colapinto",
+        "elo": 1678.3,
+        "matches": 995,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "alpine",
+        "avg_grid": 13.4
+      },
+      {
+        "id": "reece",
+        "elo": 1673.7,
+        "matches": 32,
+        "form": 1.0,
+        "last_date": "1958-05-30",
+        "constructor_id": "watson",
+        "avg_grid": 3.0
+      },
+      {
+        "id": "pace",
+        "elo": 1671.4,
+        "matches": 1719,
+        "form": 1.0,
+        "last_date": "1977-03-05",
+        "constructor_id": "brabham",
+        "avg_grid": 8.3
+      },
+      {
+        "id": "regazzoni",
+        "elo": 1670.3,
+        "matches": 3061,
+        "form": 1.0,
+        "last_date": "1980-03-30",
+        "constructor_id": "ensign",
+        "avg_grid": 9.9
+      },
+      {
+        "id": "gavin",
+        "elo": 1667.9,
+        "matches": 195,
+        "form": 1.0,
+        "last_date": "1970-04-19",
+        "constructor_id": "march",
+        "avg_grid": 13.4
+      },
+      {
+        "id": "tsunoda",
+        "elo": 1665.3,
+        "matches": 2227,
+        "form": 1.0,
+        "last_date": "2026-09-13",
+        "constructor_id": "rb",
+        "avg_grid": 14.0
+      },
+      {
+        "id": "darter",
+        "elo": 1663.9,
+        "matches": 64,
+        "form": 1.0,
+        "last_date": "1960-05-30",
+        "constructor_id": "kuzma",
+        "avg_grid": 19.5
+      },
+      {
+        "id": "scarfiotti",
+        "elo": 1662.0,
+        "matches": 240,
+        "form": 1.0,
+        "last_date": "1968-05-26",
+        "constructor_id": "cooper-brm",
+        "avg_grid": 11.9
+      },
+      {
+        "id": "penske",
+        "elo": 1661.1,
+        "matches": 38,
+        "form": 1.0,
+        "last_date": "1962-10-07",
+        "constructor_id": "lotus-climax",
+        "avg_grid": 14.5
+      },
+      {
+        "id": "fangio",
+        "elo": 1660.0,
+        "matches": 29,
+        "form": 1.0,
+        "last_date": "1958-07-06",
+        "constructor_id": "maserati",
+        "avg_grid": 4.5
+      },
+      {
+        "id": "attwood",
+        "elo": 1658.2,
+        "matches": 302,
+        "form": 1.0,
+        "last_date": "1969-05-18",
+        "constructor_id": "lotus-ford",
+        "avg_grid": 14.2
+      },
+      {
+        "id": "streiff",
+        "elo": 1657.0,
+        "matches": 1338,
+        "form": 1.0,
+        "last_date": "1988-11-13",
+        "constructor_id": "ags",
+        "avg_grid": 18.1
+      },
+      {
+        "id": "larini",
+        "elo": 1656.1,
+        "matches": 1239,
+        "form": 1.0,
+        "last_date": "1997-05-11",
+        "constructor_id": "sauber",
+        "avg_grid": 13.1
+      },
+      {
+        "id": "opel",
+        "elo": 1655.5,
+        "matches": 276,
+        "form": 1.0,
+        "last_date": "1974-06-23",
+        "constructor_id": "brabham",
+        "avg_grid": 21.3
+      },
+      {
+        "id": "ribeiro",
+        "elo": 1654.2,
+        "matches": 228,
+        "form": 1.0,
+        "last_date": "1977-10-23",
+        "constructor_id": "march",
+        "avg_grid": 21.5
+      },
+      {
+        "id": "reutemann",
+        "elo": 1652.3,
+        "matches": 3428,
+        "form": 1.0,
+        "last_date": "1982-03-21",
+        "constructor_id": "williams",
+        "avg_grid": 4.8
+      },
+      {
+        "id": "tingelstad",
+        "elo": 1650.7,
+        "matches": 32,
+        "form": 1.0,
+        "last_date": "1960-05-30",
+        "constructor_id": "trevis",
+        "avg_grid": 28.0
+      },
+      {
+        "id": "henton",
+        "elo": 1649.3,
+        "matches": 479,
+        "form": 1.0,
+        "last_date": "1982-09-25",
+        "constructor_id": "tyrrell",
+        "avg_grid": 19.9
+      },
+      {
+        "id": "hoffmann",
+        "elo": 1646.2,
+        "matches": 62,
+        "form": 1.0,
+        "last_date": "1977-01-23",
+        "constructor_id": "fittipaldi",
+        "avg_grid": 19.3
+      },
+      {
+        "id": "bearman",
+        "elo": 1645.7,
+        "matches": 995,
+        "form": 1.0,
+        "last_date": "2026-12-06",
+        "constructor_id": "haas",
+        "avg_grid": 13.9
+      },
+      {
+        "id": "parnell",
+        "elo": 1645.2,
+        "matches": 67,
+        "form": 1.0,
+        "last_date": "1961-09-10",
+        "constructor_id": "lotus-climax",
+        "avg_grid": 28.0
+      },
+      {
+        "id": "stohr",
+        "elo": 1642.2,
+        "matches": 205,
+        "form": 1.0,
+        "last_date": "1981-08-30",
+        "constructor_id": "arrows",
+        "avg_grid": 19.9
+      },
+      {
+        "id": "peterson",
+        "elo": 1642.1,
+        "matches": 2861,
+        "form": 0.8,
+        "last_date": "1978-09-10",
+        "constructor_id": "team_lotus",
+        "avg_grid": 3.6
+      },
+      {
+        "id": "stuck",
+        "elo": 1641.6,
+        "matches": 1828,
+        "form": 1.0,
+        "last_date": "1979-10-07",
+        "constructor_id": "ats",
+        "avg_grid": 17.1
+      },
+      {
+        "id": "salo",
+        "elo": 1641.3,
+        "matches": 2338,
+        "form": 1.0,
+        "last_date": "2002-10-13",
+        "constructor_id": "toyota",
+        "avg_grid": 13.9
+      },
+      {
+        "id": "paul_russo",
+        "elo": 1638.6,
+        "matches": 64,
+        "form": 1.0,
+        "last_date": "1959-05-30",
+        "constructor_id": "kurtis_kraft",
+        "avg_grid": 20.5
+      },
+      {
+        "id": "quester",
+        "elo": 1638.3,
+        "matches": 24,
+        "form": 1.0,
+        "last_date": "1974-08-18",
+        "constructor_id": "surtees",
+        "avg_grid": 25.0
+      },
+      {
+        "id": "klerk",
+        "elo": 1638.2,
+        "matches": 83,
+        "form": 1.0,
+        "last_date": "1970-03-07",
+        "constructor_id": "brabham",
+        "avg_grid": 17.5
+      },
+      {
+        "id": "bandini",
+        "elo": 1633.5,
+        "matches": 904,
+        "form": 1.0,
+        "last_date": "1967-05-07",
+        "constructor_id": "ferrari",
+        "avg_grid": 4.8
+      },
+      {
+        "id": "warwick",
+        "elo": 1632.2,
+        "matches": 3668,
+        "form": 1.0,
+        "last_date": "1993-11-07",
+        "constructor_id": "footwork",
+        "avg_grid": 11.2
+      },
+      {
+        "id": "palm",
+        "elo": 1631.2,
+        "matches": 25,
+        "form": 1.0,
+        "last_date": "1975-06-08",
+        "constructor_id": "hesketh",
+        "avg_grid": 21.0
+      },
+      {
+        "id": "keizan",
+        "elo": 1629.5,
+        "matches": 75,
+        "form": 1.0,
+        "last_date": "1975-03-01",
+        "constructor_id": "team_lotus",
+        "avg_grid": 22.7
+      },
+      {
+        "id": "menditeguy",
+        "elo": 1629.4,
+        "matches": 30,
+        "form": 1.0,
+        "last_date": "1960-02-07",
+        "constructor_id": "cooper-maserati",
+        "avg_grid": 9.0
+      },
+      {
+        "id": "elford",
+        "elo": 1627.0,
+        "matches": 223,
+        "form": 1.0,
+        "last_date": "1971-08-01",
+        "constructor_id": "brm",
+        "avg_grid": 14.6
+      },
+      {
+        "id": "collins",
+        "elo": 1626.9,
+        "matches": 123,
+        "form": 1.0,
+        "last_date": "1958-08-03",
+        "constructor_id": "ferrari",
+        "avg_grid": 5.7
+      },
+      {
+        "id": "trintignant",
+        "elo": 1626.5,
+        "matches": 897,
+        "form": 0.6,
+        "last_date": "1964-09-06",
+        "constructor_id": "brm",
+        "avg_grid": 16.2
+      },
+      {
+        "id": "guerrero",
+        "elo": 1624.2,
+        "matches": 552,
+        "form": 1.0,
+        "last_date": "1983-09-25",
+        "constructor_id": "theodore",
+        "avg_grid": 19.5
+      },
+      {
+        "id": "henry_taylor",
+        "elo": 1622.8,
+        "matches": 233,
+        "form": 1.0,
+        "last_date": "1961-09-10",
+        "constructor_id": "lotus-climax",
+        "avg_grid": 18.1
+      },
+      {
+        "id": "ocon",
+        "elo": 1622.1,
+        "matches": 3814,
+        "form": 1.0,
+        "last_date": "2026-10-25",
+        "constructor_id": "haas",
+        "avg_grid": 14.7
+      },
+      {
+        "id": "tunmer",
+        "elo": 1620.7,
+        "matches": 25,
+        "form": 1.0,
+        "last_date": "1975-03-01",
+        "constructor_id": "team_lotus",
+        "avg_grid": 25.0
+      },
+      {
+        "id": "mitter",
+        "elo": 1620.2,
+        "matches": 108,
+        "form": 1.0,
+        "last_date": "1965-08-01",
+        "constructor_id": "lotus-climax",
+        "avg_grid": 16.6
+      },
+      {
+        "id": "gene",
+        "elo": 1620.0,
+        "matches": 748,
+        "form": 1.0,
+        "last_date": "2004-07-11",
+        "constructor_id": "williams",
+        "avg_grid": 17.3
+      },
+      {
+        "id": "herbert",
+        "elo": 1619.2,
+        "matches": 3660,
+        "form": 1.0,
+        "last_date": "2000-10-22",
+        "constructor_id": "jaguar",
+        "avg_grid": 13.1
+      },
+      {
+        "id": "zhou",
+        "elo": 1619.1,
+        "matches": 1291,
+        "form": 1.0,
+        "last_date": "2024-12-08",
+        "constructor_id": "sauber",
+        "avg_grid": 17.0
+      },
+      {
+        "id": "gurney",
+        "elo": 1619.0,
+        "matches": 1732,
+        "form": 1.0,
+        "last_date": "1970-07-18",
+        "constructor_id": "mclaren-ford",
+        "avg_grid": 10.3
+      },
+      {
+        "id": "sharp",
+        "elo": 1618.4,
+        "matches": 121,
+        "form": 1.0,
+        "last_date": "1964-10-25",
+        "constructor_id": "brabham-brm",
+        "avg_grid": 17.2
+      },
+      {
+        "id": "beaufort",
+        "elo": 1618.1,
+        "matches": 645,
+        "form": 0.2,
+        "last_date": "1964-05-24",
+        "constructor_id": "porsche",
+        "avg_grid": 18.6
+      },
+      {
+        "id": "petrov",
+        "elo": 1616.9,
+        "matches": 1330,
+        "form": 1.0,
+        "last_date": "2012-11-25",
+        "constructor_id": "caterham",
+        "avg_grid": 19.4
+      },
+      {
+        "id": "watson",
+        "elo": 1616.6,
+        "matches": 3624,
+        "form": 1.0,
+        "last_date": "1985-10-06",
+        "constructor_id": "mclaren",
+        "avg_grid": 18.1
+      },
+      {
+        "id": "rodriguez",
+        "elo": 1616.6,
+        "matches": 995,
+        "form": 1.0,
+        "last_date": "1971-07-04",
+        "constructor_id": "brm",
+        "avg_grid": 6.9
+      },
+      {
+        "id": "barrichello",
+        "elo": 1614.9,
+        "matches": 6863,
+        "form": 1.0,
+        "last_date": "2011-11-27",
+        "constructor_id": "williams",
+        "avg_grid": 15.0
+      }
+    ],
+    "constructors": {
+      "ferrari": {
+        "elo": 1905.5,
+        "matches": 47800
+      },
+      "cooper": {
+        "elo": 1525.2,
+        "matches": 870
+      },
+      "maserati": {
+        "elo": 1367.8,
+        "matches": 1068
+      },
+      "brm": {
+        "elo": 1255.6,
+        "matches": 10971
+      },
+      "team_lotus": {
+        "elo": 1621.4,
+        "matches": 19652
+      },
+      "vanwall": {
+        "elo": 1374.6,
+        "matches": 536
+      },
+      "porsche": {
+        "elo": 1546.4,
+        "matches": 1826
+      },
+      "epperly": {
+        "elo": 1366.6,
+        "matches": 448
+      },
+      "kurtis_kraft": {
+        "elo": 1312.4,
+        "matches": 1170
+      },
+      "watson": {
+        "elo": 1295.1,
+        "matches": 512
+      },
+      "phillips": {
+        "elo": 1737.8,
+        "matches": 96
+      },
+      "kuzma": {
+        "elo": 1676.7,
+        "matches": 384
+      },
+      "lesovsky": {
+        "elo": 1653.8,
+        "matches": 160
+      },
+      "dunn": {
+        "elo": 1562.5,
+        "matches": 64
+      },
+      "connaught": {
+        "elo": 1239.1,
+        "matches": 56
+      },
+      "cooper-climax": {
+        "elo": 1607.6,
+        "matches": 5446
+      },
+      "cooper-maserati": {
+        "elo": 1595.2,
+        "matches": 2525
+      },
+      "moore": {
+        "elo": 1624.8,
+        "matches": 32
+      },
+      "elder": {
+        "elo": 1463.4,
+        "matches": 32
+      },
+      "vhristensen": {
+        "elo": 1445.8,
+        "matches": 64
+      },
+      "sutton": {
+        "elo": 1333.7,
+        "matches": 32
+      },
+      "aston_martin": {
+        "elo": 1250.7,
+        "matches": 5488
+      },
+      "cooper-borgward": {
+        "elo": 1499.0,
+        "matches": 64
+      },
+      "jbw": {
+        "elo": 1482.9,
+        "matches": 130
+      },
+      "cooper-osca": {
+        "elo": 1517.0,
+        "matches": 18
+      },
+      "tec-mec": {
+        "elo": 1477.7,
+        "matches": 18
+      },
+      "behra-porsche": {
+        "elo": 1536.8,
+        "matches": 37
+      },
+      "trevis": {
+        "elo": 1720.1,
+        "matches": 64
+      },
+      "meskowski": {
+        "elo": 1603.2,
+        "matches": 64
+      },
+      "ewing": {
+        "elo": 1256.7,
+        "matches": 64
+      },
+      "scarab": {
+        "elo": 1467.7,
+        "matches": 142
+      },
+      "cooper-castellotti": {
+        "elo": 1591.3,
+        "matches": 100
+      },
+      "lotus-climax": {
+        "elo": 1676.6,
+        "matches": 4856
+      },
+      "de_tomaso-osca": {
+        "elo": 1435.5,
+        "matches": 67
+      },
+      "emeryson": {
+        "elo": 1237.8,
+        "matches": 170
+      },
+      "gilby": {
+        "elo": 1517.8,
+        "matches": 81
+      },
+      "ferguson": {
+        "elo": 1619.6,
+        "matches": 60
+      },
+      "mbm": {
+        "elo": 1386.4,
+        "matches": 32
+      },
+      "lotus-maserati": {
+        "elo": 1423.3,
+        "matches": 62
+      },
+      "de_tomaso-alfa_romeo": {
+        "elo": 1414.0,
+        "matches": 92
+      },
+      "lola": {
+        "elo": 1584.9,
+        "matches": 3557
+      },
+      "lotus-brm": {
+        "elo": 1358.0,
+        "matches": 2271
+      },
+      "enb": {
+        "elo": 1557.1,
+        "matches": 26
+      },
+      "brabham": {
+        "elo": 1607.5,
+        "matches": 14754
+      },
+      "lotus-borgward": {
+        "elo": 1322.9,
+        "matches": 21
+      },
+      "lds": {
+        "elo": 1529.0,
+        "matches": 86
+      },
+      "cooper-alfa_romeo": {
+        "elo": 1448.0,
+        "matches": 20
+      },
+      "ats": {
+        "elo": 1462.5,
+        "matches": 3118
+      },
+      "scirocco": {
+        "elo": 1382.3,
+        "matches": 337
+      },
+      "tomaso": {
+        "elo": 1417.0,
+        "matches": 247
+      },
+      "brp": {
+        "elo": 1474.1,
+        "matches": 353
+      },
+      "stebro": {
+        "elo": 1441.8,
+        "matches": 46
+      },
+      "lotus-ford": {
+        "elo": 1398.0,
+        "matches": 2250
+      },
+      "alfa": {
+        "elo": 1317.9,
+        "matches": 8456
+      },
+      "brabham-climax": {
+        "elo": 1519.3,
+        "matches": 1659
+      },
+      "brabham-brm": {
+        "elo": 1505.9,
+        "matches": 707
+      },
+      "brabham-ford": {
+        "elo": 1638.9,
+        "matches": 903
+      },
+      "honda": {
+        "elo": 1552.4,
+        "matches": 2997
+      },
+      "derrington": {
+        "elo": 1468.5,
+        "matches": 19
+      },
+      "lds-alfa_romeo": {
+        "elo": 1542.9,
+        "matches": 22
+      },
+      "re": {
+        "elo": 1391.2,
+        "matches": 22
+      },
+      "brabham-repco": {
+        "elo": 1661.3,
+        "matches": 1339
+      },
+      "mclaren-ford": {
+        "elo": 1544.3,
+        "matches": 1501
+      },
+      "eagle-climax": {
+        "elo": 1407.4,
+        "matches": 191
+      },
+      "mclaren-seren": {
+        "elo": 1571.0,
+        "matches": 36
+      },
+      "cooper-ferrari": {
+        "elo": 1557.6,
+        "matches": 37
+      },
+      "shannon": {
+        "elo": 1344.0,
+        "matches": 19
+      },
+      "eagle-weslake": {
+        "elo": 1491.6,
+        "matches": 377
+      },
+      "lds-climax": {
+        "elo": 1546.8,
+        "matches": 17
+      },
+      "mclaren-brm": {
+        "elo": 1445.1,
+        "matches": 233
+      },
+      "matra": {
+        "elo": 1653.1,
+        "matches": 1466
+      },
+      "cooper-ats": {
+        "elo": 1476.4,
+        "matches": 20
+      },
+      "protos": {
+        "elo": 1411.7,
+        "matches": 46
+      },
+      "matra-ford": {
+        "elo": 1759.0,
+        "matches": 668
+      },
+      "cooper-brm": {
+        "elo": 1647.0,
+        "matches": 375
+      },
+      "mclaren": {
+        "elo": 2081.3,
+        "matches": 43481
+      },
+      "brm-ford": {
+        "elo": 1538.5,
+        "matches": 13
+      },
+      "march": {
+        "elo": 1711.7,
+        "matches": 10804
+      },
+      "mclaren-alfa_romeo": {
+        "elo": 1516.3,
+        "matches": 106
+      },
+      "surtees": {
+        "elo": 1328.5,
+        "matches": 5383
+      },
+      "bellasi": {
+        "elo": 1300.6,
+        "matches": 46
+      },
+      "tyrrell": {
+        "elo": 1503.5,
+        "matches": 20182
+      },
+      "march-ford": {
+        "elo": 1373.3,
+        "matches": 931
+      },
+      "march-alfa_romeo": {
+        "elo": 1603.8,
+        "matches": 226
+      },
+      "lotus-pw": {
+        "elo": 1588.1,
+        "matches": 68
+      },
+      "tecno": {
+        "elo": 1377.7,
+        "matches": 250
+      },
+      "politoys": {
+        "elo": 1340.9,
+        "matches": 25
+      },
+      "connew": {
+        "elo": 1378.9,
+        "matches": 24
+      },
+      "iso_marlboro": {
+        "elo": 1494.6,
+        "matches": 1195
+      },
+      "shadow": {
+        "elo": 1702.7,
+        "matches": 4374
+      },
+      "ensign": {
+        "elo": 1345.0,
+        "matches": 2699
+      },
+      "hesketh": {
+        "elo": 1319.0,
+        "matches": 1853
+      },
+      "trojan": {
+        "elo": 1446.4,
+        "matches": 152
+      },
+      "amon": {
+        "elo": 1234.4,
+        "matches": 50
+      },
+      "token": {
+        "elo": 1571.9,
+        "matches": 79
+      },
+      "parnelli": {
+        "elo": 1521.0,
+        "matches": 379
+      },
+      "penske": {
+        "elo": 1591.5,
+        "matches": 1019
+      },
+      "shadow-ford": {
+        "elo": 1649.1,
+        "matches": 612
+      },
+      "williams": {
+        "elo": 1395.3,
+        "matches": 37822
+      },
+      "fittipaldi": {
+        "elo": 1727.2,
+        "matches": 2881
+      },
+      "hill": {
+        "elo": 1366.8,
+        "matches": 444
+      },
+      "maki": {
+        "elo": 1295.7,
+        "matches": 24
+      },
+      "lyncar": {
+        "elo": 1488.3,
+        "matches": 25
+      },
+      "shadow-matra": {
+        "elo": 1447.9,
+        "matches": 52
+      },
+      "wolf": {
+        "elo": 1515.4,
+        "matches": 1692
+      },
+      "brabham-alfa_romeo": {
+        "elo": 1480.2,
+        "matches": 1391
+      },
+      "ligier": {
+        "elo": 1547.6,
+        "matches": 14053
+      },
+      "boro": {
+        "elo": 1513.2,
+        "matches": 151
+      },
+      "kojima": {
+        "elo": 1505.2,
+        "matches": 68
+      },
+      "lec": {
+        "elo": 1417.5,
+        "matches": 69
+      },
+      "renault": {
+        "elo": 1844.8,
+        "matches": 16605
+      },
+      "merzario": {
+        "elo": 1389.1,
+        "matches": 243
+      },
+      "arrows": {
+        "elo": 1403.2,
+        "matches": 12871
+      },
+      "theodore": {
+        "elo": 1658.4,
+        "matches": 1053
+      },
+      "martini": {
+        "elo": 1703.7,
+        "matches": 124
+      },
+      "rebaque": {
+        "elo": 1527.8,
+        "matches": 24
+      },
+      "osella": {
+        "elo": 1598.9,
+        "matches": 4216
+      },
+      "toleman": {
+        "elo": 1514.6,
+        "matches": 2319
+      },
+      "ram": {
+        "elo": 1338.1,
+        "matches": 1353
+      },
+      "spirit": {
+        "elo": 1381.3,
+        "matches": 578
+      },
+      "minardi": {
+        "elo": 1512.3,
+        "matches": 14385
+      },
+      "zakspeed": {
+        "elo": 1397.4,
+        "matches": 2163
+      },
+      "benetton": {
+        "elo": 1624.8,
+        "matches": 12057
+      },
+      "ags": {
+        "elo": 1339.8,
+        "matches": 1231
+      },
+      "larrousse": {
+        "elo": 1456.9,
+        "matches": 5034
+      },
+      "coloni": {
+        "elo": 1295.2,
+        "matches": 353
+      },
+      "rial": {
+        "elo": 1487.4,
+        "matches": 531
+      },
+      "eurobrun": {
+        "elo": 1288.2,
+        "matches": 587
+      },
+      "dallara": {
+        "elo": 1546.6,
+        "matches": 3345
+      },
+      "onyx": {
+        "elo": 1635.6,
+        "matches": 631
+      },
+      "leyton": {
+        "elo": 1532.8,
+        "matches": 1454
+      },
+      "lambo": {
+        "elo": 1418.1,
+        "matches": 150
+      },
+      "jordan": {
+        "elo": 1518.3,
+        "matches": 10622
+      },
+      "footwork": {
+        "elo": 1624.0,
+        "matches": 4062
+      },
+      "fondmetal": {
+        "elo": 1414.5,
+        "matches": 629
+      },
+      "moda": {
+        "elo": 1337.8,
+        "matches": 51
+      },
+      "sauber": {
+        "elo": 1597.4,
+        "matches": 18352
+      },
+      "simtek": {
+        "elo": 1311.6,
+        "matches": 979
+      },
+      "pacific": {
+        "elo": 1517.5,
+        "matches": 980
+      },
+      "forti": {
+        "elo": 1427.5,
+        "matches": 1032
+      },
+      "prost": {
+        "elo": 1527.6,
+        "matches": 3450
+      },
+      "stewart": {
+        "elo": 1932.6,
+        "matches": 2046
+      },
+      "bar": {
+        "elo": 1573.0,
+        "matches": 4696
+      },
+      "jaguar": {
+        "elo": 1400.1,
+        "matches": 3400
+      },
+      "toyota": {
+        "elo": 1745.5,
+        "matches": 5506
+      },
+      "red_bull": {
+        "elo": 1944.7,
+        "matches": 17660
+      },
+      "toro_rosso": {
+        "elo": 1590.1,
+        "matches": 11006
+      },
+      "bmw_sauber": {
+        "elo": 1739.6,
+        "matches": 2816
+      },
+      "mf1": {
+        "elo": 1387.7,
+        "matches": 588
+      },
+      "super_aguri": {
+        "elo": 1507.8,
+        "matches": 1638
+      },
+      "spyker_mf1": {
+        "elo": 1478.6,
+        "matches": 168
+      },
+      "spyker": {
+        "elo": 1377.9,
+        "matches": 714
+      },
+      "force_india": {
+        "elo": 1553.1,
+        "matches": 8738
+      },
+      "brawn": {
+        "elo": 1957.2,
+        "matches": 646
+      },
+      "mercedes": {
+        "elo": 2104.0,
+        "matches": 14130
+      },
+      "lotus_racing": {
+        "elo": 1407.6,
+        "matches": 1744
+      },
+      "hrt": {
+        "elo": 1395.7,
+        "matches": 2576
+      },
+      "virgin": {
+        "elo": 1161.4,
+        "matches": 1744
+      },
+      "lotus_f1": {
+        "elo": 1553.6,
+        "matches": 3208
+      },
+      "marussia": {
+        "elo": 1217.8,
+        "matches": 2364
+      },
+      "caterham": {
+        "elo": 1235.8,
+        "matches": 2422
+      },
+      "manor": {
+        "elo": 1548.9,
+        "matches": 1566
+      },
+      "haas": {
+        "elo": 1512.7,
+        "matches": 9178
+      },
+      "racing_point": {
+        "elo": 1549.7,
+        "matches": 1444
+      },
+      "alphatauri": {
+        "elo": 1614.4,
+        "matches": 3154
+      },
+      "alpine": {
+        "elo": 1665.9,
+        "matches": 5294
+      },
+      "rb": {
+        "elo": 1288.4,
+        "matches": 2786
+      },
+      "audi": {
+        "elo": 1449.4,
+        "matches": 966
+      },
+      "cadillac": {
+        "elo": 1155.4,
+        "matches": 966
+      }
+    }
+  },
+  "examples": [
+    {
+      "date": "2018-03-25",
+      "a": "Valtteri Bottas",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": 25.0,
+      "p_elo": 0.5359,
+      "p_logistic": 0.3111,
+      "p_best": 0.3474
+    },
+    {
+      "date": "2018-04-15",
+      "a": "Sebastian Vettel",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -12.1,
+      "p_elo": 0.4826,
+      "p_logistic": 0.55,
+      "p_best": 0.5738
+    },
+    {
+      "date": "2018-10-21",
+      "a": "Valtteri Bottas",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -156.1,
+      "p_elo": 0.2894,
+      "p_logistic": 0.4118,
+      "p_best": 0.4026
+    },
+    {
+      "date": "2018-11-25",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 83.2,
+      "p_elo": 0.6176,
+      "p_logistic": 0.6466,
+      "p_best": 0.6613
+    },
+    {
+      "date": "2018-11-25",
+      "a": "Lewis Hamilton",
+      "b": "Kimi R\u00e4ikk\u00f6nen",
+      "label": 1,
+      "elo_diff": 142.6,
+      "p_elo": 0.6944,
+      "p_logistic": 0.5117,
+      "p_best": 0.6271
+    },
+    {
+      "date": "2019-03-17",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -111.2,
+      "p_elo": 0.3452,
+      "p_logistic": 0.3883,
+      "p_best": 0.3695
+    },
+    {
+      "date": "2019-03-17",
+      "a": "Sebastian Vettel",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -182.3,
+      "p_elo": 0.2593,
+      "p_logistic": 0.4267,
+      "p_best": 0.3274
+    },
+    {
+      "date": "2019-03-31",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 111.8,
+      "p_elo": 0.6556,
+      "p_logistic": 0.6292,
+      "p_best": 0.6374
+    },
+    {
+      "date": "2019-03-31",
+      "a": "Sebastian Vettel",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -187.3,
+      "p_elo": 0.2539,
+      "p_logistic": 0.474,
+      "p_best": 0.4727
+    },
+    {
+      "date": "2019-03-31",
+      "a": "Lewis Hamilton",
+      "b": "Valtteri Bottas",
+      "label": 1,
+      "elo_diff": 176.2,
+      "p_elo": 0.7338,
+      "p_logistic": 0.5822,
+      "p_best": 0.5903
+    },
+    {
+      "date": "2019-04-14",
+      "a": "Lewis Hamilton",
+      "b": "Valtteri Bottas",
+      "label": 1,
+      "elo_diff": 165.0,
+      "p_elo": 0.7211,
+      "p_logistic": 0.5534,
+      "p_best": 0.5244
+    },
+    {
+      "date": "2019-04-14",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -157.8,
+      "p_elo": 0.2874,
+      "p_logistic": 0.3411,
+      "p_best": 0.3295
+    },
+    {
+      "date": "2019-04-14",
+      "a": "Sebastian Vettel",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -237.0,
+      "p_elo": 0.2035,
+      "p_logistic": 0.4385,
+      "p_best": 0.3806
+    },
+    {
+      "date": "2019-04-28",
+      "a": "Lewis Hamilton",
+      "b": "Sebastian Vettel",
+      "label": 1,
+      "elo_diff": 234.6,
+      "p_elo": 0.7942,
+      "p_logistic": 0.5617,
+      "p_best": 0.6486
+    },
+    {
+      "date": "2019-04-28",
+      "a": "Lewis Hamilton",
+      "b": "Valtteri Bottas",
+      "label": 0,
+      "elo_diff": 157.3,
+      "p_elo": 0.7121,
+      "p_logistic": 0.5514,
+      "p_best": 0.5209
+    },
+    {
+      "date": "2019-04-28",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 194.4,
+      "p_elo": 0.7538,
+      "p_logistic": 0.656,
+      "p_best": 0.6849
+    },
+    {
+      "date": "2019-05-12",
+      "a": "Valtteri Bottas",
+      "b": "Sebastian Vettel",
+      "label": 1,
+      "elo_diff": 103.1,
+      "p_elo": 0.6441,
+      "p_logistic": 0.5188,
+      "p_best": 0.617
+    },
+    {
+      "date": "2019-05-12",
+      "a": "Valtteri Bottas",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 93.1,
+      "p_elo": 0.6309,
+      "p_logistic": 0.6627,
+      "p_best": 0.6403
+    },
+    {
+      "date": "2019-05-12",
+      "a": "Lewis Hamilton",
+      "b": "Sebastian Vettel",
+      "label": 1,
+      "elo_diff": 211.9,
+      "p_elo": 0.772,
+      "p_logistic": 0.5563,
+      "p_best": 0.6486
+    },
+    {
+      "date": "2019-05-12",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 201.9,
+      "p_elo": 0.7618,
+      "p_logistic": 0.6956,
+      "p_best": 0.7065
+    },
+    {
+      "date": "2019-05-12",
+      "a": "Lewis Hamilton",
+      "b": "Valtteri Bottas",
+      "label": 1,
+      "elo_diff": 108.8,
+      "p_elo": 0.6517,
+      "p_logistic": 0.5385,
+      "p_best": 0.5106
+    },
+    {
+      "date": "2019-05-26",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 209.0,
+      "p_elo": 0.7691,
+      "p_logistic": 0.6803,
+      "p_best": 0.7052
+    },
+    {
+      "date": "2019-05-26",
+      "a": "Sebastian Vettel",
+      "b": "Valtteri Bottas",
+      "label": 1,
+      "elo_diff": -125.3,
+      "p_elo": 0.3271,
+      "p_logistic": 0.4722,
+      "p_best": 0.3811
+    },
+    {
+      "date": "2019-05-26",
+      "a": "Lewis Hamilton",
+      "b": "Sebastian Vettel",
+      "label": 1,
+      "elo_diff": 238.1,
+      "p_elo": 0.7975,
+      "p_logistic": 0.5936,
+      "p_best": 0.7041
+    },
+    {
+      "date": "2019-05-26",
+      "a": "Lewis Hamilton",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 371.3,
+      "p_elo": 0.8945,
+      "p_logistic": 0.778,
+      "p_best": 0.8943
+    },
+    {
+      "date": "2019-05-26",
+      "a": "Valtteri Bottas",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -112.9,
+      "p_elo": 0.3431,
+      "p_logistic": 0.436,
+      "p_best": 0.4218
+    },
+    {
+      "date": "2019-05-26",
+      "a": "Valtteri Bottas",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 96.1,
+      "p_elo": 0.6349,
+      "p_logistic": 0.6212,
+      "p_best": 0.5841
+    },
+    {
+      "date": "2019-06-09",
+      "a": "Valtteri Bottas",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 98.9,
+      "p_elo": 0.6386,
+      "p_logistic": 0.6333,
+      "p_best": 0.6262
+    },
+    {
+      "date": "2019-06-09",
+      "a": "Valtteri Bottas",
+      "b": "Sebastian Vettel",
+      "label": 0,
+      "elo_diff": 79.4,
+      "p_elo": 0.6124,
+      "p_logistic": 0.4785,
+      "p_best": 0.3732
+    },
+    {
+      "date": "2019-06-09",
+      "a": "Valtteri Bottas",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -139.6,
+      "p_elo": 0.3093,
+      "p_logistic": 0.3908,
+      "p_best": 0.3795
+    },
+    {
+      "date": "2019-06-09",
+      "a": "Sebastian Vettel",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -219.0,
+      "p_elo": 0.2209,
+      "p_logistic": 0.4122,
+      "p_best": 0.3727
+    },
+    {
+      "date": "2019-06-09",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 238.5,
+      "p_elo": 0.7978,
+      "p_logistic": 0.7299,
+      "p_best": 0.7526
+    },
+    {
+      "date": "2019-06-23",
+      "a": "Lewis Hamilton",
+      "b": "Valtteri Bottas",
+      "label": 1,
+      "elo_diff": 186.4,
+      "p_elo": 0.7451,
+      "p_logistic": 0.5849,
+      "p_best": 0.5903
+    },
+    {
+      "date": "2019-06-23",
+      "a": "Valtteri Bottas",
+      "b": "Sebastian Vettel",
+      "label": 1,
+      "elo_diff": 20.0,
+      "p_elo": 0.5288,
+      "p_logistic": 0.5543,
+      "p_best": 0.6205
+    },
+    {
+      "date": "2019-06-23",
+      "a": "Sebastian Vettel",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -206.4,
+      "p_elo": 0.2336,
+      "p_logistic": 0.3657,
+      "p_best": 0.2484
+    },
+    {
+      "date": "2019-06-23",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -287.8,
+      "p_elo": 0.1602,
+      "p_logistic": 0.3019,
+      "p_best": 0.2607
+    },
+    {
+      "date": "2019-06-23",
+      "a": "Max Verstappen",
+      "b": "Valtteri Bottas",
+      "label": 0,
+      "elo_diff": -101.4,
+      "p_elo": 0.3581,
+      "p_logistic": 0.3778,
+      "p_best": 0.4077
+    },
+    {
+      "date": "2019-06-30",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 306.9,
+      "p_elo": 0.854,
+      "p_logistic": 0.6573,
+      "p_best": 0.5924
+    },
+    {
+      "date": "2019-06-30",
+      "a": "Max Verstappen",
+      "b": "Valtteri Bottas",
+      "label": 1,
+      "elo_diff": -126.1,
+      "p_elo": 0.3261,
+      "p_logistic": 0.3973,
+      "p_best": 0.4821
+    },
+    {
+      "date": "2019-06-30",
+      "a": "Charles Leclerc",
+      "b": "Lewis Hamilton",
+      "label": 1,
+      "elo_diff": -516.3,
+      "p_elo": 0.0487,
+      "p_logistic": 0.3688,
+      "p_best": 0.4111
+    },
+    {
+      "date": "2019-06-30",
+      "a": "Lewis Hamilton",
+      "b": "Valtteri Bottas",
+      "label": 0,
+      "elo_diff": 180.7,
+      "p_elo": 0.7389,
+      "p_logistic": 0.5576,
+      "p_best": 0.5244
+    },
+    {
+      "date": "2019-06-30",
+      "a": "Sebastian Vettel",
+      "b": "Lewis Hamilton",
+      "label": 1,
+      "elo_diff": -263.7,
+      "p_elo": 0.1798,
+      "p_logistic": 0.3691,
+      "p_best": 0.2424
+    },
+    {
+      "date": "2019-06-30",
+      "a": "Valtteri Bottas",
+      "b": "Sebastian Vettel",
+      "label": 1,
+      "elo_diff": 82.9,
+      "p_elo": 0.6171,
+      "p_logistic": 0.578,
+      "p_best": 0.7373
+    },
+    {
+      "date": "2019-07-14",
+      "a": "Max Verstappen",
+      "b": "Sebastian Vettel",
+      "label": 1,
+      "elo_diff": 30.7,
+      "p_elo": 0.544,
+      "p_logistic": 0.4295,
+      "p_best": 0.5023
+    },
+    {
+      "date": "2019-07-14",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -165.6,
+      "p_elo": 0.2782,
+      "p_logistic": 0.3575,
+      "p_best": 0.3703
+    },
+    {
+      "date": "2019-07-14",
+      "a": "Lewis Hamilton",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 349.9,
+      "p_elo": 0.8823,
+      "p_logistic": 0.614,
+      "p_best": 0.7256
+    },
+    {
+      "date": "2019-07-14",
+      "a": "Max Verstappen",
+      "b": "Valtteri Bottas",
+      "label": 0,
+      "elo_diff": -58.0,
+      "p_elo": 0.4174,
+      "p_logistic": 0.3926,
+      "p_best": 0.4065
+    },
+    {
+      "date": "2019-07-14",
+      "a": "Lewis Hamilton",
+      "b": "Valtteri Bottas",
+      "label": 1,
+      "elo_diff": 107.7,
+      "p_elo": 0.6502,
+      "p_logistic": 0.5382,
+      "p_best": 0.5106
+    },
+    {
+      "date": "2019-07-14",
+      "a": "Sebastian Vettel",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -196.3,
+      "p_elo": 0.2442,
+      "p_logistic": 0.4258,
+      "p_best": 0.2976
+    },
+    {
+      "date": "2019-07-14",
+      "a": "Sebastian Vettel",
+      "b": "Valtteri Bottas",
+      "label": 0,
+      "elo_diff": -88.6,
+      "p_elo": 0.3752,
+      "p_logistic": 0.4627,
+      "p_best": 0.3204
+    },
+    {
+      "date": "2019-07-28",
+      "a": "Lewis Hamilton",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 322.2,
+      "p_elo": 0.8647,
+      "p_logistic": 0.7404,
+      "p_best": 0.8794
+    },
+    {
+      "date": "2019-07-28",
+      "a": "Valtteri Bottas",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 112.8,
+      "p_elo": 0.6569,
+      "p_logistic": 0.5691,
+      "p_best": 0.5062
+    },
+    {
+      "date": "2019-07-28",
+      "a": "Valtteri Bottas",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -111.5,
+      "p_elo": 0.3449,
+      "p_logistic": 0.4235,
+      "p_best": 0.4134
+    },
+    {
+      "date": "2019-07-28",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 224.3,
+      "p_elo": 0.7843,
+      "p_logistic": 0.6434,
+      "p_best": 0.6335
+    },
+    {
+      "date": "2019-08-04",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -0.8,
+      "p_elo": 0.4989,
+      "p_logistic": 0.5014,
+      "p_best": 0.4626
+    },
+    {
+      "date": "2019-09-01",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 20.9,
+      "p_elo": 0.53,
+      "p_logistic": 0.5512,
+      "p_best": 0.5566
+    },
+    {
+      "date": "2019-10-13",
+      "a": "Valtteri Bottas",
+      "b": "Lewis Hamilton",
+      "label": 1,
+      "elo_diff": -145.1,
+      "p_elo": 0.3025,
+      "p_logistic": 0.4535,
+      "p_best": 0.4781
+    },
+    {
+      "date": "2019-10-13",
+      "a": "Charles Leclerc",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -108.0,
+      "p_elo": 0.3494,
+      "p_logistic": 0.4557,
+      "p_best": 0.5035
+    },
+    {
+      "date": "2019-10-27",
+      "a": "Valtteri Bottas",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -71.8,
+      "p_elo": 0.3981,
+      "p_logistic": 0.421,
+      "p_best": 0.3976
+    },
+    {
+      "date": "2019-11-03",
+      "a": "Lewis Hamilton",
+      "b": "Valtteri Bottas",
+      "label": 0,
+      "elo_diff": 101.2,
+      "p_elo": 0.6417,
+      "p_logistic": 0.4969,
+      "p_best": 0.4698
+    },
+    {
+      "date": "2019-11-03",
+      "a": "Charles Leclerc",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -181.2,
+      "p_elo": 0.2605,
+      "p_logistic": 0.4559,
+      "p_best": 0.4626
+    },
+    {
+      "date": "2019-11-17",
+      "a": "Lewis Hamilton",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 185.5,
+      "p_elo": 0.7442,
+      "p_logistic": 0.7452,
+      "p_best": 0.8625
+    },
+    {
+      "date": "2019-11-17",
+      "a": "Valtteri Bottas",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -60.9,
+      "p_elo": 0.4132,
+      "p_logistic": 0.4498,
+      "p_best": 0.4281
+    },
+    {
+      "date": "2020-08-16",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 165.0,
+      "p_elo": 0.7211,
+      "p_logistic": 0.6029,
+      "p_best": 0.628
+    },
+    {
+      "date": "2020-08-30",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -153.1,
+      "p_elo": 0.2929,
+      "p_logistic": 0.3869,
+      "p_best": 0.3656
+    },
+    {
+      "date": "2020-09-06",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -167.1,
+      "p_elo": 0.2765,
+      "p_logistic": 0.3511,
+      "p_best": 0.3322
+    },
+    {
+      "date": "2020-09-06",
+      "a": "Valtteri Bottas",
+      "b": "Lewis Hamilton",
+      "label": 1,
+      "elo_diff": -222.4,
+      "p_elo": 0.2175,
+      "p_logistic": 0.4074,
+      "p_best": 0.3817
+    },
+    {
+      "date": "2020-09-27",
+      "a": "Valtteri Bottas",
+      "b": "Lewis Hamilton",
+      "label": 1,
+      "elo_diff": -120.8,
+      "p_elo": 0.3328,
+      "p_logistic": 0.421,
+      "p_best": 0.4058
+    },
+    {
+      "date": "2020-10-11",
+      "a": "Lewis Hamilton",
+      "b": "Valtteri Bottas",
+      "label": 1,
+      "elo_diff": 53.1,
+      "p_elo": 0.5759,
+      "p_logistic": 0.5236,
+      "p_best": 0.4949
+    },
+    {
+      "date": "2021-05-02",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 277.2,
+      "p_elo": 0.8315,
+      "p_logistic": 0.589,
+      "p_best": 0.6005
+    },
+    {
+      "date": "2021-05-09",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -246.9,
+      "p_elo": 0.1945,
+      "p_logistic": 0.4047,
+      "p_best": 0.3761
+    },
+    {
+      "date": "2021-05-23",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 1,
+      "elo_diff": -225.4,
+      "p_elo": 0.2146,
+      "p_logistic": 0.4774,
+      "p_best": 0.5157
+    },
+    {
+      "date": "2021-06-06",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -50.1,
+      "p_elo": 0.4284,
+      "p_logistic": 0.5195,
+      "p_best": 0.48
+    },
+    {
+      "date": "2021-12-05",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 16.3,
+      "p_elo": 0.5234,
+      "p_logistic": 0.48,
+      "p_best": 0.4677
+    },
+    {
+      "date": "2021-12-12",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 34.2,
+      "p_elo": 0.5491,
+      "p_logistic": 0.5369,
+      "p_best": 0.4914
+    },
+    {
+      "date": "2022-03-20",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 0,
+      "elo_diff": -6.8,
+      "p_elo": 0.4903,
+      "p_logistic": 0.4774,
+      "p_best": 0.5173
+    },
+    {
+      "date": "2022-08-28",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -71.4,
+      "p_elo": 0.3986,
+      "p_logistic": 0.6475,
+      "p_best": 0.646
+    },
+    {
+      "date": "2022-09-11",
+      "a": "Max Verstappen",
+      "b": "George Russell",
+      "label": 1,
+      "elo_diff": 188.4,
+      "p_elo": 0.7473,
+      "p_logistic": 0.538,
+      "p_best": 0.488
+    },
+    {
+      "date": "2022-10-02",
+      "a": "George Russell",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -191.1,
+      "p_elo": 0.2497,
+      "p_logistic": 0.2614,
+      "p_best": 0.2519
+    },
+    {
+      "date": "2022-10-23",
+      "a": "Charles Leclerc",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -117.9,
+      "p_elo": 0.3366,
+      "p_logistic": 0.3252,
+      "p_best": 0.2224
+    },
+    {
+      "date": "2022-10-23",
+      "a": "Sergio P\u00e9rez",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -109.5,
+      "p_elo": 0.3475,
+      "p_logistic": 0.3956,
+      "p_best": 0.3828
+    },
+    {
+      "date": "2022-10-30",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 151.1,
+      "p_elo": 0.7047,
+      "p_logistic": 0.5657,
+      "p_best": 0.5993
+    },
+    {
+      "date": "2022-10-30",
+      "a": "Max Verstappen",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 136.9,
+      "p_elo": 0.6874,
+      "p_logistic": 0.6599,
+      "p_best": 0.7512
+    },
+    {
+      "date": "2022-11-13",
+      "a": "Sergio P\u00e9rez",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -163.8,
+      "p_elo": 0.2804,
+      "p_logistic": 0.4587,
+      "p_best": 0.4433
+    },
+    {
+      "date": "2022-11-13",
+      "a": "Max Verstappen",
+      "b": "Charles Leclerc",
+      "label": 0,
+      "elo_diff": 217.9,
+      "p_elo": 0.7781,
+      "p_logistic": 0.6045,
+      "p_best": 0.6915
+    },
+    {
+      "date": "2022-11-13",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -223.0,
+      "p_elo": 0.217,
+      "p_logistic": 0.4486,
+      "p_best": 0.4326
+    },
+    {
+      "date": "2023-03-05",
+      "a": "Charles Leclerc",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -118.9,
+      "p_elo": 0.3352,
+      "p_logistic": 0.4743,
+      "p_best": 0.3565
+    },
+    {
+      "date": "2023-03-05",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 156.1,
+      "p_elo": 0.7107,
+      "p_logistic": 0.541,
+      "p_best": 0.5611
+    },
+    {
+      "date": "2023-03-19",
+      "a": "Sergio P\u00e9rez",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -144.7,
+      "p_elo": 0.3031,
+      "p_logistic": 0.6561,
+      "p_best": 0.6494
+    },
+    {
+      "date": "2023-04-02",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 97.6,
+      "p_elo": 0.6368,
+      "p_logistic": 0.7409,
+      "p_best": 0.6588
+    },
+    {
+      "date": "2023-04-30",
+      "a": "Sergio P\u00e9rez",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -169.0,
+      "p_elo": 0.2744,
+      "p_logistic": 0.4573,
+      "p_best": 0.4433
+    },
+    {
+      "date": "2023-05-07",
+      "a": "Sergio P\u00e9rez",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -119.4,
+      "p_elo": 0.3347,
+      "p_logistic": 0.5882,
+      "p_best": 0.6091
+    },
+    {
+      "date": "2023-05-28",
+      "a": "Max Verstappen",
+      "b": "Fernando Alonso",
+      "label": 1,
+      "elo_diff": 298.8,
+      "p_elo": 0.8481,
+      "p_logistic": 0.6519,
+      "p_best": 0.6847
+    },
+    {
+      "date": "2023-05-28",
+      "a": "Sergio P\u00e9rez",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -121.6,
+      "p_elo": 0.3318,
+      "p_logistic": 0.2554,
+      "p_best": 0.3265
+    },
+    {
+      "date": "2023-06-04",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 1,
+      "elo_diff": 346.8,
+      "p_elo": 0.8804,
+      "p_logistic": 0.6093,
+      "p_best": 0.6631
+    },
+    {
+      "date": "2023-06-04",
+      "a": "Fernando Alonso",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -260.9,
+      "p_elo": 0.1821,
+      "p_logistic": 0.3053,
+      "p_best": 0.2325
+    },
+    {
+      "date": "2023-06-18",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 404.3,
+      "p_elo": 0.9111,
+      "p_logistic": 0.7227,
+      "p_best": 0.7088
+    },
+    {
+      "date": "2023-06-18",
+      "a": "George Russell",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -381.1,
+      "p_elo": 0.1003,
+      "p_logistic": 0.3453,
+      "p_best": 0.3006
+    },
+    {
+      "date": "2023-06-18",
+      "a": "Fernando Alonso",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -342.5,
+      "p_elo": 0.1222,
+      "p_logistic": 0.3688,
+      "p_best": 0.3548
+    },
+    {
+      "date": "2023-06-18",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -299.9,
+      "p_elo": 0.1511,
+      "p_logistic": 0.419,
+      "p_best": 0.3777
+    },
+    {
+      "date": "2023-07-02",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -286.8,
+      "p_elo": 0.161,
+      "p_logistic": 0.3455,
+      "p_best": 0.3028
+    },
+    {
+      "date": "2023-07-02",
+      "a": "Fernando Alonso",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -297.9,
+      "p_elo": 0.1526,
+      "p_logistic": 0.3294,
+      "p_best": 0.2855
+    },
+    {
+      "date": "2023-07-02",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 422.1,
+      "p_elo": 0.9191,
+      "p_logistic": 0.7568,
+      "p_best": 0.7201
+    },
+    {
+      "date": "2023-07-02",
+      "a": "Carlos Sainz",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -425.5,
+      "p_elo": 0.0795,
+      "p_logistic": 0.3982,
+      "p_best": 0.3089
+    },
+    {
+      "date": "2023-07-09",
+      "a": "Max Verstappen",
+      "b": "Fernando Alonso",
+      "label": 1,
+      "elo_diff": 332.3,
+      "p_elo": 0.8714,
+      "p_logistic": 0.7125,
+      "p_best": 0.7499
+    },
+    {
+      "date": "2023-07-09",
+      "a": "Max Verstappen",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 413.0,
+      "p_elo": 0.9151,
+      "p_logistic": 0.6262,
+      "p_best": 0.726
+    },
+    {
+      "date": "2023-07-09",
+      "a": "Carlos Sainz",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -443.0,
+      "p_elo": 0.0724,
+      "p_logistic": 0.3657,
+      "p_best": 0.2752
+    },
+    {
+      "date": "2023-07-09",
+      "a": "Sergio P\u00e9rez",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -379.8,
+      "p_elo": 0.101,
+      "p_logistic": 0.2529,
+      "p_best": 0.2839
+    },
+    {
+      "date": "2023-07-09",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -387.2,
+      "p_elo": 0.0972,
+      "p_logistic": 0.2986,
+      "p_best": 0.2557
+    },
+    {
+      "date": "2023-07-23",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -356.8,
+      "p_elo": 0.1136,
+      "p_logistic": 0.4139,
+      "p_best": 0.4165
+    },
+    {
+      "date": "2023-07-23",
+      "a": "Max Verstappen",
+      "b": "Fernando Alonso",
+      "label": 1,
+      "elo_diff": 401.5,
+      "p_elo": 0.9098,
+      "p_logistic": 0.7208,
+      "p_best": 0.7617
+    },
+    {
+      "date": "2023-07-23",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 415.3,
+      "p_elo": 0.9161,
+      "p_logistic": 0.6811,
+      "p_best": 0.6833
+    },
+    {
+      "date": "2023-07-23",
+      "a": "Max Verstappen",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 498.6,
+      "p_elo": 0.9463,
+      "p_logistic": 0.6772,
+      "p_best": 0.787
+    },
+    {
+      "date": "2023-07-30",
+      "a": "Fernando Alonso",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -491.3,
+      "p_elo": 0.0558,
+      "p_logistic": 0.2868,
+      "p_best": 0.2313
+    },
+    {
+      "date": "2023-07-30",
+      "a": "Max Verstappen",
+      "b": "Lewis Hamilton",
+      "label": 1,
+      "elo_diff": 357.2,
+      "p_elo": 0.8866,
+      "p_logistic": 0.5659,
+      "p_best": 0.5316
+    },
+    {
+      "date": "2023-07-30",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": 437.4,
+      "p_elo": 0.9254,
+      "p_logistic": 0.6236,
+      "p_best": 0.7024
+    },
+    {
+      "date": "2023-07-30",
+      "a": "Sergio P\u00e9rez",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -379.2,
+      "p_elo": 0.1013,
+      "p_logistic": 0.4667,
+      "p_best": 0.5437
+    },
+    {
+      "date": "2023-07-30",
+      "a": "Max Verstappen",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 515.9,
+      "p_elo": 0.9512,
+      "p_logistic": 0.5787,
+      "p_best": 0.4414
+    },
+    {
+      "date": "2023-08-27",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -357.4,
+      "p_elo": 0.1133,
+      "p_logistic": 0.2537,
+      "p_best": 0.2398
+    },
+    {
+      "date": "2023-08-27",
+      "a": "Sergio P\u00e9rez",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -332.3,
+      "p_elo": 0.1287,
+      "p_logistic": 0.352,
+      "p_best": 0.3405
+    },
+    {
+      "date": "2023-08-27",
+      "a": "Charles Leclerc",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -449.0,
+      "p_elo": 0.0701,
+      "p_logistic": 0.2492,
+      "p_best": 0.1175
+    },
+    {
+      "date": "2023-08-27",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": 474.5,
+      "p_elo": 0.9388,
+      "p_logistic": 0.6939,
+      "p_best": 0.7421
+    },
+    {
+      "date": "2023-08-27",
+      "a": "George Russell",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -522.7,
+      "p_elo": 0.047,
+      "p_logistic": 0.2887,
+      "p_best": 0.2713
+    },
+    {
+      "date": "2023-08-27",
+      "a": "Max Verstappen",
+      "b": "Fernando Alonso",
+      "label": 1,
+      "elo_diff": 470.9,
+      "p_elo": 0.9376,
+      "p_logistic": 0.7194,
+      "p_best": 0.759
+    },
+    {
+      "date": "2023-09-03",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -508.1,
+      "p_elo": 0.0509,
+      "p_logistic": 0.2518,
+      "p_best": 0.1323
+    },
+    {
+      "date": "2023-09-03",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -405.4,
+      "p_elo": 0.0884,
+      "p_logistic": 0.2702,
+      "p_best": 0.1984
+    },
+    {
+      "date": "2023-09-03",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 343.9,
+      "p_elo": 0.8786,
+      "p_logistic": 0.6157,
+      "p_best": 0.6521
+    },
+    {
+      "date": "2023-09-03",
+      "a": "Max Verstappen",
+      "b": "Fernando Alonso",
+      "label": 1,
+      "elo_diff": 403.2,
+      "p_elo": 0.9106,
+      "p_logistic": 0.7449,
+      "p_best": 0.7654
+    },
+    {
+      "date": "2023-09-17",
+      "a": "Max Verstappen",
+      "b": "Carlos Sainz",
+      "label": 0,
+      "elo_diff": 580.4,
+      "p_elo": 0.9658,
+      "p_logistic": 0.5384,
+      "p_best": 0.4529
+    },
+    {
+      "date": "2023-09-17",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 313.7,
+      "p_elo": 0.8588,
+      "p_logistic": 0.5954,
+      "p_best": 0.6459
+    },
+    {
+      "date": "2023-09-17",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -446.1,
+      "p_elo": 0.0712,
+      "p_logistic": 0.4136,
+      "p_best": 0.4541
+    },
+    {
+      "date": "2023-09-17",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -558.1,
+      "p_elo": 0.0387,
+      "p_logistic": 0.3862,
+      "p_best": 0.4711
+    },
+    {
+      "date": "2023-09-17",
+      "a": "Max Verstappen",
+      "b": "Fernando Alonso",
+      "label": 1,
+      "elo_diff": 506.1,
+      "p_elo": 0.9485,
+      "p_logistic": 0.668,
+      "p_best": 0.567
+    },
+    {
+      "date": "2023-09-24",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -320.5,
+      "p_elo": 0.1365,
+      "p_logistic": 0.3072,
+      "p_best": 0.2416
+    },
+    {
+      "date": "2023-09-24",
+      "a": "Max Verstappen",
+      "b": "Carlos Sainz",
+      "label": 1,
+      "elo_diff": 375.5,
+      "p_elo": 0.8967,
+      "p_logistic": 0.6238,
+      "p_best": 0.7111
+    },
+    {
+      "date": "2023-09-24",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -379.9,
+      "p_elo": 0.1009,
+      "p_logistic": 0.3722,
+      "p_best": 0.2679
+    },
+    {
+      "date": "2023-09-24",
+      "a": "Sergio P\u00e9rez",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -327.6,
+      "p_elo": 0.1317,
+      "p_logistic": 0.3776,
+      "p_best": 0.3678
+    },
+    {
+      "date": "2023-10-08",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -346.0,
+      "p_elo": 0.1201,
+      "p_logistic": 0.4159,
+      "p_best": 0.3876
+    },
+    {
+      "date": "2023-10-08",
+      "a": "Charles Leclerc",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -431.5,
+      "p_elo": 0.077,
+      "p_logistic": 0.4157,
+      "p_best": 0.3047
+    },
+    {
+      "date": "2023-10-08",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -326.4,
+      "p_elo": 0.1325,
+      "p_logistic": 0.3719,
+      "p_best": 0.2561
+    },
+    {
+      "date": "2023-10-08",
+      "a": "Max Verstappen",
+      "b": "Carlos Sainz",
+      "label": 1,
+      "elo_diff": 404.6,
+      "p_elo": 0.9112,
+      "p_logistic": 0.6557,
+      "p_best": 0.7338
+    },
+    {
+      "date": "2023-10-22",
+      "a": "Oscar Piastri",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -429.6,
+      "p_elo": 0.0778,
+      "p_logistic": 0.3959,
+      "p_best": 0.2786
+    },
+    {
+      "date": "2023-10-22",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": 311.6,
+      "p_elo": 0.8574,
+      "p_logistic": 0.4559,
+      "p_best": 0.3976
+    },
+    {
+      "date": "2023-10-22",
+      "a": "Max Verstappen",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 427.4,
+      "p_elo": 0.9213,
+      "p_logistic": 0.5318,
+      "p_best": 0.4304
+    },
+    {
+      "date": "2023-10-29",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -285.1,
+      "p_elo": 0.1623,
+      "p_logistic": 0.265,
+      "p_best": 0.1935
+    },
+    {
+      "date": "2023-10-29",
+      "a": "Max Verstappen",
+      "b": "George Russell",
+      "label": 1,
+      "elo_diff": 513.9,
+      "p_elo": 0.9506,
+      "p_logistic": 0.7638,
+      "p_best": 0.7992
+    },
+    {
+      "date": "2023-11-05",
+      "a": "George Russell",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -519.9,
+      "p_elo": 0.0478,
+      "p_logistic": 0.2869,
+      "p_best": 0.2705
+    },
+    {
+      "date": "2023-11-05",
+      "a": "Carlos Sainz",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -531.0,
+      "p_elo": 0.0449,
+      "p_logistic": 0.3695,
+      "p_best": 0.2452
+    },
+    {
+      "date": "2023-11-05",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -335.9,
+      "p_elo": 0.1264,
+      "p_logistic": 0.4073,
+      "p_best": 0.2823
+    },
+    {
+      "date": "2023-11-19",
+      "a": "Carlos Sainz",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -535.5,
+      "p_elo": 0.0438,
+      "p_logistic": 0.2543,
+      "p_best": 0.1734
+    },
+    {
+      "date": "2023-11-19",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": 311.0,
+      "p_elo": 0.857,
+      "p_logistic": 0.7285,
+      "p_best": 0.8009
+    },
+    {
+      "date": "2023-11-26",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 571.7,
+      "p_elo": 0.9641,
+      "p_logistic": 0.727,
+      "p_best": 0.7144
+    },
+    {
+      "date": "2023-11-26",
+      "a": "Max Verstappen",
+      "b": "Carlos Sainz",
+      "label": 1,
+      "elo_diff": 540.1,
+      "p_elo": 0.9573,
+      "p_logistic": 0.7805,
+      "p_best": 0.8364
+    },
+    {
+      "date": "2024-03-02",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 524.3,
+      "p_elo": 0.9534,
+      "p_logistic": 0.6721,
+      "p_best": 0.6795
+    },
+    {
+      "date": "2024-03-02",
+      "a": "George Russell",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -572.5,
+      "p_elo": 0.0357,
+      "p_logistic": 0.2781,
+      "p_best": 0.27
+    },
+    {
+      "date": "2024-03-02",
+      "a": "Max Verstappen",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 541.7,
+      "p_elo": 0.9576,
+      "p_logistic": 0.6731,
+      "p_best": 0.7281
+    },
+    {
+      "date": "2024-03-09",
+      "a": "Max Verstappen",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 505.6,
+      "p_elo": 0.9484,
+      "p_logistic": 0.6419,
+      "p_best": 0.7046
+    },
+    {
+      "date": "2024-03-09",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 454.3,
+      "p_elo": 0.9318,
+      "p_logistic": 0.6311,
+      "p_best": 0.6619
+    },
+    {
+      "date": "2024-03-09",
+      "a": "George Russell",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -544.3,
+      "p_elo": 0.0417,
+      "p_logistic": 0.2391,
+      "p_best": 0.2234
+    },
+    {
+      "date": "2024-03-09",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -588.3,
+      "p_elo": 0.0327,
+      "p_logistic": 0.2761,
+      "p_best": 0.1742
+    },
+    {
+      "date": "2024-03-24",
+      "a": "Max Verstappen",
+      "b": "Charles Leclerc",
+      "label": 0,
+      "elo_diff": 463.9,
+      "p_elo": 0.9353,
+      "p_logistic": 0.6579,
+      "p_best": 0.7541
+    },
+    {
+      "date": "2024-03-24",
+      "a": "Oscar Piastri",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -587.7,
+      "p_elo": 0.0328,
+      "p_logistic": 0.2737,
+      "p_best": 0.1717
+    },
+    {
+      "date": "2024-03-24",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 0,
+      "elo_diff": 406.7,
+      "p_elo": 0.9122,
+      "p_logistic": 0.6557,
+      "p_best": 0.6657
+    },
+    {
+      "date": "2024-03-24",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -620.3,
+      "p_elo": 0.0274,
+      "p_logistic": 0.2998,
+      "p_best": 0.2414
+    },
+    {
+      "date": "2024-03-24",
+      "a": "Max Verstappen",
+      "b": "George Russell",
+      "label": 0,
+      "elo_diff": 550.7,
+      "p_elo": 0.9597,
+      "p_logistic": 0.7729,
+      "p_best": 0.8283
+    },
+    {
+      "date": "2024-03-24",
+      "a": "Max Verstappen",
+      "b": "Fernando Alonso",
+      "label": 0,
+      "elo_diff": 612.2,
+      "p_elo": 0.9714,
+      "p_logistic": 0.8153,
+      "p_best": 0.8283
+    },
+    {
+      "date": "2024-05-19",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": 83.0,
+      "p_elo": 0.6172,
+      "p_logistic": 0.548,
+      "p_best": 0.5691
+    },
+    {
+      "date": "2024-05-19",
+      "a": "Max Verstappen",
+      "b": "Sergio P\u00e9rez",
+      "label": 1,
+      "elo_diff": 87.4,
+      "p_elo": 0.6233,
+      "p_logistic": 0.6377,
+      "p_best": 0.6307
+    },
+    {
+      "date": "2024-05-26",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 0,
+      "elo_diff": 85.4,
+      "p_elo": 0.6205,
+      "p_logistic": 0.475,
+      "p_best": 0.4787
+    },
+    {
+      "date": "2024-05-26",
+      "a": "Max Verstappen",
+      "b": "Charles Leclerc",
+      "label": 0,
+      "elo_diff": 115.6,
+      "p_elo": 0.6605,
+      "p_logistic": 0.4183,
+      "p_best": 0.3517
+    },
+    {
+      "date": "2024-06-09",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -22.7,
+      "p_elo": 0.4673,
+      "p_logistic": 0.5729,
+      "p_best": 0.5508
+    },
+    {
+      "date": "2024-06-09",
+      "a": "Charles Leclerc",
+      "b": "Lando Norris",
+      "label": 0,
+      "elo_diff": 41.2,
+      "p_elo": 0.559,
+      "p_logistic": 0.4322,
+      "p_best": 0.4194
+    },
+    {
+      "date": "2024-06-09",
+      "a": "Charles Leclerc",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 18.5,
+      "p_elo": 0.5265,
+      "p_logistic": 0.5043,
+      "p_best": 0.44
+    },
+    {
+      "date": "2024-06-23",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -38.6,
+      "p_elo": 0.4447,
+      "p_logistic": 0.6133,
+      "p_best": 0.6108
+    },
+    {
+      "date": "2024-06-30",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": 52.6,
+      "p_elo": 0.5752,
+      "p_logistic": 0.4554,
+      "p_best": 0.4835
+    },
+    {
+      "date": "2024-07-21",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -108.7,
+      "p_elo": 0.3484,
+      "p_logistic": 0.4792,
+      "p_best": 0.4465
+    },
+    {
+      "date": "2024-08-25",
+      "a": "Oscar Piastri",
+      "b": "Lewis Hamilton",
+      "label": 1,
+      "elo_diff": -19.8,
+      "p_elo": 0.4715,
+      "p_logistic": 0.6979,
+      "p_best": 0.7683
+    },
+    {
+      "date": "2024-08-25",
+      "a": "Lewis Hamilton",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 31.7,
+      "p_elo": 0.5455,
+      "p_logistic": 0.3357,
+      "p_best": 0.3303
+    },
+    {
+      "date": "2024-09-01",
+      "a": "Oscar Piastri",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -33.5,
+      "p_elo": 0.4519,
+      "p_logistic": 0.5997,
+      "p_best": 0.6652
+    },
+    {
+      "date": "2024-09-22",
+      "a": "Oscar Piastri",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 129.3,
+      "p_elo": 0.6779,
+      "p_logistic": 0.5941,
+      "p_best": 0.5597
+    },
+    {
+      "date": "2024-09-22",
+      "a": "Charles Leclerc",
+      "b": "Oscar Piastri",
+      "label": 0,
+      "elo_diff": -91.6,
+      "p_elo": 0.3711,
+      "p_logistic": 0.3879,
+      "p_best": 0.3584
+    },
+    {
+      "date": "2024-09-22",
+      "a": "Lando Norris",
+      "b": "Oscar Piastri",
+      "label": 1,
+      "elo_diff": -106.9,
+      "p_elo": 0.3509,
+      "p_logistic": 0.5391,
+      "p_best": 0.5838
+    },
+    {
+      "date": "2024-10-20",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 38.1,
+      "p_elo": 0.5546,
+      "p_logistic": 0.6252,
+      "p_best": 0.6238
+    },
+    {
+      "date": "2024-10-20",
+      "a": "Oscar Piastri",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 79.4,
+      "p_elo": 0.6124,
+      "p_logistic": 0.5715,
+      "p_best": 0.5238
+    },
+    {
+      "date": "2024-10-20",
+      "a": "Lando Norris",
+      "b": "Oscar Piastri",
+      "label": 1,
+      "elo_diff": -41.3,
+      "p_elo": 0.4408,
+      "p_logistic": 0.5566,
+      "p_best": 0.585
+    },
+    {
+      "date": "2024-10-20",
+      "a": "Charles Leclerc",
+      "b": "Oscar Piastri",
+      "label": 1,
+      "elo_diff": -113.7,
+      "p_elo": 0.342,
+      "p_logistic": 0.4533,
+      "p_best": 0.496
+    },
+    {
+      "date": "2024-10-27",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 0,
+      "elo_diff": -8.3,
+      "p_elo": 0.4881,
+      "p_logistic": 0.4369,
+      "p_best": 0.4651
+    },
+    {
+      "date": "2024-10-27",
+      "a": "Lando Norris",
+      "b": "Oscar Piastri",
+      "label": 1,
+      "elo_diff": -11.0,
+      "p_elo": 0.4841,
+      "p_logistic": 0.6872,
+      "p_best": 0.6628
+    },
+    {
+      "date": "2024-10-27",
+      "a": "Oscar Piastri",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 19.3,
+      "p_elo": 0.5278,
+      "p_logistic": 0.3721,
+      "p_best": 0.3065
+    },
+    {
+      "date": "2024-10-27",
+      "a": "Oscar Piastri",
+      "b": "Charles Leclerc",
+      "label": 0,
+      "elo_diff": 2.3,
+      "p_elo": 0.5033,
+      "p_logistic": 0.3255,
+      "p_best": 0.3465
+    },
+    {
+      "date": "2024-10-27",
+      "a": "Charles Leclerc",
+      "b": "Lando Norris",
+      "label": 0,
+      "elo_diff": 8.8,
+      "p_elo": 0.5126,
+      "p_logistic": 0.4879,
+      "p_best": 0.4673
+    },
+    {
+      "date": "2024-10-27",
+      "a": "Charles Leclerc",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 17.1,
+      "p_elo": 0.5245,
+      "p_logistic": 0.5521,
+      "p_best": 0.4766
+    },
+    {
+      "date": "2024-11-03",
+      "a": "Lando Norris",
+      "b": "Charles Leclerc",
+      "label": 0,
+      "elo_diff": 14.3,
+      "p_elo": 0.5205,
+      "p_logistic": 0.5456,
+      "p_best": 0.5466
+    },
+    {
+      "date": "2024-11-23",
+      "a": "Charles Leclerc",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -28.5,
+      "p_elo": 0.459,
+      "p_logistic": 0.5601,
+      "p_best": 0.5624
+    },
+    {
+      "date": "2024-12-08",
+      "a": "Charles Leclerc",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -21.6,
+      "p_elo": 0.4689,
+      "p_logistic": 0.3952,
+      "p_best": 0.3723
+    },
+    {
+      "date": "2025-04-06",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 19.6,
+      "p_elo": 0.5282,
+      "p_logistic": 0.5833,
+      "p_best": 0.5563
+    },
+    {
+      "date": "2025-04-13",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -5.5,
+      "p_elo": 0.4921,
+      "p_logistic": 0.6022,
+      "p_best": 0.5999
+    },
+    {
+      "date": "2025-04-20",
+      "a": "Lando Norris",
+      "b": "George Russell",
+      "label": 1,
+      "elo_diff": 52.6,
+      "p_elo": 0.5751,
+      "p_logistic": 0.5217,
+      "p_best": 0.4664
+    },
+    {
+      "date": "2025-04-20",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": -61.1,
+      "p_elo": 0.4129,
+      "p_logistic": 0.5103,
+      "p_best": 0.5701
+    },
+    {
+      "date": "2025-05-04",
+      "a": "Oscar Piastri",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 12.4,
+      "p_elo": 0.5179,
+      "p_logistic": 0.5729,
+      "p_best": 0.5043
+    },
+    {
+      "date": "2025-05-04",
+      "a": "Oscar Piastri",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": 7.9,
+      "p_elo": 0.5114,
+      "p_logistic": 0.4624,
+      "p_best": 0.4489
+    },
+    {
+      "date": "2025-05-04",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 4.5,
+      "p_elo": 0.5065,
+      "p_logistic": 0.6101,
+      "p_best": 0.575
+    },
+    {
+      "date": "2025-05-18",
+      "a": "George Russell",
+      "b": "Oscar Piastri",
+      "label": 0,
+      "elo_diff": -94.8,
+      "p_elo": 0.3669,
+      "p_logistic": 0.37,
+      "p_best": 0.3663
+    },
+    {
+      "date": "2025-05-18",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": -45.7,
+      "p_elo": 0.4347,
+      "p_logistic": 0.4024,
+      "p_best": 0.4662
+    },
+    {
+      "date": "2025-05-18",
+      "a": "George Russell",
+      "b": "Lando Norris",
+      "label": 0,
+      "elo_diff": -67.4,
+      "p_elo": 0.4042,
+      "p_logistic": 0.4008,
+      "p_best": 0.4254
+    },
+    {
+      "date": "2025-05-18",
+      "a": "Oscar Piastri",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": 73.0,
+      "p_elo": 0.6035,
+      "p_logistic": 0.6301,
+      "p_best": 0.6404
+    },
+    {
+      "date": "2025-05-18",
+      "a": "Lando Norris",
+      "b": "Oscar Piastri",
+      "label": 1,
+      "elo_diff": -27.3,
+      "p_elo": 0.4607,
+      "p_logistic": 0.4683,
+      "p_best": 0.4617
+    },
+    {
+      "date": "2025-05-25",
+      "a": "Lando Norris",
+      "b": "Oscar Piastri",
+      "label": 1,
+      "elo_diff": -0.4,
+      "p_elo": 0.4994,
+      "p_logistic": 0.5413,
+      "p_best": 0.5586
+    },
+    {
+      "date": "2025-05-25",
+      "a": "Oscar Piastri",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 15.0,
+      "p_elo": 0.5216,
+      "p_logistic": 0.6025,
+      "p_best": 0.5887
+    },
+    {
+      "date": "2025-05-25",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 14.6,
+      "p_elo": 0.521,
+      "p_logistic": 0.6406,
+      "p_best": 0.6841
+    },
+    {
+      "date": "2025-06-01",
+      "a": "Lando Norris",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 214.5,
+      "p_elo": 0.7746,
+      "p_logistic": 0.6455,
+      "p_best": 0.6683
+    },
+    {
+      "date": "2025-06-01",
+      "a": "Max Verstappen",
+      "b": "Oscar Piastri",
+      "label": 0,
+      "elo_diff": -32.9,
+      "p_elo": 0.4528,
+      "p_logistic": 0.3538,
+      "p_best": 0.3284
+    },
+    {
+      "date": "2025-06-01",
+      "a": "Lando Norris",
+      "b": "Oscar Piastri",
+      "label": 0,
+      "elo_diff": 43.2,
+      "p_elo": 0.5619,
+      "p_logistic": 0.5136,
+      "p_best": 0.4882
+    },
+    {
+      "date": "2025-06-01",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 0,
+      "elo_diff": -76.2,
+      "p_elo": 0.3921,
+      "p_logistic": 0.3422,
+      "p_best": 0.3399
+    },
+    {
+      "date": "2025-06-15",
+      "a": "Max Verstappen",
+      "b": "Oscar Piastri",
+      "label": 1,
+      "elo_diff": -226.6,
+      "p_elo": 0.2134,
+      "p_logistic": 0.3293,
+      "p_best": 0.3368
+    },
+    {
+      "date": "2025-06-15",
+      "a": "Oscar Piastri",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": -13.6,
+      "p_elo": 0.4805,
+      "p_logistic": 0.5356,
+      "p_best": 0.5651
+    },
+    {
+      "date": "2025-06-15",
+      "a": "Oscar Piastri",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 174.5,
+      "p_elo": 0.732,
+      "p_logistic": 0.6295,
+      "p_best": 0.6613
+    },
+    {
+      "date": "2025-06-15",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": -240.2,
+      "p_elo": 0.2006,
+      "p_logistic": 0.3608,
+      "p_best": 0.4576
+    },
+    {
+      "date": "2025-06-15",
+      "a": "Lando Norris",
+      "b": "Charles Leclerc",
+      "label": 0,
+      "elo_diff": 188.1,
+      "p_elo": 0.747,
+      "p_logistic": 0.5965,
+      "p_best": 0.5842
+    },
+    {
+      "date": "2025-06-29",
+      "a": "Oscar Piastri",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 131.8,
+      "p_elo": 0.6811,
+      "p_logistic": 0.6324,
+      "p_best": 0.7382
+    },
+    {
+      "date": "2025-06-29",
+      "a": "Oscar Piastri",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 156.4,
+      "p_elo": 0.711,
+      "p_logistic": 0.4848,
+      "p_best": 0.4503
+    },
+    {
+      "date": "2025-06-29",
+      "a": "George Russell",
+      "b": "Oscar Piastri",
+      "label": 0,
+      "elo_diff": -154.2,
+      "p_elo": 0.2916,
+      "p_logistic": 0.3906,
+      "p_best": 0.3942
+    },
+    {
+      "date": "2025-07-06",
+      "a": "Oscar Piastri",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 142.3,
+      "p_elo": 0.6941,
+      "p_logistic": 0.5667,
+      "p_best": 0.6071
+    },
+    {
+      "date": "2025-07-06",
+      "a": "George Russell",
+      "b": "Oscar Piastri",
+      "label": 0,
+      "elo_diff": -182.1,
+      "p_elo": 0.2595,
+      "p_logistic": 0.3232,
+      "p_best": 0.3262
+    },
+    {
+      "date": "2025-07-27",
+      "a": "Lando Norris",
+      "b": "Oscar Piastri",
+      "label": 0,
+      "elo_diff": -146.7,
+      "p_elo": 0.3006,
+      "p_logistic": 0.489,
+      "p_best": 0.511
+    },
+    {
+      "date": "2025-08-03",
+      "a": "Oscar Piastri",
+      "b": "Lando Norris",
+      "label": 0,
+      "elo_diff": 139.1,
+      "p_elo": 0.6901,
+      "p_logistic": 0.537,
+      "p_best": 0.5532
+    },
+    {
+      "date": "2025-08-31",
+      "a": "Oscar Piastri",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": 92.3,
+      "p_elo": 0.6299,
+      "p_logistic": 0.5245,
+      "p_best": 0.5284
+    },
+    {
+      "date": "2025-08-31",
+      "a": "Oscar Piastri",
+      "b": "George Russell",
+      "label": 1,
+      "elo_diff": 268.7,
+      "p_elo": 0.8244,
+      "p_logistic": 0.7291,
+      "p_best": 0.8125
+    },
+    {
+      "date": "2025-09-07",
+      "a": "George Russell",
+      "b": "Oscar Piastri",
+      "label": 0,
+      "elo_diff": -276.4,
+      "p_elo": 0.1692,
+      "p_logistic": 0.3309,
+      "p_best": 0.3171
+    },
+    {
+      "date": "2025-09-21",
+      "a": "Oscar Piastri",
+      "b": "George Russell",
+      "label": 0,
+      "elo_diff": 263.2,
+      "p_elo": 0.8198,
+      "p_logistic": 0.5962,
+      "p_best": 0.497
+    },
+    {
+      "date": "2025-09-21",
+      "a": "Max Verstappen",
+      "b": "Oscar Piastri",
+      "label": 1,
+      "elo_diff": -226.3,
+      "p_elo": 0.2137,
+      "p_logistic": 0.4845,
+      "p_best": 0.5493
+    },
+    {
+      "date": "2025-11-09",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 0,
+      "elo_diff": 65.2,
+      "p_elo": 0.5928,
+      "p_logistic": 0.244,
+      "p_best": 0.2636
+    },
+    {
+      "date": "2025-11-23",
+      "a": "Max Verstappen",
+      "b": "Lando Norris",
+      "label": 1,
+      "elo_diff": 7.8,
+      "p_elo": 0.5112,
+      "p_logistic": 0.3935,
+      "p_best": 0.4074
+    },
+    {
+      "date": "2025-11-30",
+      "a": "George Russell",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -134.0,
+      "p_elo": 0.3162,
+      "p_logistic": 0.4854,
+      "p_best": 0.4174
+    },
+    {
+      "date": "2025-12-07",
+      "a": "Max Verstappen",
+      "b": "George Russell",
+      "label": 1,
+      "elo_diff": 213.2,
+      "p_elo": 0.7733,
+      "p_logistic": 0.5865,
+      "p_best": 0.6416
+    },
+    {
+      "date": "2026-03-08",
+      "a": "George Russell",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -251.9,
+      "p_elo": 0.19,
+      "p_logistic": 0.6601,
+      "p_best": 0.5737
+    },
+    {
+      "date": "2026-06-14",
+      "a": "Lewis Hamilton",
+      "b": "Andrea Kimi Antonelli",
+      "label": 1,
+      "elo_diff": -151.7,
+      "p_elo": 0.2946,
+      "p_logistic": 0.5968,
+      "p_best": 0.5622
+    },
+    {
+      "date": "2026-10-25",
+      "a": "Andrea Kimi Antonelli",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": 9.1,
+      "p_elo": 0.5131,
+      "p_logistic": 0.4501,
+      "p_best": 0.4512
+    },
+    {
+      "date": "2026-11-01",
+      "a": "Charles Leclerc",
+      "b": "Andrea Kimi Antonelli",
+      "label": 0,
+      "elo_diff": -114.7,
+      "p_elo": 0.3407,
+      "p_logistic": 0.5965,
+      "p_best": 0.596
+    },
+    {
+      "date": "2026-11-01",
+      "a": "Max Verstappen",
+      "b": "Andrea Kimi Antonelli",
+      "label": 1,
+      "elo_diff": -48.6,
+      "p_elo": 0.4305,
+      "p_logistic": 0.5328,
+      "p_best": 0.5347
+    },
+    {
+      "date": "2026-11-08",
+      "a": "Max Verstappen",
+      "b": "Andrea Kimi Antonelli",
+      "label": 1,
+      "elo_diff": 4.5,
+      "p_elo": 0.5065,
+      "p_logistic": 0.3053,
+      "p_best": 0.4387
+    },
+    {
+      "date": "2026-11-08",
+      "a": "Andrea Kimi Antonelli",
+      "b": "Charles Leclerc",
+      "label": 1,
+      "elo_diff": 106.8,
+      "p_elo": 0.649,
+      "p_logistic": 0.5763,
+      "p_best": 0.7113
+    },
+    {
+      "date": "2026-11-08",
+      "a": "Charles Leclerc",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -111.3,
+      "p_elo": 0.3451,
+      "p_logistic": 0.6282,
+      "p_best": 0.688
+    },
+    {
+      "date": "2026-11-22",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -161.5,
+      "p_elo": 0.283,
+      "p_logistic": 0.4426,
+      "p_best": 0.3504
+    },
+    {
+      "date": "2026-11-22",
+      "a": "Andrea Kimi Antonelli",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -68.9,
+      "p_elo": 0.4021,
+      "p_logistic": 0.3654,
+      "p_best": 0.3302
+    },
+    {
+      "date": "2026-11-29",
+      "a": "Andrea Kimi Antonelli",
+      "b": "Max Verstappen",
+      "label": 1,
+      "elo_diff": -117.9,
+      "p_elo": 0.3366,
+      "p_logistic": 0.4903,
+      "p_best": 0.5569
+    },
+    {
+      "date": "2026-11-29",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -144.1,
+      "p_elo": 0.3037,
+      "p_logistic": 0.568,
+      "p_best": 0.6378
+    },
+    {
+      "date": "2026-12-06",
+      "a": "Lando Norris",
+      "b": "Andrea Kimi Antonelli",
+      "label": 0,
+      "elo_diff": -103.9,
+      "p_elo": 0.3548,
+      "p_logistic": 0.4808,
+      "p_best": 0.3591
+    },
+    {
+      "date": "2026-12-06",
+      "a": "Max Verstappen",
+      "b": "Andrea Kimi Antonelli",
+      "label": 1,
+      "elo_diff": 28.5,
+      "p_elo": 0.5409,
+      "p_logistic": 0.4934,
+      "p_best": 0.4886
+    },
+    {
+      "date": "2026-12-06",
+      "a": "Lando Norris",
+      "b": "Max Verstappen",
+      "label": 0,
+      "elo_diff": -132.4,
+      "p_elo": 0.3182,
+      "p_logistic": 0.4883,
+      "p_best": 0.3808
+    }
+  ],
+  "yearly": [
+    {
+      "year": 2018,
+      "n": 3990,
+      "accuracy_elo": 0.6764,
+      "accuracy_best": 0.7316,
+      "logloss_elo": 0.6284,
+      "logloss_best": 0.5489
+    },
+    {
+      "year": 2019,
+      "n": 3990,
+      "accuracy_elo": 0.7195,
+      "accuracy_best": 0.7494,
+      "logloss_elo": 0.5925,
+      "logloss_best": 0.5245
+    },
+    {
+      "year": 2020,
+      "n": 3230,
+      "accuracy_elo": 0.6892,
+      "accuracy_best": 0.7387,
+      "logloss_elo": 0.626,
+      "logloss_best": 0.5486
+    },
+    {
+      "year": 2021,
+      "n": 4180,
+      "accuracy_elo": 0.7311,
+      "accuracy_best": 0.7842,
+      "logloss_elo": 0.5869,
+      "logloss_best": 0.5093
+    },
+    {
+      "year": 2022,
+      "n": 4180,
+      "accuracy_elo": 0.6947,
+      "accuracy_best": 0.7268,
+      "logloss_elo": 0.6364,
+      "logloss_best": 0.5653
+    },
+    {
+      "year": 2023,
+      "n": 4180,
+      "accuracy_elo": 0.6978,
+      "accuracy_best": 0.7538,
+      "logloss_elo": 0.603,
+      "logloss_best": 0.5285
+    },
+    {
+      "year": 2024,
+      "n": 4541,
+      "accuracy_elo": 0.7479,
+      "accuracy_best": 0.8082,
+      "logloss_elo": 0.5399,
+      "logloss_best": 0.4722
+    },
+    {
+      "year": 2025,
+      "n": 4541,
+      "accuracy_elo": 0.6957,
+      "accuracy_best": 0.7701,
+      "logloss_elo": 0.618,
+      "logloss_best": 0.523
+    },
+    {
+      "year": 2026,
+      "n": 5313,
+      "accuracy_elo": 0.7435,
+      "accuracy_best": 0.7839,
+      "logloss_elo": 0.5533,
+      "logloss_best": 0.505
+    }
+  ]
+}

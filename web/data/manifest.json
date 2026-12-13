@@ -1,0 +1,104 @@
+{
+  "fights_Bantamweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Bantamweight.csv",
+    "fetched_at": "2026-12-13T12:09:03+00:00",
+    "bytes": 4124534,
+    "sha256": "42180a548a5310afbbb182b397d8be8ae076d16e2ca172dfe887402e01fbdcba"
+  },
+  "fights_Cruiserweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Cruiserweight.csv",
+    "fetched_at": "2026-12-13T12:09:04+00:00",
+    "bytes": 5341778,
+    "sha256": "89ad174de6411d91b996dffdab7d5a26d6483048893d96841e09d9ffa2f6ac8f"
+  },
+  "fights_Featherweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Featherweight.csv",
+    "fetched_at": "2026-12-13T12:09:05+00:00",
+    "bytes": 6142630,
+    "sha256": "3701b71017f7214cf012c060f9b0c666116e6f1768ffc3a6155781367f604992"
+  },
+  "fights_Flyweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Flyweight.csv",
+    "fetched_at": "2026-12-13T12:09:06+00:00",
+    "bytes": 2857913,
+    "sha256": "4726d1e6e83d94cda5a3ef6d74e30b1d4363650e88a1100c0f985499df646da8"
+  },
+  "fights_Light+Flyweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Light+Flyweight.csv",
+    "fetched_at": "2026-12-13T12:09:07+00:00",
+    "bytes": 2140114,
+    "sha256": "7366e91712cb8c12a0df1dd1cd93815c2c79ec8668fe8cca78c02b0e73d5e76d"
+  },
+  "fights_Light+Heavyweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Light+Heavyweight.csv",
+    "fetched_at": "2026-12-13T12:09:08+00:00",
+    "bytes": 5170817,
+    "sha256": "7c90ea5648caf944d9f80d5548188908bf8f7b2b20290382f0943a65fd1a5d94"
+  },
+  "fights_Light+Middleweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Light+Middleweight.csv",
+    "fetched_at": "2026-12-13T12:09:10+00:00",
+    "bytes": 7445984,
+    "sha256": "4fe972e57ba52cc7e42f8f2495e6a73d865a3ffeb27d1900fc4c985a10c14579"
+  },
+  "fights_Light+Welterweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Light+Welterweight.csv",
+    "fetched_at": "2026-12-13T12:09:12+00:00",
+    "bytes": 7776958,
+    "sha256": "ad573f976005a4c35068b6704080b7960ac40a168db2127c383c2dce6ec8be8f"
+  },
+  "fights_Lightweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Lightweight.csv",
+    "fetched_at": "2026-12-13T12:09:13+00:00",
+    "bytes": 8243553,
+    "sha256": "4866774fe4f3bd20a6144d487415e25ec59833ea375f40f593348b233d6ab7d5"
+  },
+  "fights_Middleweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Middleweight.csv",
+    "fetched_at": "2026-12-13T12:09:14+00:00",
+    "bytes": 6249894,
+    "sha256": "26ce5c2a638f207b3f8eae80f72652cec610c28fa0821416940f8b45bac63fae"
+  },
+  "fights_Minimumweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Minimumweight.csv",
+    "fetched_at": "2026-12-13T12:09:15+00:00",
+    "bytes": 1099980,
+    "sha256": "3ec374f85174d0f582b04e464d9d2ee2c51befdd0a919a08f898e82a6758dfba"
+  },
+  "fights_Super+Bantamweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Super+Bantamweight.csv",
+    "fetched_at": "2026-12-13T12:09:16+00:00",
+    "bytes": 5366160,
+    "sha256": "42824a26e5cbb779bd2c19bad5394e029de8a677a1d8a74470ae54ed8e769857"
+  },
+  "fights_Super+Featherweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Super+Featherweight.csv",
+    "fetched_at": "2026-12-13T12:09:17+00:00",
+    "bytes": 5830772,
+    "sha256": "7cbfb54a0e0451f019abd3b47ad557869a6b4311151baf12b5d499edd0468376"
+  },
+  "fights_Super+Flyweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Super+Flyweight.csv",
+    "fetched_at": "2026-12-13T12:09:19+00:00",
+    "bytes": 3050108,
+    "sha256": "d332fb0ae8b1c4675bc28b7837ce8254e4bb4c52091a712fb2702dd74e760777"
+  },
+  "fights_Super+Middleweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Super+Middleweight.csv",
+    "fetched_at": "2026-12-13T12:09:20+00:00",
+    "bytes": 5446991,
+    "sha256": "5a6f88a8b82bd4d2b7f19201871e0d279911bbf6579c13c5e0a5114204357146"
+  },
+  "fights_Welterweight.csv": {
+    "source_url": "https://raw.githubusercontent.com/octonion/boxing/master/csv/fights_Welterweight.csv",
+    "fetched_at": "2026-12-13T12:09:22+00:00",
+    "bytes": 8487856,
+    "sha256": "c274cb4aa4e362c7dc45122efb68342a5ee0aa64845808173c8a4aa64b32aba9"
+  },
+  "results.csv": {
+    "source_url": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv",
+    "fetched_at": "2026-12-13T12:26:50+00:00",
+    "bytes": 3776581,
+    "sha256": "c1773d3e75629ceaa8215f09173f00a9053c04ecfb6bd1beb0b76080b1528dfb"
+  }
+}
