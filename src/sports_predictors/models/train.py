@@ -30,14 +30,28 @@ class FittedModel:
     intercept: float | None = None
 
 
-def _candidates(seed: int) -> dict[str, Pipeline]:
+def _candidates(seed: int, *, symmetric: bool = False) -> dict[str, Pipeline]:
+    """The ML candidates every sport shares.
+
+    ``symmetric`` fits the logistic model so that it is exactly antisymmetric
+    under a side swap. The features are already differences, so a swap negates
+    every input; removing the intercept and the centring step (``with_mean``)
+    makes the log-odds negate exactly, hence ``p(B, A) = 1 - p(A, B)``. Only
+    MMA opts in — its bouts are randomly oriented and carry no home advantage,
+    so a positional term would be modelling a bias that cannot exist.
+    """
     return {
         "logistic": Pipeline(
             [
-                ("scale", StandardScaler()),
+                ("scale", StandardScaler(with_mean=not symmetric)),
                 (
                     "clf",
-                    LogisticRegression(max_iter=2000, C=1.0, random_state=seed),
+                    LogisticRegression(
+                        max_iter=2000,
+                        C=1.0,
+                        random_state=seed,
+                        fit_intercept=not symmetric,
+                    ),
                 ),
             ]
         ),
@@ -64,6 +78,7 @@ def fit_all(
     features: list[str],
     *,
     seed: int | None = None,
+    symmetric: bool = False,
 ) -> dict[str, FittedModel]:
     """Fit Elo + candidates on ``train`` and expose them for prediction."""
     seed = SETTINGS.random_seed if seed is None else seed
@@ -75,7 +90,7 @@ def fit_all(
     x_train = train[features].to_numpy(dtype=float)
     y_train = train["label"].to_numpy(dtype=int)
 
-    for name, pipeline in _candidates(seed).items():
+    for name, pipeline in _candidates(seed, symmetric=symmetric).items():
         pipeline.fit(x_train, y_train)
         coefficients = None
         intercept = None

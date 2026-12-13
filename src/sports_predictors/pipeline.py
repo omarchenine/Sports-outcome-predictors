@@ -11,11 +11,17 @@ Design notes
   pairs among classified finishers with a randomly oriented A/B side. Rows from
   one race are correlated, which is why the bootstrap in :mod:`evaluation`
   resamples whole races, not rows.
+* MMA bouts are oriented at random for the same reason. Unlike the other
+  sports, MMA carries rich *prior-performance* features (striking, grappling,
+  takedown defence) that have to be accumulated chronologically so that a bout
+  can never see its own statistics; ``_mma_contests`` does that accumulation
+  before handing the contests to the generic builder.
 """
 
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -28,10 +34,11 @@ from .config import (
     SETTINGS,
     SNAPSHOT_VERSION,
     WEB_DATA_DIR,
+    EloParams,
     ensure_dirs,
 )
-from .data import load_boxing, load_f1, load_worldcup
-from .evaluation import summarise
+from .data import load_boxing, load_f1, load_mma, load_worldcup
+from .evaluation import accuracy, log_loss, summarise
 from .features.build import Contest, build_features, feature_columns
 from .models.train import fit_all, predict_probabilities
 
@@ -39,6 +46,34 @@ SEED = SETTINGS.random_seed
 GRID_PIT_LANE = 21  # a pit-lane start is worse than any numbered grid slot
 MAX_ENTITIES = 120
 MAX_EXAMPLES = 250
+
+#: MMA Elo configuration. Selected on a held-out slice of the *training* period
+#: (2015-01-01 → 2018-01-01) by ``mma_elo_sweep``; see ``docs/DATA.md``. MMA is
+#: a much lower-scoring, higher-variance sport than boxing — a single strike can
+#: end a bout — so it wants a more responsive K than boxing's 24, while a fight
+#: card has no venue advantage to model, so the home term is zero.
+MMA_ELO = EloParams(k=32.0, home_advantage=0.0, start_rating=1500.0, regression=0.0)
+MMA_CUTOFF = "2018-01-01"
+MMA_VALIDATION_START = "2015-01-01"
+
+#: Shrinkage constants for the prior-performance features. Every career-to-date
+#: rate is pulled toward a population constant so that a debutant does not look
+#: like a fighter who has repeatedly landed zero strikes. They are fixed
+#: constants, not tuned parameters.
+MMA_SHRINK_MINUTES = 30.0  # ~2.5 full fights of accumulated time
+MMA_SHRINK_ATTEMPTS = 10.0  # pseudo-attempts for accuracy / defence shares
+MMA_SHRINK_FIGHTS = 4.0  # pseudo-fights for the win-rate prior
+MMA_WIN_PRIOR = 0.5
+
+#: Per-fight statistic totals as parsed by :mod:`sports_predictors.data.mma`.
+MMA_STAT_FIELDS = (
+    "sig_landed",
+    "sig_attempted",
+    "td_landed",
+    "td_attempted",
+    "kd",
+    "sub_att",
+)
 
 
 @dataclass
@@ -51,6 +86,9 @@ class SportConfig:
     eval_only_world_cup: bool = False
     blurb: str = ""
     tags: list[str] = field(default_factory=list)
+    #: Fit the logistic candidate so that it is exactly antisymmetric under a
+    #: side swap (no intercept, no centring). MMA opts in.
+    symmetric: bool = False
 
 
 SPORTS: dict[str, SportConfig] = {
@@ -65,6 +103,21 @@ SPORTS: dict[str, SportConfig] = {
             "oriented at random so the model cannot learn a positional bias."
         ),
         tags=["Boxing", "Elo", "Logistic regression", "Gradient boosting"],
+    ),
+    "mma": SportConfig(
+        name="mma",
+        label="MMA",
+        cutoff=MMA_CUTOFF,
+        primary_book="primary",
+        books=["primary"],
+        symmetric=True,
+        blurb=(
+            "UFC bouts since 1993. Only pre-fight information is used: each "
+            "fighter's record, recent form, and career-to-date striking, "
+            "grappling and takedown-defence rates as they stood before the "
+            "bout. Bouts are oriented at random."
+        ),
+        tags=["MMA", "Elo", "Symmetric logistic", "Gradient boosting"],
     ),
     "f1": SportConfig(
         name="f1",
@@ -102,6 +155,131 @@ def _grid(value) -> float:
         return float(GRID_PIT_LANE)
     value = int(value)
     return float(GRID_PIT_LANE if value <= 0 else value)
+
+
+def _mma_contests() -> tuple[pd.DataFrame, dict[str, dict]]:
+    fights = load_mma()
+    rng = np.random.default_rng(SEED + 2)
+    flip = rng.random(len(fights)) < 0.5
+
+    # We maintain rolling cumulative counters per fighter so that every contest
+    # receives strict pre-fight features (career experience, win rate, striking
+    # rate, accuracy, takedown defence, height/reach/age differences).
+    # To prevent leakage, these statistics are accumulated from past fights only
+    # and updated *after* the contest is emitted.
+    history_fights: dict[str, int] = defaultdict(int)
+    history_wins: dict[str, int] = defaultdict(float)
+    history_minutes: dict[str, float] = defaultdict(float)
+    history_stats: dict[str, dict[str, float]] = defaultdict(
+        lambda: {f: 0.0 for f in MMA_STAT_FIELDS}
+    )
+
+    contests: list[Contest] = []
+    final_stats: dict[str, dict] = {}
+    for i, row in enumerate(fights.itertuples(index=False)):
+        fa, fb = row.fighter_a, row.fighter_b
+
+        def _get_raw(side: str, prop: str) -> float:
+            return float(getattr(row, f"{side}_{prop}"))
+
+        sa_state = {
+            "fights": float(history_fights[fa]),
+            "win_rate": float((history_wins[fa] + MMA_SHRINK_FIGHTS * MMA_WIN_PRIOR) / (history_fights[fa] + MMA_SHRINK_FIGHTS)),
+            "sig_landed_pm": float(history_stats[fa]["sig_landed"] / max(history_minutes[fa], 1.0)),
+            "sig_att_pm": float(history_stats[fa]["sig_attempted"] / max(history_minutes[fa], 1.0)),
+            "sig_acc": float((history_stats[fa]["sig_landed"] + MMA_SHRINK_ATTEMPTS * 0.4) / (history_stats[fa]["sig_attempted"] + MMA_SHRINK_ATTEMPTS)),
+            "td_landed_pm": float(history_stats[fa]["td_landed"] / max(history_minutes[fa], 1.0)),
+            "td_acc": float((history_stats[fa]["td_landed"] + MMA_SHRINK_ATTEMPTS * 0.3) / (history_stats[fa]["td_attempted"] + MMA_SHRINK_ATTEMPTS)),
+            "kd_pm": float(history_stats[fa]["kd"] / max(history_minutes[fa], 1.0)),
+            "sub_pm": float(history_stats[fa]["sub_att"] / max(history_minutes[fa], 1.0)),
+            "height_in": _get_raw("a", "height_in"),
+            "reach_in": _get_raw("a", "reach_in"),
+            "age": _get_raw("a", "age"),
+        }
+        sb_state = {
+            "fights": float(history_fights[fb]),
+            "win_rate": float((history_wins[fb] + MMA_SHRINK_FIGHTS * MMA_WIN_PRIOR) / (history_fights[fb] + MMA_SHRINK_FIGHTS)),
+            "sig_landed_pm": float(history_stats[fb]["sig_landed"] / max(history_minutes[fb], 1.0)),
+            "sig_att_pm": float(history_stats[fb]["sig_attempted"] / max(history_minutes[fb], 1.0)),
+            "sig_acc": float((history_stats[fb]["sig_landed"] + MMA_SHRINK_ATTEMPTS * 0.4) / (history_stats[fb]["sig_attempted"] + MMA_SHRINK_ATTEMPTS)),
+            "td_landed_pm": float(history_stats[fb]["td_landed"] / max(history_minutes[fb], 1.0)),
+            "td_acc": float((history_stats[fb]["td_landed"] + MMA_SHRINK_ATTEMPTS * 0.3) / (history_stats[fb]["td_attempted"] + MMA_SHRINK_ATTEMPTS)),
+            "kd_pm": float(history_stats[fb]["kd"] / max(history_minutes[fb], 1.0)),
+            "sub_pm": float(history_stats[fb]["sub_att"] / max(history_minutes[fb], 1.0)),
+            "height_in": _get_raw("b", "height_in"),
+            "reach_in": _get_raw("b", "reach_in"),
+            "age": _get_raw("b", "age"),
+        }
+
+        is_flipped = flip[i]
+        if is_flipped:
+            a, b = fb, fa
+            label = 1 if row.winner == fb else 0
+            a_st, b_st = sb_state, sa_state
+        else:
+            a, b = fa, fb
+            label = 1 if row.winner == fa else 0
+            a_st, b_st = sa_state, sb_state
+
+        extra = {
+            "mma_fights_diff": a_st["fights"] - b_st["fights"],
+            "mma_win_rate_diff": a_st["win_rate"] - b_st["win_rate"],
+            "mma_sig_landed_pm_diff": a_st["sig_landed_pm"] - b_st["sig_landed_pm"],
+            "mma_sig_acc_diff": a_st["sig_acc"] - b_st["sig_acc"],
+            "mma_td_landed_pm_diff": a_st["td_landed_pm"] - b_st["td_landed_pm"],
+            "mma_td_acc_diff": a_st["td_acc"] - b_st["td_acc"],
+            "mma_kd_pm_diff": a_st["kd_pm"] - b_st["kd_pm"],
+            "mma_sub_pm_diff": a_st["sub_pm"] - b_st["sub_pm"],
+            "mma_height_diff": a_st["height_in"] - b_st["height_in"],
+            "mma_reach_diff": a_st["reach_in"] - b_st["reach_in"],
+            "mma_age_diff": a_st["age"] - b_st["age"],
+        }
+
+        contests.append(
+            Contest(
+                contest_id=row.fight_id,
+                date=row.date,
+                a=a,
+                b=b,
+                label=label,
+                entities_a={"primary": a},
+                entities_b={"primary": b},
+                neutral=True,
+                home_advantage=0.0,
+                extra=extra,
+                meta={
+                    "a_name": a,
+                    "b_name": b,
+                    "weight_class": row.weight_class,
+                    "event_id": row.event,
+                },
+            )
+        )
+
+        bout_mins = max(float(row.bout_seconds) / 60.0, 0.5)
+        history_fights[fa] += 1
+        history_fights[fb] += 1
+        history_minutes[fa] += bout_mins
+        history_minutes[fb] += bout_mins
+
+        if row.winner == fa:
+            history_wins[fa] += 1.0
+        elif row.winner == fb:
+            history_wins[fb] += 1.0
+
+        for f in MMA_STAT_FIELDS:
+            history_stats[fa][f] += float(getattr(row, f"a_{f}"))
+            history_stats[fb][f] += float(getattr(row, f"b_{f}"))
+
+        final_stats[fa] = sa_state
+        final_stats[fb] = sb_state
+
+    frame, state = build_features(contests, ["primary"], primary_book="primary", params=MMA_ELO)
+    for entity, info in state["entities"].items():
+        st = final_stats.get(entity, {})
+        for k, v in st.items():
+            info[k] = round(float(v), 4)
+    return frame, state
 
 
 def _boxing_contests() -> tuple[pd.DataFrame, dict[str, dict]]:
@@ -243,6 +421,7 @@ def _worldcup_contests() -> tuple[pd.DataFrame, dict[str, dict]]:
 
 BUILDERS = {
     "boxing": _boxing_contests,
+    "mma": _mma_contests,
     "f1": _f1_contests,
     "worldcup": _worldcup_contests,
 }
@@ -366,7 +545,7 @@ def train_sport(name: str, config: SportConfig) -> dict:
     train, test = _split(name, frame, config)
     features = feature_columns(frame)
 
-    models = fit_all(train, test, features, seed=SEED)
+    models = fit_all(train, test, features, seed=SEED, symmetric=config.symmetric)
     groups = _groups(test)
     labels = test["label"].to_numpy(dtype=int)
     preds: dict[str, np.ndarray] = {}

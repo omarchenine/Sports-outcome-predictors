@@ -82,6 +82,23 @@ def build_features(
                 "x_grid_diff": grid_b_value - grid_a_value,
             }
         )
+    elif payload["sport"] == "mma":
+        for metric in (
+            "fights",
+            "win_rate",
+            "sig_landed_pm",
+            "sig_acc",
+            "td_landed_pm",
+            "td_acc",
+            "kd_pm",
+            "sub_pm",
+            "height_in",
+            "reach_in",
+            "age",
+        ):
+            va = float(ea.get(metric, 0.0))
+            vb = float(eb.get(metric, 0.0))
+            values[f"mma_{metric}_diff"] = va - vb
     return values
 
 

@@ -57,6 +57,63 @@
       ],
       "blurb": "Professional bouts across 17 weight divisions. Each bout is oriented at random so the model cannot learn a positional bias."
     },
+    "mma": {
+      "label": "MMA",
+      "cutoff": "2018-01-01",
+      "best_model": "logistic",
+      "counts": {
+        "modelling_rows": 8878,
+        "train_rows": 4399,
+        "test_rows": 4479,
+        "test_events": 376,
+        "unique_entities": 2786
+      },
+      "models": {
+        "elo": {
+          "accuracy": 0.5553,
+          "log_loss": 0.6854,
+          "brier": 0.2462,
+          "ece": 0.0196,
+          "accuracy_ci": {
+            "point": 0.555258,
+            "low": 0.542206,
+            "high": 0.568496,
+            "iterations": 1000
+          }
+        },
+        "logistic": {
+          "accuracy": 0.6028,
+          "log_loss": 0.6605,
+          "brier": 0.2341,
+          "ece": 0.013,
+          "accuracy_ci": {
+            "point": 0.602813,
+            "low": 0.588731,
+            "high": 0.616542,
+            "iterations": 1000
+          }
+        },
+        "hist_gbm": {
+          "accuracy": 0.5885,
+          "log_loss": 0.6798,
+          "brier": 0.2417,
+          "ece": 0.0371,
+          "accuracy_ci": {
+            "point": 0.588524,
+            "low": 0.575008,
+            "high": 0.60329,
+            "iterations": 1000
+          }
+        }
+      },
+      "tags": [
+        "MMA",
+        "Elo",
+        "Symmetric logistic",
+        "Gradient boosting"
+      ],
+      "blurb": "UFC bouts since 1993. Only pre-fight information is used: each fighter's record, recent form, and career-to-date striking, grappling and takedown-defence rates as they stood before the bout. Bouts are oriented at random."
+    },
     "f1": {
       "label": "Formula 1",
       "cutoff": "2018-01-01",

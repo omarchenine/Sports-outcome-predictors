@@ -22,7 +22,7 @@ from pydantic import BaseModel, Field
 from ..config import WEB_DATA_DIR
 from ..interactive import available_competitors, predict
 
-SPORTS = ("boxing", "f1", "worldcup")
+SPORTS = ("boxing", "mma", "f1", "worldcup")
 
 
 @cache
@@ -46,7 +46,7 @@ def load_summary() -> dict:
 
 
 class PredictionRequest(BaseModel):
-    sport: str = Field(..., description="one of boxing, f1, worldcup")
+    sport: str = Field(..., description="one of boxing, mma, f1, worldcup")
     a: str = Field(..., description="competitor id for side A")
     b: str = Field(..., description="competitor id for side B")
     grid_a: int | None = Field(None, ge=1, le=21, description="F1 only: grid slot for A")
@@ -58,7 +58,7 @@ def create_app() -> FastAPI:
         title="Sports Outcome Predictors",
         version="0.1.0",
         description="Elo baselines and machine-learning models for boxing, "
-        "Formula 1, and the FIFA World Cup, evaluated strictly on later-in-time "
+        "MMA, Formula 1, and the FIFA World Cup, evaluated strictly on later-in-time "
         "matches.",
     )
     app.add_middleware(

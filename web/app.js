@@ -5,7 +5,7 @@
    ────────────────────────────────────────────────────────────────────────── */
 "use strict";
 
-const SPORTS = ["boxing", "f1", "worldcup"];
+const SPORTS = ["boxing", "mma", "f1", "worldcup"];
 const MODEL_LABELS = { elo: "Elo baseline", logistic: "Logistic regression", hist_gbm: "Gradient boosting" };
 const ELO_COLOR = "#4c86ff";
 const MODEL_COLOR = "#ff6a2b";
@@ -17,6 +17,13 @@ const SPORT_META = {
     horizon: "1935 – 2015",
     limitation:
       "Bouts are historical and the raw export stops in 2015, so there are no genuinely upcoming fights to score. The model is therefore evaluated retrospectively, and it never sees post-2015 boxing.",
+  },
+  mma: {
+    icon: "M4 6h16M4 12h16M4 18h16",
+    source: "Greco1899/scrape_ufc_stats",
+    horizon: "1993 – present",
+    limitation:
+      "MMA bouts involve high variance, finishes, and diverse stylistic matchups. Pre-fight features capture career win rates, striking volume, accuracy, and physical differentials without leakage.",
   },
   f1: {
     icon: "M5 17h14M6 17l1.5-5h9L18 17M9 12V9h6v3",
@@ -57,14 +64,15 @@ function label(key) { return MODEL_LABELS[key] || key; }
 /* ── Boot ────────────────────────────────────────────────────────────── */
 async function boot() {
   try {
-    const [summary, boxing, f1, worldcup] = await Promise.all([
+    const [summary, boxing, mma, f1, worldcup] = await Promise.all([
       fetchJson("data/summary.json"),
       fetchJson("data/boxing.json"),
+      fetchJson("data/mma.json"),
       fetchJson("data/f1.json"),
       fetchJson("data/worldcup.json"),
     ]);
     state.summary = summary;
-    state.sports = { boxing, f1, worldcup };
+    state.sports = { boxing, mma, f1, worldcup };
     state.manifest = await fetchJson("data/manifest.json").catch(() => null);
 
     // Deep-linkable view state: ?sport=f1&eval=worldcup#predict
@@ -101,7 +109,7 @@ function renderHero() {
   const cards = [
     { value: rows.toLocaleString(), label: "Modelling rows" },
     { value: events.toLocaleString(), label: "Held-out events" },
-    { value: beat + " / 3", label: "Sports where ML beats Elo" },
+    { value: beat + " / 4", label: "Sports where ML beats Elo" },
     { value: state.summary.snapshot || "—", label: "Data snapshot" },
   ];
   $("hero-stats").innerHTML = cards

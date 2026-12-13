@@ -12,7 +12,7 @@ import argparse
 import sys
 
 from .config import ensure_dirs
-from .data import load_boxing, load_f1, load_worldcup
+from .data import load_boxing, load_f1, load_mma, load_worldcup
 
 
 def fetch_main(argv: list[str] | None = None) -> int:

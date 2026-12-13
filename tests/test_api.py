@@ -24,10 +24,10 @@ def test_unknown_sport_is_not_found():
 
 
 @needs_artifacts
-def test_sports_listing_covers_all_three_domains():
+def test_sports_listing_covers_all_four_domains():
     response = client.get("/sports")
     assert response.status_code == 200
-    assert {row["sport"] for row in response.json()} == {"boxing", "f1", "worldcup"}
+    assert {row["sport"] for row in response.json()} == {"boxing", "mma", "f1", "worldcup"}
 
 
 @needs_artifacts

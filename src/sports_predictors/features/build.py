@@ -71,18 +71,24 @@ def build_features(
     *,
     primary_book: str,
     k: float | None = None,
+    params: EloParams | None = None,
 ) -> tuple[pd.DataFrame, dict[str, dict]]:
     """Return ``(feature_frame, final_state)`` computed from strictly past data.
 
     ``final_state`` exposes the last known rating, match count, recent form,
     and last-seen date for every primary entity, which the interactive
     predictor uses to score hypothetical matchups.
+
+    ``params`` overrides every Elo parameter at once and takes precedence over
+    ``k``. MMA uses it because it needs a sport-specific K and a zero home
+    advantage, neither of which is expressible through ``k`` alone.
     """
-    params = SETTINGS.elo if k is None else EloParams(
-        k=k,
-        home_advantage=SETTINGS.elo.home_advantage,
-        start_rating=SETTINGS.elo.start_rating,
-    )
+    if params is None:
+        params = SETTINGS.elo if k is None else EloParams(
+            k=k,
+            home_advantage=SETTINGS.elo.home_advantage,
+            start_rating=SETTINGS.elo.start_rating,
+        )
     books = {name: EloBook(params) for name in book_names}
     scores: dict[tuple, list[float]] = defaultdict(list)
     dates: dict[tuple, list[pd.Timestamp]] = defaultdict(list)
