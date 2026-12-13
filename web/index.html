@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sports Outcome Predictors — Elo baselines vs. machine learning</title>
+<meta name="description" content="Machine-learning outcome prediction for boxing, Formula 1 and the FIFA World Cup, evaluated strictly on later-in-time matches against an Elo baseline." />
+<meta name="theme-color" content="#08080a" />
+<meta property="og:title" content="Sports Outcome Predictors" />
+<meta property="og:description" content="Predicting the game is easy. Predicting it without seeing the future is the challenge." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Cpath d='M8 22 L14 12 L18 18 L24 9' stroke='%23ff6a2b' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 18 L9 9 L13 15 L20 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">Sports Outcome <b>Predictors</b></span>
+    </a>
+    <nav class="nav" aria-label="Section navigation">
+      <a href="#sports">Sports</a>
+      <a href="#predict">Predict</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#data">Data</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn-ghost nav-repo" href="https://github.com/omarchenine/Sports-outcome-predictors" target="_blank" rel="noreferrer">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── Hero ─────────────────────────────────────────────────────── -->
+  <section class="hero wrap" id="overview">
+    <p class="eyebrow">Applied machine learning · Evaluation first</p>
+    <h1>Sports predictions,<br />built on <span class="accent">evidence</span>.</h1>
+    <p class="lede">
+      Predicting the game is easy. Predicting it without seeing the future is the
+      challenge. This project compares machine-learning models against an Elo
+      rating baseline across three sports, using strictly chronological
+      evaluation and nothing but information that existed before each event.
+    </p>
+    <div class="hero-stats" id="hero-stats" aria-live="polite"></div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#predict">Try the predictor</a>
+      <a class="btn btn-ghost" href="#evaluation">See evaluation</a>
+    </div>
+    <p class="hero-tagline">“Predicting the game is easy. Predicting it without seeing the future is the challenge.”</p>
+  </section>
+
+  <!-- ── Sport cards ──────────────────────────────────────────────── -->
+  <section class="wrap section" id="sports">
+    <div class="section-head">
+      <h2>Three sports, three honest problems</h2>
+      <p class="section-sub">
+        Each domain reduces to the same binary question — does side A win? — but
+        the data, the noise, and the available evidence differ enormously.
+      </p>
+    </div>
+    <div class="sport-grid" id="sport-cards"></div>
+  </section>
+
+  <!-- ── Predictor ────────────────────────────────────────────────── -->
+  <section class="wrap section" id="predict">
+    <div class="section-head">
+      <h2>Prediction interface</h2>
+      <p class="section-sub">
+        Score a hypothetical matchup with the fitted models. Probabilities come
+        from the same coefficients published in the evaluation dashboard, so what
+        you see here is what was measured there.
+      </p>
+    </div>
+    <div class="predict-panel">
+      <div class="predict-tabs" id="predict-tabs" role="tablist"></div>
+      <div class="predict-body">
+        <div class="predict-controls">
+          <div class="field">
+            <label for="side-a">Side A</label>
+            <select id="side-a"></select>
+            <div class="field-meta" id="meta-a"></div>
+          </div>
+          <div class="vs">vs</div>
+          <div class="field">
+            <label for="side-b">Side B</label>
+            <select id="side-b"></select>
+            <div class="field-meta" id="meta-b"></div>
+          </div>
+          <div class="grid-fields" id="grid-fields" hidden>
+            <div class="field">
+              <label for="grid-a">Grid slot A</label>
+              <input type="number" id="grid-a" min="1" max="21" value="3" />
+            </div>
+            <div class="field">
+              <label for="grid-b">Grid slot B</label>
+              <input type="number" id="grid-b" min="1" max="21" value="6" />
+            </div>
+          </div>
+        </div>
+
+        <div class="predict-output" id="predict-output" aria-live="polite"></div>
+      </div>
+      <p class="predict-note" id="predict-note"></p>
+    </div>
+  </section>
+
+  <!-- ── Evaluation dashboard ─────────────────────────────────────── -->
+  <section class="wrap section" id="evaluation">
+    <div class="section-head">
+      <h2>Model evaluation dashboard</h2>
+      <p class="section-sub">
+        All metrics are computed on later-in-time matches the models never saw
+        during training. Accuracy is reported alongside log loss, the Brier
+        score, calibration, and bootstrap confidence intervals — because a single
+        accuracy number hides too much.
+      </p>
+    </div>
+    <div class="eval-tabs" id="eval-tabs" role="tablist"></div>
+    <div id="eval-panel"></div>
+    <div class="section-sub eval-disclaimer" id="eval-disclaimer"></div>
+  </section>
+
+  <!-- ── Methodology ──────────────────────────────────────────────── -->
+  <section class="wrap section" id="methodology">
+    <div class="section-head">
+      <h2>Methodology</h2>
+      <p class="section-sub">
+        The engineering that matters here is not the model choice — it is the
+        discipline that keeps the evaluation honest.
+      </p>
+    </div>
+    <div class="method-grid">
+      <article class="card method">
+        <h3>Temporal validation</h3>
+        <p>
+          Data is split by date, never at random. Everything before a per-sport
+          cutoff trains the models; everything after it is the held-out test set.
+          A random split would let the model learn from the future and inflate
+          every metric.
+        </p>
+      </article>
+      <article class="card method">
+        <h3>Leakage prevention</h3>
+        <p>
+          A single pass walks each sport's history in date order and emits every
+          feature row <em>before</em> updating any rating or form buffer. No
+          feature can ever contain the result it is meant to predict.
+        </p>
+      </article>
+      <article class="card method">
+        <h3>Elo baseline</h3>
+        <p>
+          A classic Elo book (K = <span data-elo="k">24</span>, home advantage
+          <span data-elo="home_advantage">60</span>, start
+          <span data-elo="start_rating">1500</span>) is treated as a first-class
+          model. Every candidate has to beat it on held-out, later-in-time
+          matches to earn its place.
+        </p>
+      </article>
+      <article class="card method">
+        <h3>Probability, not just accuracy</h3>
+        <p>
+          Predictions are probabilities, so they are scored as probabilities:
+          log loss and Brier reward honest confidence, and calibration curves
+          reveal where a model is over- or under-confident.
+        </p>
+      </article>
+      <article class="card method">
+        <h3>Uncertainty</h3>
+        <p>
+          Confidence intervals come from a bootstrap that resamples whole events
+          (races, tournaments) rather than individual rows, so correlated rows
+          inside one event cannot fake precision.
+        </p>
+      </article>
+      <article class="card method">
+        <h3>Reproducibility</h3>
+        <p>
+          Raw downloads are cached and hashed into a provenance manifest; the
+          snapshot version is published with every result; feature definitions
+          live in one module. Rerunning the pipeline reproduces the numbers on
+          this page.
+        </p>
+      </article>
+    </div>
+
+    <div class="card chart-card wide">
+      <div class="chart-head">
+        <h3>Chronological training / testing timeline</h3>
+        <p>Training data precedes the cutoff; evaluation uses only what follows.</p>
+      </div>
+      <div id="timeline-chart" class="chart"></div>
+    </div>
+  </section>
+
+  <!-- ── Data sources ─────────────────────────────────────────────── -->
+  <section class="wrap section" id="data">
+    <div class="section-head">
+      <h2>Data sources</h2>
+      <p class="section-sub">
+        Every number on this page comes from a real, public dataset. Nothing is
+        fabricated. Where a source has limits, they are stated.
+      </p>
+    </div>
+    <div id="source-table"></div>
+    <div class="card provenance" id="provenance"></div>
+  </section>
+
+  <!-- ── About ────────────────────────────────────────────────────── -->
+  <section class="wrap section" id="about">
+    <div class="section-head">
+      <h2>About the project</h2>
+    </div>
+    <div class="about-grid">
+      <div class="card about">
+        <p>
+          Most sports-prediction showcases optimise for a headline accuracy
+          number. This one optimises for not lying to itself. The interesting
+          engineering is in the parts that are invisible when things go well:
+          chronological splits, a leakage-free feature builder, a baseline that
+          is genuinely competitive, and uncertainty that is reported rather than
+          hidden.
+        </p>
+        <p>
+          The three sports were chosen because they stress different parts of the
+          pipeline. Boxing offers a huge, messy historical record of head-to-head
+          bouts. Formula 1 is a multi-entrant sport where one race produces many
+          correlated pairwise outcomes. The World Cup is the opposite extreme:
+          very few matches, all of them high-stakes, where a single extra
+          tournament moves the metric noticeably.
+        </p>
+        <p>
+          The honest conclusion is usually uncomfortable: a well-tuned Elo
+          baseline is hard to beat, and when a model does beat it, the margin is
+          often inside the confidence interval. That is reported here too.
+        </p>
+      </div>
+      <aside class="card about-side">
+        <h3>Stack</h3>
+        <ul class="chip-list">
+          <li>Python 3.10+</li>
+          <li>pandas · NumPy</li>
+          <li>scikit-learn</li>
+          <li>FastAPI · Pydantic</li>
+          <li>pytest</li>
+        </ul>
+        <h3>Links</h3>
+        <ul class="link-list">
+          <li><a href="https://github.com/omarchenine/Sports-outcome-predictors" target="_blank" rel="noreferrer">GitHub repository</a></li>
+          <li><a href="https://chenine.tech/projects/sports-predictors" target="_blank" rel="noreferrer">Case study</a></li>
+          <li><a href="https://chenine.tech" target="_blank" rel="noreferrer">Portfolio</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Sports Outcome Predictors — an applied evaluation project by Omar Chenine.</p>
+    <p class="muted">Snapshot <span id="snapshot-version">—</span> · Elo &amp; ML probabilities, chronologically validated.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
