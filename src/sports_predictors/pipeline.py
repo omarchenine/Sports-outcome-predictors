@@ -129,7 +129,9 @@ def _boxing_contests() -> tuple[pd.DataFrame, dict[str, dict]]:
                     "a_name": a,
                     "b_name": b,
                     "division": row.division,
-                    "event_id": row.division,
+                    # One fight is one event: bouts never share a simultaneous
+                    # block, so each is its own bootstrap cluster.
+                    "event_id": row.fight_id,
                 },
             )
         )

@@ -8,7 +8,7 @@
         "modelling_rows": 144846,
         "train_rows": 18393,
         "test_rows": 126453,
-        "test_events": 17,
+        "test_events": 126453,
         "unique_entities": 51410
       },
       "models": {
@@ -19,8 +19,8 @@
           "ece": 0.183,
           "accuracy_ci": {
             "point": 0.780068,
-            "low": 0.770456,
-            "high": 0.788659,
+            "low": 0.77764,
+            "high": 0.782394,
             "iterations": 1000
           }
         },
@@ -31,8 +31,8 @@
           "ece": 0.0102,
           "accuracy_ci": {
             "point": 0.790033,
-            "low": 0.780089,
-            "high": 0.798521,
+            "low": 0.787707,
+            "high": 0.792461,
             "iterations": 1000
           }
         },
@@ -43,8 +43,8 @@
           "ece": 0.0153,
           "accuracy_ci": {
             "point": 0.792366,
-            "low": 0.782524,
-            "high": 0.800896,
+            "low": 0.790206,
+            "high": 0.794588,
             "iterations": 1000
           }
         }

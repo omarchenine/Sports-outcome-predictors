@@ -83,11 +83,11 @@ def _make_resampler(
 ) -> Callable[[], tuple[np.ndarray, np.ndarray]]:
     """Build a draw function once so the group index is not rebuilt per sample.
 
-    Groups are factored to integers and their row positions are computed a
-    single time; each draw only re-picks groups and concatenates their blocks.
-    The previous implementation recomputed ``np.where(groups == g)`` for every
-    group on every iteration, which turned a 1,000-sample bootstrap over string
-    event ids into a multi-minute job.
+    Groups are factored to integers once. Each draw re-picks groups and expands
+    the selection with :func:`numpy.repeat`, so no Python level loop over groups
+    runs per iteration. A per-group concatenation inside the draw scaled badly
+    once a sport had one cluster per row (boxing), where a 1,000-sample
+    bootstrap over more than a hundred thousand groups ran for minutes.
     """
     n = len(labels)
     if groups is None:
@@ -99,14 +99,12 @@ def _make_resampler(
         return draw_rows
 
     codes = np.unique(np.asarray(groups), return_inverse=True)[1]
-    order = np.argsort(codes, kind="stable")
-    counts = np.bincount(codes)
-    positions = np.split(order, np.cumsum(counts)[:-1])
-    n_groups = len(positions)
+    n_groups = int(codes.max()) + 1 if n > 0 else 0
 
     def draw_groups() -> tuple[np.ndarray, np.ndarray]:
         picked = rng.integers(0, n_groups, n_groups)
-        index = np.concatenate([positions[p] for p in picked])
+        multiplier = np.bincount(picked, minlength=n_groups)[codes]
+        index = np.repeat(np.arange(n), multiplier)
         return labels[index], probs[index]
 
     return draw_groups

@@ -26,7 +26,7 @@
     "modelling_rows": 144846,
     "train_rows": 18393,
     "test_rows": 126453,
-    "test_events": 17,
+    "test_events": 126453,
     "unique_entities": 51410
   },
   "date_range": {
@@ -124,20 +124,20 @@
       "ci": {
         "accuracy": {
           "point": 0.780068,
-          "low": 0.770456,
-          "high": 0.788659,
+          "low": 0.77764,
+          "high": 0.782394,
           "iterations": 1000
         },
         "log_loss": {
           "point": 0.573127,
-          "low": 0.566777,
-          "high": 0.580515,
+          "low": 0.57212,
+          "high": 0.574182,
           "iterations": 1000
         },
         "brier": {
           "point": 0.192798,
-          "low": 0.189921,
-          "high": 0.196189,
+          "low": 0.192329,
+          "high": 0.193289,
           "iterations": 1000
         }
       }
@@ -230,20 +230,20 @@
       "ci": {
         "accuracy": {
           "point": 0.790033,
-          "low": 0.780089,
-          "high": 0.798521,
+          "low": 0.787707,
+          "high": 0.792461,
           "iterations": 1000
         },
         "log_loss": {
           "point": 0.44894,
-          "low": 0.437129,
-          "high": 0.462465,
+          "low": 0.446255,
+          "high": 0.45231,
           "iterations": 1000
         },
         "brier": {
           "point": 0.144779,
-          "low": 0.140056,
-          "high": 0.150255,
+          "low": 0.143722,
+          "high": 0.145951,
           "iterations": 1000
         }
       }
@@ -336,20 +336,20 @@
       "ci": {
         "accuracy": {
           "point": 0.792366,
-          "low": 0.782524,
-          "high": 0.800896,
+          "low": 0.790206,
+          "high": 0.794588,
           "iterations": 1000
         },
         "log_loss": {
           "point": 0.44224,
-          "low": 0.430614,
-          "high": 0.455679,
+          "low": 0.439583,
+          "high": 0.445268,
           "iterations": 1000
         },
         "brier": {
           "point": 0.142525,
-          "low": 0.137888,
-          "high": 0.147853,
+          "low": 0.141466,
+          "high": 0.143674,
           "iterations": 1000
         }
       }
